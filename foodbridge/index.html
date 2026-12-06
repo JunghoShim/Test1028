@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>푸드브릿지 · 외식업 마케팅 중개 플랫폼</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-alt: #F1F5F9;
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --primary-soft: #EFF6FF;
+    --primary-border: #BFDBFE;
+    --text: #0F172A;
+    --text-sub: #475569;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --success: #059669;
+    --success-soft: #ECFDF5;
+    --warning: #D97706;
+    --warning-soft: #FFFBEB;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 12px 32px rgba(37, 99, 235, 0.12);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-alt: #1E293B;
+      --primary: #3B82F6;
+      --primary-hover: #60A5FA;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(59, 130, 246, 0.35);
+      --text: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #1E293B;
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #FBBF24;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (prefers-color-scheme: dark) {
+    .header { background: rgba(17, 24, 39, 0.9); }
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .brand-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .nav-tab.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .badge-count {
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+  }
+
+  .header-cta {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header-cta:hover { background: var(--primary-hover); }
+
+  @media (max-width: 680px) {
+    .brand-tag { display: none; }
+    .header-cta { display: none; }
+  }
+
+  /* Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 28px 0 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .hero-title span { color: var(--primary); }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-sub);
+    max-width: 640px;
+    margin-bottom: 20px;
+  }
+
+  /* Search & Filter Bar */
+  .search-box {
+    display: flex;
+    gap: 8px;
+    background: var(--surface);
+    border: 1.5px solid var(--primary-border);
+    border-radius: 12px;
+    padding: 6px 6px 6px 14px;
+    box-shadow: var(--shadow-md);
+    max-width: 680px;
+    margin-bottom: 18px;
+  }
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .search-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Trust Stats Strip */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+  @media (max-width: 720px) {
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .trust-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .trust-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 2px;
+  }
+  .trust-lbl {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  /* Filter Row */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .cat-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  .cat-pills::-webkit-scrollbar { display: none; }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 99px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .filter-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .select-sm {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  /* Agency Grid */
+  .agency-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 960px) {
+    .agency-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .agency-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-border);
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .agency-id {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .agency-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+  }
+  .agency-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .agency-cat {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .sample-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    padding: 2px 6px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .agency-desc {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.45;
+  }
+  .agency-metrics {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    padding: 8px 10px;
+    background: var(--surface-alt);
+    border-radius: 8px;
+  }
+  .star { color: #F59E0B; font-weight: 800; }
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tag-chip {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sub);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .price-wrap { display: flex; flex-direction: column; }
+  .price-lbl { font-size: 11px; color: var(--text-muted); }
+  .price-val { font-size: 16px; font-weight: 800; color: var(--text); }
+  .card-actions { display: flex; gap: 6px; }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  /* Portfolio Showcase View */
+  .section-head {
+    margin: 24px 0 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .section-sub { font-size: 13px; color: var(--text-muted); }
+
+  .pf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .pf-grid { grid-template-columns: 1fr; }
+  }
+  .pf-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .pf-biz { font-size: 12px; font-weight: 700; color: var(--primary); }
+  .pf-title { font-size: 16px; font-weight: 800; margin-top: 2px; }
+  .pf-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .pf-stat-lbl { font-size: 11px; color: var(--text-muted); }
+  .pf-stat-before { font-size: 15px; font-weight: 700; color: var(--text-sub); }
+  .pf-stat-after { font-size: 18px; font-weight: 800; color: var(--primary); }
+  .pf-arrow { font-size: 18px; color: var(--primary); font-weight: 800; }
+
+  /* Escrow / Safety Section */
+  .escrow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  @media (max-width: 760px) {
+    .escrow-grid { grid-template-columns: 1fr; }
+  }
+  .escrow-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .step-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .escrow-step h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  .escrow-step p { font-size: 13px; color: var(--text-sub); }
+
+  /* Contract List */
+  .contract-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 99px;
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-title { font-size: 17px; font-weight: 800; }
+  .close-btn {
+    border: none;
+    background: var(--surface-alt);
+    color: var(--text);
+    width: 30px;
+    height: 30px;
+    border-radius: 99px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .modal-tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .mtab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .mtab.active { background: var(--primary-soft); color: var(--primary); }
+
+  /* Package Select */
+  .pkg-list { display: flex; flex-direction: column; gap: 10px; }
+  .pkg-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.15s;
+  }
+  .pkg-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Form & Contract Box */
+  .contract-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .form-input {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--primary); }
+
+  .sig-pad {
+    border: 1.5px dashed var(--primary-border);
+    background: var(--surface);
+    border-radius: 10px;
+    height: 110px;
+    width: 100%;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .pay-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 520px) { .pay-methods { grid-template-columns: 1fr; } }
+  .pay-opt {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pay-opt.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    padding: 5px 0;
+  }
+  .receipt-total {
+    border-top: 1px solid var(--border);
+    margin-top: 6px;
+    padding-top: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .notice-bar {
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    color: var(--text-sub);
+    font-size: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .btn-block { width: 100%; padding: 12px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand" onclick="switchView('market')">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect width="28" height="28" rx="8" fill="#2563EB"/>
+        <path d="M8 14.5L12.2 18.5L20 10" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">푸드브릿지</span>
+      <span class="brand-tag">시안</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="주요 메뉴">
+      <button class="nav-tab active" data-view="market" onclick="switchView('market')">업체 찾기</button>
+      <button class="nav-tab" data-view="portfolios" onclick="switchView('portfolios')">성공 포트폴리오</button>
+      <button class="nav-tab" data-view="escrow" onclick="switchView('escrow')">계약·안전결제</button>
+      <button class="nav-tab" data-view="contracts" onclick="switchView('contracts')">
+        내 계약함 <span class="badge-count" id="contractCount">0</span>
+      </button>
+    </nav>
+
+    <button class="header-cta" onclick="openQuoteModal()">무료 맞춤 견적</button>
+  </div>
+</header>
+
+<!-- VIEW 1: MARKETPLACE -->
+<main id="view-market" class="view active">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">🛡️ 먹튀·허위매출 약속 0% · 표준 전자계약 &amp; 에스크로 정산</div>
+      <h1 class="hero-title">사장님 가게에 딱 맞는<br><span>검증된 외식업 마케팅 파트너</span></h1>
+      <p class="hero-sub">마케팅 업체별 실제 포트폴리오와 투명한 단가를 한눈에 비교하고, 플랫폼 안에서 표준 전자계약부터 에스크로 안전결제까지 한 번에 진행하세요.</p>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="예: 플레이스 상위노출, 릴스 촬영, 배달앱, 카페..." oninput="renderAgencies()">
+        <button class="search-btn" onclick="renderAgencies()">검색</button>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-val mono">12%</div>
+          <div class="trust-lbl">사전 검증 통과율 (사업자·실적 심사)</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val">에스크로 예치</div>
+          <div class="trust-lbl">1차 실행·리포트 확인 후 대금 정산</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val">광고비 직결</div>
+          <div class="trust-lbl">사장님 카드 직접 결제 · 마진 0원</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val mono">0원</div>
+          <div class="trust-lbl">소상공인 사장님 플랫폼 이용 수수료</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="filter-bar">
+      <div class="cat-pills" id="catPills">
+        <button class="pill active" data-cat="all" onclick="setCategory('all')">전체</button>
+        <button class="pill" data-cat="place" onclick="setCategory('place')">플레이스·지도</button>
+        <button class="pill" data-cat="shortform" onclick="setCategory('shortform')">릴스·숏폼</button>
+        <button class="pill" data-cat="delivery" onclick="setCategory('delivery')">배달앱·리뷰</button>
+        <button class="pill" data-cat="branding" onclick="setCategory('branding')">브랜딩·촬영</button>
+      </div>
+      <div class="filter-controls">
+        <select class="select-sm" id="budgetFilter" onchange="renderAgencies()">
+          <option value="all">예산 전체</option>
+          <option value="50">월 50만 원 이하</option>
+          <option value="100">월 50~100만 원</option>
+        </select>
+        <select class="select-sm" id="sortSelect" onchange="renderAgencies()">
+          <option value="rec">추천순</option>
+          <option value="rating">평점순</option>
+          <option value="price_asc">낮은 가격순</option>
+          <option value="deals">누적 계약순</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="notice-bar" style="margin-bottom:16px;">
+      ℹ️ 현재 화면의 입점 업체 6곳과 성과 수치는 <strong>플랫폼 구조 확인용 예시 데이터</strong>입니다. 실제 입점 업체 데이터로 바로 교체할 수 있습니다.
+    </div>
+
+    <div class="agency-grid" id="agencyGrid"></div>
+  </section>
+</main>
+
+<!-- VIEW 2: PORTFOLIOS -->
+<section id="view-portfolios" class="view container">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">검증된 실제 성과 포트폴리오</h2>
+      <p class="section-sub">업종별 전/후 지표와 투입 예산, 진행 내역을 투명하게 공개합니다.</p>
+    </div>
+  </div>
+  <div class="pf-grid" id="portfolioGrid"></div>
+</section>
+
+<!-- VIEW 3: ESCROW & CONTRACT INFO -->
+<section id="view-escrow" class="view container">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">사장님을 지키는 계약 · 안전결제 시스템</h2>
+      <p class="section-sub">크몽·위시켓 기준의 에스크로 정산과 외식업 표준 방어 조항이 자동 적용됩니다.</p>
+    </div>
+  </div>
+
+  <div class="escrow-grid">
+    <div class="escrow-step">
+      <span class="step-num">STEP 1</span>
+      <h3>표준 전자계약 체결</h3>
+      <p>순위·매출 보장 같은 허위 구두 약속을 배제하고, 중도 해지 일할 정산 및 위약금 상한(10%)이 명시된 표준 계약서로 서명합니다.</p>
+    </div>
+    <div class="escrow-step">
+      <span class="step-num">STEP 2</span>
+      <h3>에스크로 안전결제</h3>
+      <p>결제 금액은 대행사로 바로 넘어가지 않고 플랫폼이 안전하게 보관합니다. 카드·간편결제·법인 계좌이체를 모두 지원합니다.</p>
+    </div>
+    <div class="escrow-step">
+      <span class="step-num">STEP 3</span>
+      <h3>실행 확인 후 정산</h3>
+      <p>세팅 완료 및 월간 성과 리포트가 제출되고 사장님이 승인해야 대행사에 대금이 지급됩니다. 광고비는 사장님 카드로 직접 결제합니다.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <h3 style="font-size:16px;font-weight:800;">실제 서비스 연동 시 연결되는 외부 모듈</h3>
+    <p class="agency-desc">현재 미니앱에서는 <strong>전자서명 및 에스크로 결제 흐름을 직접 시뮬레이션</strong>해 보실 수 있습니다. 실제 런칭 시에는 아래 실서비스 API를 연결합니다.</p>
+    <div class="tags-row">
+      <span class="tag-chip">전자계약: 모두싸인 / 이폼사인 API</span>
+      <span class="tag-chip">안전결제: 토스페이먼츠 / 포트원 에스크로</span>
+      <span class="tag-chip">사업자 검증: 국세청 휴폐업 조회 API</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 4: MY CONTRACTS -->
+<section id="view-contracts" class="view container">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">내 계약 · 결제 내역</h2>
+      <p class="section-sub">플랫폼 내에서 서명하고 에스크로 결제한 계약 건이 저장됩니다.</p>
+    </div>
+  </div>
+  <div id="contractsList"></div>
+</section>
+
+<!-- AGENCY DETAIL & CHECKOUT MODAL -->
+<div class="modal-backdrop" id="agencyModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">업체 상세</div>
+      <button class="close-btn" onclick="closeModal('agencyModal')" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- FREE QUOTE MODAL -->
+<div class="modal-backdrop" id="quoteModal">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:480px;">
+    <div class="modal-head">
+      <div class="modal-title">무료 맞춤 업체 추천받기</div>
+      <button class="close-btn" onclick="closeModal('quoteModal')" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="agency-desc">가게 업종과 월 예산을 남겨주시면 조건에 맞는 검증 업체 3곳의 견적을 비교해 드립니다.</p>
+      <div class="form-group">
+        <label class="form-label">매장 업종 / 지역</label>
+        <input class="form-input" id="qBiz" placeholder="예: 고기집 / 서울 강남구">
+      </div>
+      <div class="form-group">
+        <label class="form-label">필요한 마케팅 분야</label>
+        <select class="form-input" id="qNeed">
+          <option>네이버 플레이스·지도 상위노출</option>
+          <option>인스타 릴스·유튜브 숏츠 촬영</option>
+          <option>배달앱 최적화·리뷰 관리</option>
+          <option>전체 통합 진단 및 컨설팅</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">희망 월 예산</label>
+        <select class="form-input" id="qBudget">
+          <option>50만 원 이하</option>
+          <option>50만 ~ 100만 원</option>
+          <option>100만 원 이상</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="submitQuote()">맞춤 견적 요청 저장하기</button>
+      <div id="qDoneMsg" class="notice-bar" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const AGENCIES = [
+  {
+    id: 'placelab',
+    name: '플레이스랩',
+    cat: 'place',
+    catLabel: '플레이스·지도',
+    verified: true,
+    rating: 4.9,
+    reviews: 84,
+    deals: 142,
+    repeatRate: '86%',
+    responseTime: '평균 12분',
+    minPrice: 550000,
+    minMonths: 3,
+    summary: '네이버 스마트플레이스 SEO·예약 전환·블로그 체험단 구조화 전문',
+    tags: ['대표키워드 세팅', '저장·알림 전환', '체험단 필터링'],
+    color: '#2563EB',
+    packages: [
+      { name: 'Basic · 플레이스 진단 & 세팅', price: 390000, desc: '키워드 5종 교체, 메뉴·사진 정렬, 상세설명 리라이팅 (1회)' },
+      { name: 'Standard · 월간 플레이스 통합관리', price: 550000, desc: '주 1회 새소식·쿠폰 운영, 체험단 4팀 검수, 월간 유입 리포트' },
+      { name: 'Pro · 플레이스 + 검색광고 동시 운영', price: 790000, desc: 'Standard 전체 + 플레이스 광고 세팅·비효율 키워드 차단' }
+    ],
+    portfolios: [
+      { biz: '숙성 삼겹살 전문점 (경기도)', title: '플레이스 유입 +184% · 예약 전환 2.6배', beforeLbl: '월 플레이스 유입', before: '1,420회', afterLbl: '3개월 후 유입', after: '4,030회', detail: '홍보성 금칙어 제거 및 단체석 예약 상품 분리, 메뉴 대표사진 5종 재촬영 적용' },
+      { biz: '한식 솥밥 전문점 (서울)', title: '길찾기 클릭 +112% · 신규 유입 비중 확대', beforeLbl: '월 길찾기 클릭', before: '380건', afterLbl: '2개월 후 클릭', after: '806건', detail: '점심 직장인 타깃 키워드 재편 및 알림받기 1인 무료 음료 쿠폰 루틴 도입' }
+    ]
+  },
+  {
+    id: 'shortformkitchen',
+    name: '숏폼키친',
+    cat: 'shortform',
+    catLabel: '릴스·숏폼',
+    verified: true,
+    rating: 4.8,
+    reviews: 62,
+    deals: 98,
+    repeatRate: '81%',
+    responseTime: '평균 20분',
+    minPrice: 800000,
+    minMonths: 2,
+    summary: '매장 방문 촬영 후 릴스·숏츠·틱톡 3채널 동시 편집 및 지역 타깃 부스팅',
+    tags: ['방문 촬영 2시간', '릴스 월 8편', '로컬 타깃 광고'],
+    color: '#0284C7',
+    packages: [
+      { name: 'Lite · 월 4편 숏폼 제작', price: 590000, desc: '월 1회 방문 촬영(1.5시간) + 릴스·숏츠 4편 편집 납품' },
+      { name: 'Standard · 월 8편 + 업로드 대행', price: 800000, desc: '방문 촬영 2회 + 8편 제작·자막·채널 업로드 + 지역 광고 세팅' },
+      { name: 'Pro · 월 12편 + 인플루언서 시딩', price: 1200000, desc: 'Standard 전체 + 지역 푸드 크리에이터 3인 협업 매칭' }
+    ],
+    portfolios: [
+      { biz: '디저트 카페 (인천)', title: '신메뉴 릴스 합산 12.4만 조회 · 주말 웨이팅', beforeLbl: '일 평균 영수증', before: '68건', afterLbl: '캠페인 후', after: '129건', detail: '시그니처 메뉴 제조 과정 15초 후킹 편집 및 반경 5km 인스타그램 타깃 부스팅' },
+      { biz: '야키토리 전문점 (부산)', title: '저장·공유율 4.8% 달성 및 2030 방문 확대', beforeLbl: '인스타 프로필 방문', before: '월 420회', afterLbl: '2개월 후', after: '월 3,890회', detail: '오픈 키친 불쇼·꼬치 굽는 사운드 ASMR 숏폼 시리즈 6편 연속 배포' }
+    ]
+  },
+  {
+    id: 'baeminbooster',
+    name: '배민부스터',
+    cat: 'delivery',
+    catLabel: '배달앱·리뷰',
+    verified: true,
+    rating: 4.9,
+    reviews: 109,
+    deals: 195,
+    repeatRate: '89%',
+    responseTime: '평균 10분',
+    minPrice: 450000,
+    minMonths: 3,
+    summary: '배민·쿠팡이츠 울트라콜 효율 분석, 썸네일·메뉴 구성 및 재주문 CRM 설계',
+    tags: ['울트라콜 재배치', '객단가 업셀링', '리뷰 답글 대행'],
+    color: '#1D4ED8',
+    packages: [
+      { name: 'Basic · 배달앱 진단 & 메뉴판 개편', price: 450000, desc: '깃발 상권 분석, 대표메뉴·옵션 구조 개편, 주간 클릭 리포트' },
+      { name: 'Standard · 월간 운영 + 리뷰 답글', price: 650000, desc: 'Basic 전체 + 매일 고객 리뷰 맞춤 답글 및 쿠폰 효율 점검' },
+      { name: 'Pro · 3대 배달앱 통합 성장', price: 900000, desc: '배민·쿠팡이츠·요기요 동시 최적화 및 신규 매장 부스팅' }
+    ],
+    portfolios: [
+      { biz: '프랜차이즈 치킨 가맹점 (대구)', title: '비효율 깃발 5개 정리 후 ROAS +62% 개선', beforeLbl: '배달 광고비 대비 매출', before: '340%', afterLbl: '개선 후 ROAS', after: '551%', detail: '주문 전환 없는 외곽 깃발 해지 후 오피스·원룸 밀집 블록 집중 재배치' },
+      { biz: '프리미엄 분식 전문점 (서울)', title: '세트 옵션 개편으로 평균 객단가 4,200원 상승', beforeLbl: '평균 주문 금액', before: '16,800원', afterLbl: '개편 후 객단가', after: '21,000원', detail: '1인+사이드 결합 메뉴 최상단 고정 및 재주문 할인 쿠폰 자동 발행' }
+    ]
+  },
+  {
+    id: 'tableframe',
+    name: '테이블프레임',
+    cat: 'branding',
+    catLabel: '브랜딩·촬영',
+    verified: true,
+    rating: 4.8,
+    reviews: 47,
+    deals: 71,
+    repeatRate: '78%',
+    responseTime: '평균 30분',
+    minPrice: 490000,
+    minMonths: 1,
+    summary: '음식 전문 푸드스타일링 촬영·플레이스 대표사진·배달앱 메뉴 이미지 제작',
+    tags: ['푸드스타일링', '메뉴판 리뉴얼', '원본 100% 제공'],
+    color: '#2563EB',
+    packages: [
+      { name: 'Single · 핵심 메뉴 15컷 촬영', price: 490000, desc: '매장 방문 촬영(3시간), 보정본 15컷 + 플레이스·배달앱 규격 리사이징' },
+      { name: 'Full · 전 메뉴 + 매장 인테리어 35컷', price: 850000, desc: '음식·내외부·주방 연출 35컷 + 메뉴판 디자인 파일 포함' }
+    ],
+    portfolios: [
+      { biz: '샤브샤브 전문점 (수원)', title: '배달앱 썸네일 교체만으로 주문 전환율 1.7배', beforeLbl: '메뉴 클릭→주문율', before: '8.4%', afterLbl: '교체 후 전환율', after: '14.3%', detail: '어두운 스마트폰 사진을 자연광 푸드스타일링 컷으로 전면 교체' }
+    ]
+  },
+  {
+    id: 'localcrm',
+    name: '단골노트',
+    cat: 'delivery',
+    catLabel: '배달앱·리뷰',
+    verified: true,
+    rating: 4.7,
+    reviews: 39,
+    deals: 64,
+    repeatRate: '82%',
+    responseTime: '평균 25분',
+    minPrice: 390000,
+    minMonths: 2,
+    summary: '카카오톡 채널 친구 모객·재방문 알림톡·테이블 QR 리뷰 자동화 구축',
+    tags: ['카톡 채널 자동화', 'QR 리뷰 이벤트', '단골 재방문'],
+    color: '#0369A1',
+    packages: [
+      { name: 'Starter · 매장 QR & 카톡 채널 세팅', price: 390000, desc: '테이블 QR 안내물 제작 + 카톡 채널 자동응답·쿠폰 발급 세팅' },
+      { name: 'Growth · 월간 메시지 캠페인 대행', price: 590000, desc: 'Starter + 월 2회 비수기·신메뉴 알림톡 발송 및 성과 분석' }
+    ],
+    portfolios: [
+      { biz: '중식 레스토랑 (성남)', title: '3개월 만에 카톡 단골 채널 1,100명 확보', beforeLbl: '평일 비수기 매출', before: '기준 100%', afterLbl: '알림톡 발송일', after: '평균 148%', detail: '비 오는 날·화요일 한정 군만두 서비스 쿠폰 발송으로 평일 테이블 회전 개선' }
+    ]
+  },
+  {
+    id: 'foodgrowth',
+    name: '푸드그로스',
+    cat: 'place',
+    catLabel: '플레이스·지도',
+    verified: true,
+    rating: 4.9,
+    reviews: 53,
+    deals: 89,
+    repeatRate: '85%',
+    responseTime: '평균 18분',
+    minPrice: 750000,
+    minMonths: 3,
+    summary: '신규 오픈·리브랜딩 매장 전용 네이버+인스타+당근 로컬 통합 런칭 패키지',
+    tags: ['오픈 초기 세팅', '당근 동네홍보', '통합 대시보드'],
+    color: '#1E40AF',
+    packages: [
+      { name: 'Launch · 4주 통합 런칭 패키지', price: 750000, desc: '플레이스+인스타+당근 비즈프로필 초기 세팅 및 4주 집중 운영' },
+      { name: 'Scale · 월간 3채널 통합 대행', price: 1100000, desc: '전담 마케터 배정, 주간 성과 미팅, 3채널 콘텐츠·광고 통합 관리' }
+    ],
+    portfolios: [
+      { biz: '파스타·양식 비스트로 (서울)', title: '오픈 45일 만에 네이버 예약 월 310건 달성', beforeLbl: '오픈 첫 주 예약', before: '18건', afterLbl: '6주차 주간 예약', after: '82건', detail: '반경 3km 당근 동네홍보 + 플레이스 얼리버드 예약 혜택 동시 집행' }
+    ]
+  }
+];
+
+let currentCat = 'all';
+let currentAgency = null;
+let selectedPkgIdx = 0;
+let selectedPayMethod = '신용·체크카드';
+let hasSigned = false;
+
+function getContracts() {
+  const list = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('fb_contract_')) {
+      try { list.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+    }
+  }
+  return list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+}
+
+function updateContractBadge() {
+  document.getElementById('contractCount').textContent = getContracts().length;
+}
+
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.view === name);
+  });
+  if (name === 'portfolios') renderPortfolios();
+  if (name === 'contracts') renderContracts();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setCategory(cat) {
+  currentCat = cat;
+  document.querySelectorAll('#catPills .pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.cat === cat);
+  });
+  renderAgencies();
+}
+
+function fmtWon(n) {
+  return Number(n).toLocaleString('ko-KR') + '원';
+}
+
+function renderAgencies() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const budget = document.getElementById('budgetFilter').value;
+  const sort = document.getElementById('sortSelect').value;
+
+  let list = AGENCIES.filter(a => {
+    if (currentCat !== 'all' && a.cat !== currentCat) return false;
+    if (budget === '50' && a.minPrice > 500000) return false;
+    if (budget === '100' && (a.minPrice <= 500000 || a.minPrice > 1000000)) return false;
+    if (q) {
+      const hay = (a.name + ' ' + a.catLabel + ' ' + a.summary + ' ' + a.tags.join(' ')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+  if (sort === 'price_asc') list.sort((a, b) => a.minPrice - b.minPrice);
+  if (sort === 'deals') list.sort((a, b) => b.deals - a.deals);
+
+  const grid = document.getElementById('agencyGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:36px;">
+      <p style="font-weight:700;margin-bottom:6px;">조건에 맞는 업체가 없습니다.</p>
+      <p class="agency-desc">검색어나 예산 필터를 초기화해 보세요.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(a => `
+    <article class="card">
+      <div class="card-top">
+        <div class="agency-id">
+          <div class="agency-logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 17L10 11L14 15L20 8" stroke="${a.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="20" cy="8" r="2.2" fill="${a.color}"/>
+            </svg>
+          </div>
+          <div>
+            <div class="agency-name">
+              ${a.name}
+              <span class="verified-badge">✓ 인증</span>
+            </div>
+            <div class="agency-cat">${a.catLabel} · 최소 ${a.minMonths}개월</div>
+          </div>
+        </div>
+        <span class="sample-tag">예시</span>
+      </div>
+
+      <p class="agency-desc">${a.summary}</p>
+
+      <div class="agency-metrics">
+        <span><span class="star">★ ${a.rating}</span> (${a.reviews})</span>
+        <span>·</span>
+        <span>계약 <strong>${a.deals}건</strong></span>
+        <span>·</span>
+        <span>재계약 ${a.repeatRate}</span>
+      </div>
+
+      <div class="tags-row">
+        ${a.tags.map(t => `<span class="tag-chip">${t}</span>`).join('')}
+      </div>
+
+      <div class="card-footer">
+        <div class="price-wrap">
+          <span class="price-lbl">월 관리 기준 (VAT 별도)</span>
+          <span class="price-val mono">${fmtWon(a.minPrice)}~</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-outline" onclick="openAgencyModal('${a.id}', 'portfolio')">포트폴리오</button>
+          <button class="btn btn-primary" onclick="openAgencyModal('${a.id}', 'contract')">계약·결제</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderPortfolios() {
+  const all = [];
+  AGENCIES.forEach(a => a.portfolios.forEach(p => all.push({ agency: a, ...p })));
+  document.getElementById('portfolioGrid').innerHTML = all.map(item => `
+    <div class="pf-card">
+      <div class="pf-head">
+        <div>
+          <div class="pf-biz">${item.agency.name} · ${item.biz}</div>
+          <div class="pf-title">${item.title}</div>
+        </div>
+        <span class="sample-tag">예시 사례</span>
+      </div>
+      <div class="pf-compare">
+        <div>
+          <div class="pf-stat-lbl">${item.beforeLbl}</div>
+          <div class="pf-stat-before mono">${item.before}</div>
+        </div>
+        <div class="pf-arrow">→</div>
+        <div>
+          <div class="pf-stat-lbl">${item.afterLbl}</div>
+          <div class="pf-stat-after mono">${item.after}</div>
+        </div>
+      </div>
+      <p class="agency-desc">${item.detail}</p>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="openAgencyModal('${item.agency.id}', 'packages')">이 업체 상품 보기 →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderContracts() {
+  const list = getContracts();
+  const el = document.getElementById('contractsList');
+  if (!list.length) {
+    el.innerHTML = `<div class="card" style="text-align:center;padding:40px;">
+      <p style="font-weight:800;font-size:15px;margin-bottom:6px;">아직 체결한 계약이 없습니다</p>
+      <p class="agency-desc" style="margin-bottom:14px;">업체 카드에서 '계약·결제'를 누르면 표준 전자계약과 에스크로 결제 흐름을 바로 체험할 수 있습니다.</p>
+      <div><button class="btn btn-primary" onclick="switchView('market')">업체 둘러보기</button></div>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(c => `
+    <div class="contract-card">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:15px;">${c.agencyName} · ${c.pkgName}</strong>
+          <span class="status-pill">${c.status}</span>
+        </div>
+        <div class="agency-desc">계약자: ${c.storeName} (${c.ownerName}) · 결제수단: ${c.payMethod} · 계약번호 <span class="mono">${c.id}</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="mono" style="font-size:16px;font-weight:800;color:var(--primary);">${fmtWon(c.total)}</div>
+        <div style="font-size:11.5px;color:var(--text-muted);">${c.date}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openAgencyModal(agencyId, tab) {
+  currentAgency = AGENCIES.find(a => a.id === agencyId);
+  selectedPkgIdx = 0;
+  document.getElementById('modalTitle').textContent = `${currentAgency.name} (${currentAgency.catLabel})`;
+  renderModalTab(tab || 'packages');
+  document.getElementById('agencyModal').classList.add('open');
+}
+
+function renderModalTab(tab) {
+  const a = currentAgency;
+  const body = document.getElementById('modalBody');
+  const tabsHtml = `
+    <div class="modal-tabs">
+      <button class="mtab ${tab === 'packages' ? 'active' : ''}" onclick="renderModalTab('packages')">상품·단가</button>
+      <button class="mtab ${tab === 'portfolio' ? 'active' : ''}" onclick="renderModalTab('portfolio')">포트폴리오 (${a.portfolios.length})</button>
+      <button class="mtab ${tab === 'contract' ? 'active' : ''}" onclick="renderModalTab('contract')">전자계약 · 안전결제</button>
+    </div>
+  `;
+
+  if (tab === 'packages') {
+    body.innerHTML = tabsHtml + `
+      <div class="agency-metrics">
+        <span><span class="star">★ ${a.rating}</span> 후기 ${a.reviews}건</span>
+        <span>·</span>
+        <span>응답 ${a.responseTime}</span>
+        <span>·</span>
+        <span>최소 ${a.minMonths}개월</span>
+      </div>
+      <div class="pkg-list">
+        ${a.packages.map((p, i) => `
+          <div class="pkg-item ${selectedPkgIdx === i ? 'selected' : ''}" onclick="selectedPkgIdx=${i};renderModalTab('packages')">
+            <div>
+              <div style="font-weight:800;font-size:14.5px;margin-bottom:3px;">${p.name}</div>
+              <div class="agency-desc">${p.desc}</div>
+            </div>
+            <div class="mono" style="font-weight:800;font-size:15px;color:var(--primary);white-space:nowrap;">${fmtWon(p.price)}</div>
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary btn-block" onclick="renderModalTab('contract')">선택한 상품으로 전자계약 · 결제 진행 →</button>
+    `;
+  } else if (tab === 'portfolio') {
+    body.innerHTML = tabsHtml + a.portfolios.map(p => `
+      <div class="pf-card">
+        <div class="pf-biz">${p.biz}</div>
+        <div class="pf-title">${p.title}</div>
+        <div class="pf-compare">
+          <div><div class="pf-stat-lbl">${p.beforeLbl}</div><div class="pf-stat-before mono">${p.before}</div></div>
+          <div class="pf-arrow">→</div>
+          <div><div class="pf-stat-lbl">${p.afterLbl}</div><div class="pf-stat-after mono">${p.after}</div></div>
+        </div>
+        <p class="agency-desc">${p.detail}</p>
+      </div>
+    `).join('') + `<button class="btn btn-primary btn-block" onclick="renderModalTab('contract')">이 업체와 계약 · 결제하기 →</button>`;
+  } else if (tab === 'contract') {
+    const pkg = a.packages[selectedPkgIdx] || a.packages[0];
+    const vat = Math.round(pkg.price * 0.1);
+    const total = pkg.price + vat;
+    hasSigned = false;
+    body.innerHTML = tabsHtml + `
+      <div class="notice-bar">
+        선택 상품: <strong>${pkg.name}</strong> (<span class="mono">${fmtWon(pkg.price)}</span>, VAT 별도)
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">1. 표준 전자계약서 핵심 조항</label>
+        <div class="contract-box">
+          ① <strong>허위 약속 금지</strong>: 플랫폼 검색 순위·매출액을 보장하는 구두 약속은 효력이 없습니다.<br>
+          ② <strong>광고비 직결</strong>: 매체 광고비는 대행사가 보관하지 않고 사장님 카드로 직접 결제합니다.<br>
+          ③ <strong>중도 해지 정산</strong>: 진행 일수만큼 일할 정산하며, 잔여 기간 위약금은 최대 10%를 넘지 않습니다.<br>
+          ④ <strong>에스크로 보호</strong>: 1차 세팅 및 월간 리포트 승인 전까지 결제 대금은 플랫폼에 안전 예치됩니다.
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">상호명</label>
+          <input class="form-input" id="cStore" placeholder="예: 온기식당">
+        </div>
+        <div class="form-group">
+          <label class="form-label">대표자 성함</label>
+          <input class="form-input" id="cOwner" placeholder="예: 홍길동">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label class="form-label">2. 전자서명 (아래 칸에 서명해 주세요)</label>
+          <button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:11px;" onclick="clearSig()">지우기</button>
+        </div>
+        <canvas id="sigCanvas" class="sig-pad"></canvas>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3. 에스크로 결제수단 선택</label>
+        <div class="pay-methods" id="payMethods">
+          ${['신용·체크카드', '간편결제 (토스/카카오)', '법인 계좌이체'].map(m => `
+            <div class="pay-opt ${selectedPayMethod === m ? 'selected' : ''}" onclick="selectPayMethod(this, '${m}')">${m}</div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="contract-box">
+        <div class="receipt-row"><span>공급가액</span><span class="mono">${fmtWon(pkg.price)}</span></div>
+        <div class="receipt-row"><span>부가세 (10%)</span><span class="mono">${fmtWon(vat)}</span></div>
+        <div class="receipt-row"><span>소상공인 에스크로 수수료</span><span class="mono" style="color:var(--success);">0원 (면제)</span></div>
+        <div class="receipt-row receipt-total"><span>총 결제 예정 금액</span><span class="mono">${fmtWon(total)}</span></div>
+      </div>
+
+      <div id="cErr" style="color:#DC2626;font-size:12.5px;font-weight:700;display:none;"></div>
+      <button class="btn btn-primary btn-block" onclick="completeContract(${total})">전자계약 서명 및 에스크로 결제 (시뮬레이션)</button>
+    `;
+    initSigCanvas();
+  }
+}
+
+function selectPayMethod(el, method) {
+  selectedPayMethod = method;
+  document.querySelectorAll('#payMethods .pay-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function initSigCanvas() {
+  const canvas = document.getElementById('sigCanvas');
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width || 560;
+  canvas.height = 110;
+  const ctx = canvas.getContext('2d');
+  ctx.strokeStyle = '#2563EB';
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = 'round';
+  let drawing = false;
+
+  const getPos = e => {
+    const r = canvas.getBoundingClientRect();
+    const touch = e.touches ? e.touches[0] : e;
+    return { x: touch.clientX - r.left, y: touch.clientY - r.top };
+  };
+  const start = e => { drawing = true; hasSigned = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  const move = e => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+  const end = () => { drawing = false; };
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, { passive: true });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  window.addEventListener('touchend', end);
+}
+
+function clearSig() {
+  const c = document.getElementById('sigCanvas');
+  if (!c) return;
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  hasSigned = false;
+}
+
+function completeContract(total) {
+  const storeName = document.getElementById('cStore').value.trim();
+  const ownerName = document.getElementById('cOwner').value.trim();
+  const err = document.getElementById('cErr');
+
+  if (!storeName || !ownerName) {
+    err.textContent = '상호명과 대표자 성함을 입력해 주세요.';
+    err.style.display = 'block';
+    return;
+  }
+  if (!hasSigned) {
+    err.textContent = '전자서명 칸에 서명해 주세요.';
+    err.style.display = 'block';
+    return;
+  }
+
+  const pkg = currentAgency.packages[selectedPkgIdx] || currentAgency.packages[0];
+  const id = 'FB-' + Math.floor(100000 + Math.random() * 900000);
+  const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+  const record = {
+    id,
+    agencyId: currentAgency.id,
+    agencyName: currentAgency.name,
+    pkgName: pkg.name,
+    total,
+    storeName,
+    ownerName,
+    payMethod: selectedPayMethod,
+    status: '에스크로 예치 완료 (시뮬레이션)',
+    date: now,
+    createdAt: new Date().toISOString()
+  };
+
+  localStorage.setItem('fb_contract_' + id, JSON.stringify(record));
+  updateContractBadge();
+
+  document.getElementById('modalBody').innerHTML = `
+    <div style="text-align:center;padding:12px 0;">
+      <div style="width:52px;height:52px;border-radius:99px;background:var(--success-soft);color:var(--success);display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin-bottom:12px;">✓</div>
+      <h3 style="font-size:19px;font-weight:800;margin-bottom:6px;">전자계약 및 에스크로 예치 완료</h3>
+      <p class="agency-desc">계약 내역이 <strong>내 계약함</strong>에 안전하게 저장되었습니다.</p>
+    </div>
+    <div class="contract-box">
+      <div class="receipt-row"><span>계약번호</span><span class="mono">${id}</span></div>
+      <div class="receipt-row"><span>파트너 업체</span><strong>${currentAgency.name}</strong></div>
+      <div class="receipt-row"><span>상품</span><span>${pkg.name}</span></div>
+      <div class="receipt-row"><span>결제수단</span><span>${selectedPayMethod}</span></div>
+      <div class="receipt-row receipt-total"><span>예치 금액</span><span class="mono">${fmtWon(total)}</span></div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-outline btn-block" onclick="closeModal('agencyModal');switchView('contracts')">내 계약함 보기</button>
+      <button class="btn btn-primary btn-block" onclick="closeModal('agencyModal')">확인</button>
+    </div>
+  `;
+}
+
+function openQuoteModal() {
+  document.getElementById('qDoneMsg').style.display = 'none';
+  document.getElementById('quoteModal').classList.add('open');
+}
+
+function submitQuote() {
+  const biz = document.getElementById('qBiz').value.trim();
+  const need = document.getElementById('qNeed').value;
+  const budget = document.getElementById('qBudget').value;
+  if (!biz) return;
+  const id = 'Q-' + Date.now();
+  localStorage.setItem('fb_quote_' + id, JSON.stringify({ id, biz, need, budget, date: new Date().toISOString() }));
+  const msg = document.getElementById('qDoneMsg');
+  msg.innerHTML = `✅ <strong>${biz}</strong> 조건(${need} · ${budget})으로 맞춤 견적 요청이 저장되었습니다.`;
+  msg.style.display = 'block';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+renderAgencies();
+updateContractBadge();
+</script>
+</body>
+</html>
