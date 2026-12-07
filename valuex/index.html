@@ -2048,6 +2048,12 @@ const CONTACT_HOURS = "평일 10:00~19:00";
   var c = document.getElementById("form-consult");
   if (q) handle(q, "questionnaire");
   if (c) handle(c, "consult");
+
+  // 키가 설정돼 있으면 JS 없이 제출해도 동작하도록 hidden 필드에도 채운다
+  if (WEB3FORMS_ACCESS_KEY) {
+    var keys = document.querySelectorAll('form input[name="access_key"]');
+    for (var n = 0; n < keys.length; n++) keys[n].value = WEB3FORMS_ACCESS_KEY;
+  }
 })();
 </script>
 </body>
