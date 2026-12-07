@@ -361,8 +361,11 @@
     line-height: 1.45;
   }
   @media (max-width: 760px) {
-    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .trust-wrap { margin-top: -32px; }
+    .trust-item { padding: 14px 13px 13px; }
+    .trust-val { font-size: 16px; letter-spacing: -0.04em; }
+    .trust-lbl { font-size: 11.5px; }
   }
 
   /* ── Sections ── */
@@ -1219,7 +1222,7 @@
     .hero-inner { padding: 56px 20px 78px; }
     .consult-band { padding: 56px 0; }
     .hero-shade {
-      background: linear-gradient(180deg, rgba(7, 12, 24, 0.94) 0%, rgba(7, 12, 24, 0.86) 60%, rgba(7, 12, 24, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.9) 0%, rgba(7, 12, 24, 0.78) 55%, rgba(7, 12, 24, 0.7) 100%);
     }
     .hero-bg img { object-position: center 62%; }
   }
@@ -1289,7 +1292,7 @@
     <div class="container">
       <div class="trust-grid">
         <div class="trust-item">
-          <div class="trust-val mono"><i>8번</i> · 2,000만 원</div>
+          <div class="trust-val mono"><i>8번</i> · 2,000만&nbsp;원</div>
           <div class="trust-lbl">마케팅 사기 피해, 직접 겪었습니다</div>
         </div>
         <div class="trust-item">
@@ -1301,7 +1304,7 @@
           <div class="trust-lbl">매장을 보고 견적과 전략을 냅니다</div>
         </div>
         <div class="trust-item">
-          <div class="trust-val mono">광고비 마진 <i>0원</i></div>
+          <div class="trust-val mono">광고비 마진&nbsp;<i>0원</i></div>
           <div class="trust-lbl">사장님 계정에서 직접 결제</div>
         </div>
       </div>
