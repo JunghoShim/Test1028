@@ -394,7 +394,8 @@
   .table-wrap {
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    overflow: hidden;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     background: var(--surface);
     box-shadow: var(--shadow-sm);
   }
@@ -432,7 +433,7 @@
   }
   .compare thead .us { color: var(--primary); }
   @media (max-width: 640px) {
-    .compare { font-size: 13px; }
+    .compare { font-size: 13px; min-width: 540px; }
     .compare th, .compare td { padding: 11px 10px; }
     .compare td:first-child { width: 18%; }
   }
@@ -1217,6 +1218,10 @@
     .section { padding: 58px 0; }
     .hero-inner { padding: 56px 20px 78px; }
     .consult-band { padding: 56px 0; }
+    .hero-shade {
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.94) 0%, rgba(7, 12, 24, 0.86) 60%, rgba(7, 12, 24, 0.78) 100%);
+    }
+    .hero-bg img { object-position: center 62%; }
   }
 </style>
 </head>
