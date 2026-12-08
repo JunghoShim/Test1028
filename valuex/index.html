@@ -224,29 +224,35 @@
     color: #fff;
     overflow: hidden;
   }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-  }
-  .hero-bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 55%;
-    opacity: 0.62;
-  }
-  .hero-shade {
+  .hero::before {
+    content: "";
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(100deg, rgba(7, 12, 24, 0.94) 0%, rgba(7, 12, 24, 0.82) 40%, rgba(7, 12, 24, 0.34) 78%, rgba(7, 12, 24, 0.5) 100%);
+      radial-gradient(900px 520px at 90% -12%, rgba(37, 99, 235, 0.34), transparent 68%),
+      radial-gradient(760px 460px at -6% 112%, rgba(30, 64, 175, 0.24), transparent 70%);
+    pointer-events: none;
   }
   .hero-inner {
     position: relative;
     z-index: 2;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 76px 20px 96px;
+    padding: 72px 20px 84px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 52px;
+    align-items: center;
+  }
+  .hero-copy { min-width: 0; }
+  .hero-visual { position: relative; min-width: 0; }
+  .hero-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 26px 60px rgba(2, 6, 23, 0.55);
   }
   .hero-badge {
     display: inline-flex;
@@ -686,11 +692,14 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
+    counter-reset: pf;
   }
   @media (max-width: 980px) { .pf-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 620px) { .pf-grid { grid-template-columns: 1fr; } }
 
   .pf-card {
+    position: relative;
+    counter-increment: pf;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -700,25 +709,33 @@
     box-shadow: var(--shadow-sm);
     transition: transform .18s, box-shadow .18s, border-color .18s;
   }
+  .pf-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), rgba(37, 99, 235, 0.06));
+  }
+  .pf-card::after {
+    content: counter(pf, decimal-leading-zero);
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: var(--primary);
+    opacity: .32;
+  }
   .pf-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
     border-color: var(--primary-border);
   }
-  .pf-thumb {
-    aspect-ratio: 16 / 10;
-    background: var(--surface-alt);
-    overflow: hidden;
-  }
-  .pf-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .4s;
-  }
-  .pf-card:hover .pf-thumb img { transform: scale(1.03); }
   .pf-body {
-    padding: 16px 18px 18px;
+    padding: 20px 18px 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -727,11 +744,20 @@
   .pf-meta {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     font-size: 11.5px;
     font-weight: 700;
+    padding-right: 30px;
   }
-  .pf-biz { color: var(--primary); }
+  .pf-biz {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
   .pf-loc {
     color: var(--text-muted);
     font-weight: 600;
@@ -742,10 +768,10 @@
     color: var(--border);
   }
   .pf-title {
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 800;
     letter-spacing: -0.01em;
-    margin-top: -4px;
+    margin-top: -2px;
   }
   .pf-lines {
     list-style: none;
@@ -770,17 +796,19 @@
   .pf-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 4px;
     margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
+    padding: 11px 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
   }
   .pf-stats div {
     min-width: 0;
   }
   .pf-stats b {
     display: block;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     color: var(--primary);
     letter-spacing: -0.02em;
@@ -790,6 +818,7 @@
   }
   .pf-stats span {
     display: block;
+    margin-top: 1px;
     font-size: 10.5px;
     color: var(--text-muted);
     white-space: nowrap;
@@ -1219,12 +1248,13 @@
 
   @media (max-width: 760px) {
     .section { padding: 58px 0; }
-    .hero-inner { padding: 56px 20px 78px; }
+    .hero-inner { padding: 52px 20px 66px; gap: 34px; }
     .consult-band { padding: 56px 0; }
-    .hero-shade {
-      background: linear-gradient(180deg, rgba(7, 12, 24, 0.9) 0%, rgba(7, 12, 24, 0.78) 55%, rgba(7, 12, 24, 0.7) 100%);
-    }
-    .hero-bg img { object-position: center 62%; }
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual img { border-radius: 16px; }
   }
 </style>
 </head>
@@ -1268,22 +1298,23 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=1600&q=80&auto=format&fit=crop" alt="">
-    </div>
-    <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-inner">
-      <div class="hero-badge"><span class="dot"></span>방문 없이 견적 없음 · 요식업 매장만</div>
-      <h1>매장을 안 보고<br>견적 내는 마케팅,<br><em>이제 그만.</em></h1>
-      <p class="lead">
-        마케팅 업체에 8번, 약 2,000만 원을 잃었습니다. 계약서는 그럴듯했고 매출은 그대로였습니다.
-        네이버 공식대행사 두 곳에서 실무를 익혀 직접 차렸습니다.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#consult">무료 1차 진단 신청</a>
-        <a class="btn btn-ghost" href="#questionnaire">사전 질문지 작성하기</a>
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="dot"></span>방문 없이 견적 없음 · 요식업 매장만</div>
+        <h1>매장을 안 보고<br>견적 내는 마케팅,<br><em>이제 그만.</em></h1>
+        <p class="lead">
+          마케팅 업체에 8번, 약 2,000만 원을 잃었습니다. 계약서는 그럴듯했고 매출은 그대로였습니다.
+          네이버 공식대행사 두 곳에서 실무를 익혀 직접 차렸습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#consult">무료 1차 진단 신청</a>
+          <a class="btn btn-ghost" href="#questionnaire">사전 질문지 작성하기</a>
+        </div>
+        <p class="hero-note">상담과 견적까지 <b>비용 없음</b> · 평일 10:00~19:00</p>
       </div>
-      <p class="hero-note">상담과 견적까지 <b>비용 없음</b> · 평일 10:00~19:00</p>
+      <div class="hero-visual">
+        <img src="assets/valuex-hero.png" width="2400" height="1600" alt="VALUE-X · F&amp;B 마케팅 컨설팅 브랜드 이미지" fetchpriority="high" decoding="async">
+      </div>
     </div>
   </section>
 
@@ -1480,9 +1511,6 @@
 
       <div class="pf-grid">
         <article class="pf-card">
-          <div class="pf-thumb">
-            <img src="https://images.unsplash.com/photo-1708388064672-6536507fdf6e?w=800&q=80&auto=format&fit=crop" alt="숯불 위에 고기를 굽는 한식 고깃집 테이블" loading="lazy" decoding="async">
-          </div>
           <div class="pf-body">
             <div class="pf-meta"><span class="pf-biz">한식 고깃집</span><span class="pf-loc">마포구</span></div>
             <h3 class="pf-title">A 고깃집</h3>
@@ -1500,9 +1528,6 @@
         </article>
 
         <article class="pf-card">
-          <div class="pf-thumb">
-            <img src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=800&q=80&auto=format&fit=crop" alt="검은 그릇에 담긴 회와 채소 요리" loading="lazy" decoding="async">
-          </div>
           <div class="pf-body">
             <div class="pf-meta"><span class="pf-biz">일식 오마카세</span><span class="pf-loc">송파구</span></div>
             <h3 class="pf-title">B 오마카세</h3>
@@ -1520,9 +1545,6 @@
         </article>
 
         <article class="pf-card">
-          <div class="pf-thumb">
-            <img src="https://images.unsplash.com/photo-1749880191161-a7fcab31c4e4?w=800&q=80&auto=format&fit=crop" alt="저녁에 불이 켜진 동네 베이커리 가게 앞" loading="lazy" decoding="async">
-          </div>
           <div class="pf-body">
             <div class="pf-meta"><span class="pf-biz">카페·베이커리</span><span class="pf-loc">마포구</span></div>
             <h3 class="pf-title">C 베이커리</h3>
@@ -1540,9 +1562,6 @@
         </article>
 
         <article class="pf-card">
-          <div class="pf-thumb">
-            <img src="https://images.unsplash.com/photo-1566918214014-a3b3e0132267?w=800&q=80&auto=format&fit=crop" alt="검은 접시에 담긴 한국식 양념 치킨" loading="lazy" decoding="async">
-          </div>
           <div class="pf-body">
             <div class="pf-meta"><span class="pf-biz">치킨·호프</span><span class="pf-loc">영등포구</span></div>
             <h3 class="pf-title">D 치킨·호프</h3>
@@ -1560,9 +1579,6 @@
         </article>
 
         <article class="pf-card">
-          <div class="pf-thumb">
-            <img src="https://images.unsplash.com/photo-1747228469541-f0e7f56e7ec7?w=800&q=80&auto=format&fit=crop" alt="매운 소스에 끓는 한국 떡볶이" loading="lazy" decoding="async">
-          </div>
           <div class="pf-body">
             <div class="pf-meta"><span class="pf-biz">배달 전문 분식</span><span class="pf-loc">동작구</span></div>
             <h3 class="pf-title">E 분식</h3>
@@ -1580,9 +1596,6 @@
         </article>
 
         <article class="pf-card">
-          <div class="pf-thumb">
-            <img src="https://images.unsplash.com/photo-1709433420612-8cad609df914?w=800&q=80&auto=format&fit=crop" alt="반찬과 고기가 차려진 한식당 상차림" loading="lazy" decoding="async">
-          </div>
           <div class="pf-body">
             <div class="pf-meta"><span class="pf-biz">프랜차이즈 직영점</span><span class="pf-loc">강서구</span></div>
             <h3 class="pf-title">F 직영점</h3>
