@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Value-X | 요식업 매장을 보고 견적 내는 마케팅</title>
+<meta name="description" content="요식업 매장 전문 마케팅 Value-X. 4주 현장 진단 후 견적, 네이버 플레이스·리뷰·콘텐츠·광고 운영. 무료 1차 진단과 사전 질문지는 홈페이지에서.">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563EB'/%3E%3Cpath d='M11 11l10 10M21 11L11 21' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-alt: #F1F5F9;
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --primary-soft: #EFF6FF;
+    --primary-border: #BFDBFE;
+    --text: #0F172A;
+    --text-sub: #475569;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --success: #059669;
+    --success-soft: #ECFDF5;
+    --warning: #D97706;
+    --warning-soft: #FFFBEB;
+    --navy: #0B1120;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 12px 32px rgba(37, 99, 235, 0.12);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-alt: #1E293B;
+      --primary: #3B82F6;
+      --primary-hover: #60A5FA;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(59, 130, 246, 0.35);
+      --text: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #1E293B;
+      --success: #34D399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #FBBF24;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  section[id] { scroll-margin-top: 78px; }
+
+  /* ── Header ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (prefers-color-scheme: dark) {
+    .header { background: rgba(11, 17, 32, 0.88); }
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 11px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
+  .brand-name {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .nav a {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-sub);
+    padding: 7px 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: color .15s, background .15s;
+  }
+  .nav a:hover { color: var(--primary); background: var(--primary-soft); }
+
+  .header-cta {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s;
+  }
+  .header-cta:hover { background: var(--primary-hover); }
+
+  .menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 9px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+  .menu-btn span {
+    display: block;
+    width: 17px;
+    height: 1.8px;
+    background: var(--text);
+    position: relative;
+  }
+  .menu-btn span::before,
+  .menu-btn span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 17px;
+    height: 1.8px;
+    background: var(--text);
+  }
+  .menu-btn span::before { top: -5.5px; }
+  .menu-btn span::after { top: 5.5px; }
+
+  .mobile-nav { display: none; }
+
+  @media (max-width: 900px) {
+    .nav, .header-cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .brand-tag { display: none; }
+    .mobile-nav {
+      display: block;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .25s ease;
+    }
+    .mobile-nav.open { max-height: 320px; }
+    .mobile-nav a {
+      display: block;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-nav a:last-child { border-bottom: none; color: var(--primary); }
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    background: var(--navy);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(900px 520px at 90% -12%, rgba(37, 99, 235, 0.34), transparent 68%),
+      radial-gradient(760px 460px at -6% 112%, rgba(30, 64, 175, 0.24), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 72px 20px 84px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 44px;
+    align-items: center;
+  }
+  .hero-copy { min-width: 0; }
+  .hero-visual { position: relative; min-width: 0; }
+  .hero-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 26px 60px rgba(2, 6, 23, 0.55);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #BFDBFE;
+    background: rgba(37, 99, 235, 0.18);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    padding: 6px 12px;
+    border-radius: 99px;
+    margin-bottom: 22px;
+  }
+  .hero-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #60A5FA;
+  }
+  .hero h1 {
+    font-size: clamp(31px, 4.6vw, 52px);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.035em;
+    max-width: 660px;
+    margin-bottom: 18px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: #7CB0FF;
+  }
+  .hero p.lead {
+    font-size: clamp(14.5px, 1.5vw, 16.5px);
+    color: #D5DEEB;
+    max-width: 560px;
+    margin-bottom: 30px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, transform .15s;
+    text-align: center;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    padding: 13px 22px;
+    font-size: 15px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 13px 22px;
+    font-size: 15px;
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+  .hero-note {
+    font-size: 12.5px;
+    color: #9FB0C7;
+  }
+  .hero-note b { color: #D5DEEB; font-weight: 600; }
+
+  /* ── Trust strip ── */
+  .trust-wrap {
+    position: relative;
+    z-index: 3;
+    margin-top: -44px;
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .trust-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.09);
+  }
+  .trust-val {
+    font-size: clamp(17px, 2vw, 21px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .trust-val i {
+    font-style: normal;
+    color: var(--primary);
+  }
+  .trust-lbl {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    line-height: 1.45;
+  }
+  @media (max-width: 760px) {
+    .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .trust-wrap { margin-top: -32px; }
+    .trust-item { padding: 14px 13px 13px; }
+    .trust-val { font-size: 16px; letter-spacing: -0.04em; }
+    .trust-lbl { font-size: 11.5px; }
+  }
+
+  /* ── Sections ── */
+  .section { padding: 84px 0; }
+  .section.alt { background: var(--surface-alt); }
+  .section-head { max-width: 660px; margin-bottom: 38px; }
+  .section-head .kicker {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  .section-head h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.32;
+    margin-bottom: 10px;
+  }
+  .section-head p {
+    font-size: 14.5px;
+    color: var(--text-sub);
+    line-height: 1.65;
+  }
+
+  /* ── Compare table ── */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .compare th,
+  .compare td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare thead th {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+  }
+  .compare tbody tr:last-child td { border-bottom: none; }
+  .compare td:first-child {
+    font-weight: 700;
+    color: var(--text);
+    width: 22%;
+    white-space: nowrap;
+  }
+  .compare td:nth-child(2) { color: var(--text-muted); }
+  .compare .us {
+    color: var(--text);
+    font-weight: 700;
+    background: var(--primary-soft);
+    width: 40%;
+  }
+  .compare thead .us { color: var(--primary); }
+  @media (max-width: 640px) {
+    .compare { font-size: 13px; min-width: 540px; }
+    .compare th, .compare td { padding: 11px 10px; }
+    .compare td:first-child { width: 18%; }
+  }
+
+  /* ── Plans ── */
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+  @media (max-width: 980px) {
+    .plans { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .plans { grid-template-columns: 1fr; }
+  }
+  .plan {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .plan.featured {
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow-lg);
+  }
+  .plan-rec {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--primary);
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.02em;
+  }
+  .plan-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .plan-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    min-height: 34px;
+  }
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-price b {
+    font-size: clamp(22px, 2.4vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .plan-price span {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .plan ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .plan li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .plan li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 9px;
+    height: 5px;
+    border-left: 1.8px solid var(--primary);
+    border-bottom: 1.8px solid var(--primary);
+    transform: rotate(-45deg);
+  }
+  .plan li strong { color: var(--text); font-weight: 700; }
+  .plan-foot {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .plan-cta {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .plan-cta:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+  .plan.featured .plan-cta {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .plan.featured .plan-cta:hover { background: var(--primary-hover); color: #fff; }
+
+  .plans-note {
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .plans-note b { color: var(--text-sub); font-weight: 700; }
+
+  /* ── Process ── */
+  .process {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .process { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .process-intro { position: sticky; top: 96px; }
+  @media (max-width: 860px) { .process-intro { position: static; } }
+  .process-intro h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.32;
+    margin-bottom: 12px;
+  }
+  .process-intro p {
+    font-size: 14.5px;
+    color: var(--text-sub);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .process-intro .hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+  .steps {
+    list-style: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .steps::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 22px;
+    bottom: 22px;
+    width: 1.5px;
+    background: var(--primary-border);
+  }
+  .step {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .step-num {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1.5px solid var(--primary-border);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .step-body h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-bottom: 3px;
+    letter-spacing: -0.01em;
+  }
+  .step-body p {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.55;
+  }
+  .step-meta {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    border-radius: 5px;
+    padding: 2px 7px;
+  }
+
+  /* ── Portfolio ── */
+  .pf-note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--warning-soft);
+    border: 1px solid rgba(217, 119, 6, 0.25);
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-bottom: 22px;
+    line-height: 1.55;
+  }
+  .pf-note b { color: var(--text-sub); font-weight: 700; }
+  .pf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    counter-reset: pf;
+  }
+  @media (max-width: 980px) { .pf-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .pf-grid { grid-template-columns: 1fr; } }
+
+  .pf-card {
+    position: relative;
+    counter-increment: pf;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform .18s, box-shadow .18s, border-color .18s;
+  }
+  .pf-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), rgba(37, 99, 235, 0.06));
+  }
+  .pf-card::after {
+    content: counter(pf, decimal-leading-zero);
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: var(--primary);
+    opacity: .32;
+  }
+  .pf-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-border);
+  }
+  .pf-body {
+    padding: 20px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .pf-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding-right: 30px;
+  }
+  .pf-biz {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .pf-loc {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .pf-loc::before {
+    content: "·";
+    margin-right: 7px;
+    color: var(--border);
+  }
+  .pf-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-top: -2px;
+  }
+  .pf-lines {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .pf-lines li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .pf-lines b {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+  .pf-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: auto;
+    padding: 11px 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .pf-stats div {
+    min-width: 0;
+  }
+  .pf-stats b {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pf-stats span {
+    display: block;
+    margin-top: 1px;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pf-more {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .pf-more a { color: var(--primary); font-weight: 700; }
+
+  /* ── Forms ── */
+  .form-layout {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 940px) {
+    .form-layout { grid-template-columns: 1fr; gap: 24px; }
+  }
+  .form-intro { position: sticky; top: 100px; }
+  @media (max-width: 940px) { .form-intro { position: static; } }
+  .form-intro h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.32;
+    margin-bottom: 12px;
+  }
+  .form-intro p {
+    font-size: 14.5px;
+    color: var(--text-sub);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .form-intro ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .form-intro li {
+    font-size: 13px;
+    color: var(--text-sub);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .form-intro li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 9px;
+    height: 5px;
+    border-left: 1.8px solid var(--primary);
+    border-bottom: 1.8px solid var(--primary);
+    transform: rotate(-45deg);
+  }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow-md);
+  }
+  @media (max-width: 560px) { .form-card { padding: 20px 16px; } }
+
+  .form-section {
+    border: none;
+    margin-bottom: 24px;
+  }
+  .form-section:last-of-type { margin-bottom: 18px; }
+  .form-section > legend {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    padding: 0;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .form-section > legend span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    font-size: 11px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 620px) { .form-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .field label .req { color: var(--primary); margin-left: 2px; }
+  .field .help {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .field input[type="text"],
+  .field input[type="tel"],
+  .field input[type="email"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    color: var(--text);
+  }
+  .field textarea { resize: vertical; min-height: 84px; line-height: 1.55; }
+  .field input::placeholder, .field textarea::placeholder { color: #94A3B8; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .field select { appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 34px;
+  }
+
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .checks input { accent-color: var(--primary); width: 15px; height: 15px; }
+  .checks label:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .consent {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 4px;
+  }
+  .consent input { margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; }
+  .consent label { font-size: 12.5px; color: var(--text-sub); line-height: 1.5; cursor: pointer; }
+  .consent label b { color: var(--text); font-weight: 700; }
+
+  .submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .btn-submit {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 26px;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+    flex: 1 1 220px;
+  }
+  .btn-submit:hover { background: var(--primary-hover); }
+  .btn-submit:disabled { opacity: .65; cursor: wait; }
+  .submit-note { font-size: 12px; color: var(--text-muted); }
+
+  .hp {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Form status */
+  .form-status { padding: 8px 0; }
+  .form-status .icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .form-status.ok .icon { background: var(--success-soft); color: var(--success); }
+  .form-status.err .icon { background: var(--warning-soft); color: var(--warning); }
+  .form-status h3 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .form-status p {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+  .form-status .mail {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom: 1px solid var(--primary-border);
+    margin: 2px 0 10px;
+  }
+  .form-status .hours {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .form-status .again {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .form-status .again:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* ── Consult band ── */
+  .consult-band {
+    background: linear-gradient(160deg, #0B1120 0%, #12203D 55%, #0E2A5C 100%);
+    color: #fff;
+    padding: 76px 0;
+  }
+  .consult-inner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 44px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .consult-inner { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .consult-copy h2 {
+    font-size: clamp(25px, 3.2vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .consult-copy p {
+    font-size: 14.5px;
+    color: #C7D3E3;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    max-width: 420px;
+  }
+  .consult-copy .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: #A9BBD1;
+  }
+  .consult-copy .meta b { color: #fff; font-weight: 700; }
+
+  .consult-card {
+    background: #fff;
+    color: #0F172A;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  @media (max-width: 560px) { .consult-card { padding: 20px 16px; } }
+  .consult-card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .consult-card .sub {
+    font-size: 12.5px;
+    color: #64748B;
+    margin-bottom: 18px;
+  }
+  .consult-card .field label { color: #0F172A; }
+  .consult-card .field input,
+  .consult-card .field textarea {
+    border-color: #E2E8F0;
+    background: #fff;
+    color: #0F172A;
+  }
+  .consult-card .consent { background: #F8FAFC; border-color: #E2E8F0; }
+  .consult-card .consent label { color: #475569; }
+  .consult-card .submit-note { color: #64748B; }
+  .consult-card .form-status p { color: #475569; }
+  .consult-card .form-status .hours { color: #64748B; }
+  .consult-card .form-status .again { background: #fff; border-color: #E2E8F0; color: #0F172A; }
+
+  /* ── FAQ ── */
+  .faq-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  @media (max-width: 560px) { .faq-list { padding: 0 16px; } }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .faq-item[open] summary::after { content: "–"; color: var(--primary); }
+  .faq-item .answer {
+    padding: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.7;
+    max-width: 780px;
+  }
+  .faq-item .answer b { color: var(--text); font-weight: 700; }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--navy);
+    color: #94A3B8;
+    padding: 52px 0 34px;
+  }
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .footer-brand .brand-name { color: #fff; }
+  .footer-brand p {
+    font-size: 13px;
+    color: #94A3B8;
+    margin-top: 8px;
+    max-width: 340px;
+    line-height: 1.6;
+  }
+  .footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 34px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .footer-info div b {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.03em;
+  }
+  .footer-info div span, .footer-info div a { color: #CBD5E1; }
+  .footer-info a:hover { color: #fff; }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 22px;
+    font-size: 12px;
+    color: #64748B;
+  }
+
+  @media (max-width: 820px) {
+    .section { padding: 58px 0; }
+    .hero-inner { padding: 52px 20px 66px; gap: 34px; }
+    .consult-band { padding: 56px 0; }
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual img { border-radius: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Value-X 홈">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect width="30" height="30" rx="8" fill="#2563EB"/>
+        <path d="M10 10l10 10M20 10L10 20" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Value-X</span>
+      <span class="brand-tag">요식업 마케팅</span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#portfolio">포트폴리오</a>
+      <a href="#pricing">상품과 가격</a>
+      <a href="#process">진행 방식</a>
+      <a href="#questionnaire">사전 질문지</a>
+      <a href="#consult">상담 신청</a>
+    </nav>
+
+    <a class="header-cta" href="#consult">무료 1차 진단</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#portfolio">포트폴리오</a>
+    <a href="#pricing">상품과 가격</a>
+    <a href="#process">진행 방식</a>
+    <a href="#questionnaire">사전 질문지</a>
+    <a href="#consult">무료 1차 진단 신청</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="dot"></span>방문 없이 견적 없음 · 요식업 매장만</div>
+        <h1>매장을 안 보고<br>견적 내는 마케팅,<br><em>이제 그만.</em></h1>
+        <p class="lead">
+          마케팅 업체에 8번, 약 2,000만 원을 잃었습니다. 계약서는 그럴듯했고 매출은 그대로였습니다.
+          네이버 공식대행사 두 곳에서 실무를 익혀 직접 차렸습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#consult">무료 1차 진단 신청</a>
+          <a class="btn btn-ghost" href="#questionnaire">사전 질문지 작성하기</a>
+        </div>
+        <p class="hero-note">상담과 견적까지 <b>비용 없음</b> · 평일 10:00~19:00</p>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/valuex-hero.png" width="2400" height="1600" alt="VALUE-X · F&amp;B 마케팅 컨설팅 브랜드 이미지" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <div class="trust-wrap">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-val mono"><i>8번</i> · 2,000만&nbsp;원</div>
+          <div class="trust-lbl">마케팅 사기 피해, 직접 겪었습니다</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val mono">공식대행사 <i>2곳</i></div>
+          <div class="trust-lbl">네이버 실무 경험</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val mono"><i>4주</i> 현장 선진단</div>
+          <div class="trust-lbl">매장을 보고 견적과 전략을 냅니다</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val mono">광고비 마진&nbsp;<i>0원</i></div>
+          <div class="trust-lbl">사장님 계정에서 직접 결제</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Difference -->
+  <section class="section" id="difference">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">무엇이 다른가</span>
+        <h2>견적서에 없던 비용,<br>계약 후 바뀌는 담당자.</h2>
+        <p>요식업에서 흔한 이야기부터 없앴습니다. 매장을 보고, 한 사람이 끝까지 맡고, 광고비에는 손대지 않습니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">일반 대행사</th><th scope="col" class="us">Value-X</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>진단</td><td>사진 몇 장, 당일 견적</td><td class="us">4주 매장 실사 후 견적</td></tr>
+            <tr><td>담당</td><td>계약 후 담당자 교체</td><td class="us">진단부터 운영까지 한 사람</td></tr>
+            <tr><td>콘텐츠</td><td>어디서나 보는 템플릿</td><td class="us">매장에 맞춘 촬영과 문구</td></tr>
+            <tr><td>광고비</td><td>마진을 붙여 집행</td><td class="us">마진 0원, 사장님 계정에서 직접 결제</td></tr>
+            <tr><td>보고</td><td>노출 수와 좋아요</td><td class="us">저장·길찾기·예약·문의</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section alt" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">상품과 가격</span>
+        <h2>필요한 것만,<br>기간을 정해서.</h2>
+        <p>처음부터 월 관리를 권하지 않습니다. 4주 동안 매장을 보고, 지금 새는 곳이 어디인지 먼저 정리합니다.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-name">4주 현장 컨설팅</div>
+          <div class="plan-desc">매장을 처음 진단하는 분께. 한 번으로 끝나는 실사·리포트·실행 코칭.</div>
+          <div class="plan-price"><b>1,000,000</b><span>원 · 1회</span></div>
+          <ul>
+            <li><strong>매장·상권 실사 2회</strong></li>
+            <li>경쟁 매장·키워드 진단 리포트</li>
+            <li>4주 실행 코칭</li>
+            <li>3개월 실행 캘린더</li>
+          </ul>
+          <a class="plan-cta" href="#consult">이 상품 상담하기</a>
+        </article>
+
+        <article class="plan">
+          <div class="plan-name">월 관리 Basic</div>
+          <div class="plan-desc">플레이스 기본기를 매주 손보는 가장 단순한 구성.</div>
+          <div class="plan-price"><b>390,000</b><span>원 / 월</span></div>
+          <ul>
+            <li>플레이스 세팅·정보 정비</li>
+            <li>리뷰 답글 관리</li>
+            <li>주간 리포트</li>
+            <li>유선·메신저 피드백</li>
+          </ul>
+          <a class="plan-cta" href="#consult">이 플랜 상담하기</a>
+        </article>
+
+        <article class="plan featured">
+          <div class="plan-rec">추천</div>
+          <div class="plan-name">월 관리 Standard</div>
+          <div class="plan-desc">콘텐츠와 방문이 붙는 구성. 매장 운영과 가장 많이 맞습니다.</div>
+          <div class="plan-price"><b>590,000</b><span>원 / 월</span></div>
+          <ul>
+            <li><strong>Basic 전체</strong></li>
+            <li>콘텐츠·새소식 발행</li>
+            <li>키워드 관리</li>
+            <li>월 1회 매장 방문</li>
+          </ul>
+          <a class="plan-cta" href="#consult">이 플랜 상담하기</a>
+        </article>
+
+        <article class="plan">
+          <div class="plan-name">월 관리 Pro</div>
+          <div class="plan-desc">광고와 단체 모객까지 맡기는 구성. 매출 비중이 큰 매장에.</div>
+          <div class="plan-price"><b>790,000</b><span>원 / 월</span></div>
+          <ul>
+            <li><strong>Standard 전체</strong></li>
+            <li>플레이스 광고 운영</li>
+            <li>대관·단체 모객</li>
+            <li>월 2회 매장 방문</li>
+          </ul>
+          <a class="plan-cta" href="#consult">이 플랜 상담하기</a>
+        </article>
+      </div>
+
+      <p class="plans-note">
+        <b>월 관리는 3개월 단위 계약</b>입니다. 3개월 이후에는 1개월 단위로 이어갑니다.<br>
+        광고비와 체험단 실비는 별도이며, 마진 없이 사장님 계정에서 직접 결제합니다. 부가세 표기는 상담 시 안내드립니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="process">
+        <div class="process-intro">
+          <span class="kicker" style="display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--primary);margin-bottom:10px;">진행 방식</span>
+          <h2>계약 전에<br>매장부터 봅니다.</h2>
+          <p>사전 질문지 5분, 1차 진단 30분. 그다음에 견적과 계약이 있습니다. 순서를 바꾸지 않습니다.</p>
+          <span class="hint">1차 진단까지 비용 없음</span>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num mono">01</div>
+            <div class="step-body">
+              <h3>사전 질문지 작성</h3>
+              <p>상호, 업종, 지금 겪는 문제를 미리 적어 주세요. 전화로 다시 묻지 않아도 됩니다.</p>
+              <span class="step-meta">약 5분</span>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num mono">02</div>
+            <div class="step-body">
+              <h3>무료 1차 진단</h3>
+              <p>매출 구조, 리뷰, 플레이스, 동선을 보고 문제 지점을 짚습니다. 견적보다 진단이 먼저입니다.</p>
+              <span class="step-meta">전화 또는 방문 30분 · 견적 전</span>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num mono">03</div>
+            <div class="step-body">
+              <h3>견적·계약</h3>
+              <p>업무 범위와 기간을 문서로 명시합니다. 계약서에 없는 추가 비용은 청구하지 않습니다.</p>
+              <span class="step-meta">범위·기간 명시</span>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num mono">04</div>
+            <div class="step-body">
+              <h3>4주 현장 선진단</h3>
+              <p>매장과 상권을 실사하고 진단 리포트를 만듭니다. 리포트에 적은 실행 항목은 함께 돌려봅니다.</p>
+              <span class="step-meta">실사 · 리포트 · 실행</span>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num mono">05</div>
+            <div class="step-body">
+              <h3>월 관리와 성과 리포트</h3>
+              <p>매달 저장, 길찾기, 예약, 문의를 숫자로 보고합니다. 늘어난 것과 줄어든 것을 같이 봅니다.</p>
+              <span class="step-meta">매월 보고</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="section alt" id="portfolio">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">포트폴리오</span>
+        <h2>업종마다 새는 곳이<br>다릅니다.</h2>
+        <p>고깃집은 단체와 재방문, 카페는 오후 시간, 배달은 객단가. 같은 마케팅을 복사하지 않습니다.</p>
+      </div>
+
+      <div class="pf-note">
+        <span aria-hidden="true">※</span>
+        <span><b>예시 포트폴리오입니다.</b> 실제 고객사 사례는 상담과 계약 시 제공합니다. 업체명은 익명으로 표기했습니다.</span>
+      </div>
+
+      <div class="pf-grid">
+        <article class="pf-card">
+          <div class="pf-body">
+            <div class="pf-meta"><span class="pf-biz">한식 고깃집</span><span class="pf-loc">마포구</span></div>
+            <h3 class="pf-title">A 고깃집</h3>
+            <ul class="pf-lines">
+              <li><b>문제</b><span>단체 손님은 많은데 재방문이 없고, 플레이스 사진이 3년 전 것이었습니다.</span></li>
+              <li><b>조치</b><span>상권·경쟁 5곳 분석, 사진과 메뉴판 재촬영, 회식 코스 새소식 발행.</span></li>
+              <li><b>결과</b><span>3개월 뒤 저장과 길찾기가 늘고 대관 문의가 붙었습니다.</span></li>
+            </ul>
+            <div class="pf-stats">
+              <div><b>+180%</b><span>플레이스 저장</span></div>
+              <div><b>+42%</b><span>길찾기</span></div>
+              <div><b>2→9건</b><span>월 대관 문의</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card">
+          <div class="pf-body">
+            <div class="pf-meta"><span class="pf-biz">일식 오마카세</span><span class="pf-loc">송파구</span></div>
+            <h3 class="pf-title">B 오마카세</h3>
+            <ul class="pf-lines">
+              <li><b>문제</b><span>평일 저녁 6시 테이블이 비고, 예약이 전화로만 들어왔습니다.</span></li>
+              <li><b>조치</b><span>네이버 예약 도입, 코스 사진과 계절 메뉴 콘텐츠, 리뷰 답글 정리.</span></li>
+              <li><b>결과</b><span>예약 전환율이 두 배 가까이 오르고 주중 예약이 늘었습니다.</span></li>
+            </ul>
+            <div class="pf-stats">
+              <div><b>6→11%</b><span>예약 전환율</span></div>
+              <div><b>+27%</b><span>주중 예약</span></div>
+              <div><b>4.2→4.7</b><span>리뷰 평점</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card">
+          <div class="pf-body">
+            <div class="pf-meta"><span class="pf-biz">카페·베이커리</span><span class="pf-loc">마포구</span></div>
+            <h3 class="pf-title">C 베이커리</h3>
+            <ul class="pf-lines">
+              <li><b>문제</b><span>오전에만 손님이 몰리고 오후 3시 이후에는 매장이 비었습니다.</span></li>
+              <li><b>조치</b><span>오후 한정 디저트 세트 기획, 릴스 주 2회, 영업시간과 메뉴 정비.</span></li>
+              <li><b>결과</b><span>오후 매출이 살아나고 저장과 신규 리뷰가 함께 늘었습니다.</span></li>
+            </ul>
+            <div class="pf-stats">
+              <div><b>+38%</b><span>오후 매출</span></div>
+              <div><b>+120%</b><span>플레이스 저장</span></div>
+              <div><b>6→21건</b><span>월 신규 리뷰</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card">
+          <div class="pf-body">
+            <div class="pf-meta"><span class="pf-biz">치킨·호프</span><span class="pf-loc">영등포구</span></div>
+            <h3 class="pf-title">D 치킨·호프</h3>
+            <ul class="pf-lines">
+              <li><b>문제</b><span>배달 앱에만 의존해 홀 매출이 줄고, 리뷰 평점이 3.9에 머물렀습니다.</span></li>
+              <li><b>조치</b><span>홀 전용 안주 세트, 리뷰 답글 전수 처리, 단체석 사진과 대관 안내.</span></li>
+              <li><b>결과</b><span>홀 매출이 회복되고 단체 예약이 꾸준히 들어왔습니다.</span></li>
+            </ul>
+            <div class="pf-stats">
+              <div><b>+31%</b><span>홀 매출</span></div>
+              <div><b>3.9→4.6</b><span>리뷰 평점</span></div>
+              <div><b>4→11건</b><span>월 단체 예약</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card">
+          <div class="pf-body">
+            <div class="pf-meta"><span class="pf-biz">배달 전문 분식</span><span class="pf-loc">동작구</span></div>
+            <h3 class="pf-title">E 분식</h3>
+            <ul class="pf-lines">
+              <li><b>문제</b><span>배달 광고비만 늘고 주문은 그대로, 포장 손님은 거의 없었습니다.</span></li>
+              <li><b>조치</b><span>배달 앱 메뉴와 사진 정리, 포장 전용 세트, 플레이스 포장 안내 추가.</span></li>
+              <li><b>결과</b><span>광고비를 줄이고도 문의가 유지되고 포장 주문이 붙었습니다.</span></li>
+            </ul>
+            <div class="pf-stats">
+              <div><b>120→90만</b><span>월 광고비</span></div>
+              <div><b>+64%</b><span>포장 주문</span></div>
+              <div><b>+12%</b><span>객단가</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pf-card">
+          <div class="pf-body">
+            <div class="pf-meta"><span class="pf-biz">프랜차이즈 직영점</span><span class="pf-loc">강서구</span></div>
+            <h3 class="pf-title">F 직영점</h3>
+            <ul class="pf-lines">
+              <li><b>문제</b><span>본사 가이드만 있고 지역 특색이 없어, 단체·가족 문의가 잡히지 않았습니다.</span></li>
+              <li><b>조치</b><span>지역 키워드 새소식, 가족 모객 콘텐츠, 주차와 단체 안내 정비.</span></li>
+              <li><b>결과</b><span>지역 검색에서 자리가 올라가고 단체 예약이 늘었습니다.</span></li>
+            </ul>
+            <div class="pf-stats">
+              <div><b>+18%</b><span>월 매출</span></div>
+              <div><b>5→14건</b><span>월 단체 예약</span></div>
+              <div><b>3→1위</b><span>지역 키워드</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="pf-more">수치와 업종 구성은 실제 사례가 아닌 <b>예시</b>입니다. <a href="#consult">내 매장은 어떻게 볼지 상담하기 →</a></p>
+    </div>
+  </section>
+
+  <!-- Questionnaire -->
+  <section class="section" id="questionnaire">
+    <div class="container">
+      <div class="form-layout">
+        <div class="form-intro">
+          <span class="kicker" style="display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--primary);margin-bottom:10px;">사전 질문지</span>
+          <h2>5분이면<br>진단이 빨라집니다.</h2>
+          <p>적어 주신 내용으로 1차 진단을 준비합니다. 모르는 항목은 비워 두셔도 됩니다.</p>
+          <ul>
+            <li>작성 후 평일 기준 24시간 안에 연락드립니다.</li>
+            <li>매출·연락처는 상담 목적으로만 사용합니다.</li>
+            <li>질문지 제출만으로 계약이 되지 않습니다.</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form id="form-questionnaire" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="">
+            <input type="hidden" name="subject" value="[Value-X] 새 사전 질문지">
+            <input type="hidden" name="from_name" value="Value-X 홈페이지">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <fieldset class="form-section">
+              <legend><span>1</span>매장 정보</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="q-name">상호명<span class="req">*</span></label>
+                  <input type="text" id="q-name" name="상호명" placeholder="예: A 고깃집" required>
+                </div>
+                <div class="field">
+                  <label for="q-industry">업종<span class="req">*</span></label>
+                  <select id="q-industry" name="업종" required>
+                    <option value="">선택해 주세요</option>
+                    <option>한식·고깃집</option>
+                    <option>일식·오마카세</option>
+                    <option>카페·베이커리</option>
+                    <option>치킨·호프</option>
+                    <option>분식·배달</option>
+                    <option>프랜차이즈·뷔페</option>
+                    <option>기타</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="q-area">지역<span class="req">*</span></label>
+                  <input type="text" id="q-area" name="지역" placeholder="예: 서울 마포구" required>
+                </div>
+                <div class="field">
+                  <label for="q-size">매장 규모</label>
+                  <input type="text" id="q-size" name="매장 규모" placeholder="예: 25평 / 40석">
+                </div>
+                <div class="field full">
+                  <label for="q-revenue">월 매출대<span class="req">*</span></label>
+                  <select id="q-revenue" name="월 매출대" required>
+                    <option value="">선택해 주세요</option>
+                    <option>1,000만 원 미만</option>
+                    <option>1,000~2,000만 원</option>
+                    <option>2,000~3,000만 원</option>
+                    <option>3,000~5,000만 원</option>
+                    <option>5,000만 원 이상</option>
+                    <option>밝히기 어려움</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend><span>2</span>지금 상황</legend>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>현재 하고 있는 마케팅</label>
+                  <div class="checks">
+                    <label><input type="checkbox" name="현재 마케팅" value="네이버 플레이스">네이버 플레이스</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="인스타그램">인스타그램</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="블로그">블로그</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="배달앱">배달앱</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="지역 광고">지역 광고</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="없음">없음</label>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="q-budget">월 광고비 예산<span class="req">*</span></label>
+                  <select id="q-budget" name="월 광고비 예산" required>
+                    <option value="">선택해 주세요</option>
+                    <option>30만 원 미만</option>
+                    <option>30~50만 원</option>
+                    <option>50~100만 원</option>
+                    <option>100만 원 이상</option>
+                    <option>아직 미정</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="q-problem">지금 가장 큰 문제<span class="req">*</span></label>
+                  <textarea id="q-problem" name="가장 큰 문제" placeholder="예: 점심은 괜찮은데 저녁 손님이 없습니다. 플레이스는 해 놨는데 문의가 거의 없습니다." required></textarea>
+                </div>
+                <div class="field full">
+                  <label for="q-goal">3개월 목표<span class="req">*</span></label>
+                  <textarea id="q-goal" name="3개월 목표" placeholder="예: 평일 저녁 예약을 하루 5팀까지 올리고 싶습니다." required></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend><span>3</span>연락처</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="q-phone">연락처<span class="req">*</span></label>
+                  <input type="tel" id="q-phone" name="연락처" placeholder="010-0000-0000" required>
+                </div>
+                <div class="field">
+                  <label for="q-email">이메일</label>
+                  <input type="email" id="q-email" name="이메일" placeholder="example@mail.com">
+                </div>
+                <div class="field full">
+                  <label for="q-time">희망 상담 시간대<span class="req">*</span></label>
+                  <select id="q-time" name="희망 상담 시간" required>
+                    <option value="">선택해 주세요</option>
+                    <option>평일 오전 (10~12시)</option>
+                    <option>평일 오후 (12~15시)</option>
+                    <option>평일 저녁 (15~19시)</option>
+                    <option>주말 (시간 협의)</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="consent">
+              <input type="checkbox" id="q-agree" name="개인정보 동의" value="동의함" required>
+              <label for="q-agree"><b>(필수)</b> 상담을 위한 연락처·매장 정보 수집에 동의합니다. 수집한 정보는 상담 목적으로만 사용하고, 상담 종료 후 3개월 안에 파기합니다.</label>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-submit">사전 질문지 보내기</button>
+              <span class="submit-note">평일 10:00~19:00에 확인합니다.</span>
+            </div>
+
+            <div class="form-status" hidden aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Consult -->
+  <section class="consult-band" id="consult">
+    <div class="container">
+      <div class="consult-inner">
+        <div class="consult-copy">
+          <h2>1차 진단은<br>무료입니다.</h2>
+          <p>짧게 적어 주시면 전화로 30분, 매장 상황에 맞는 방향부터 정리해 드립니다. 견적을 먼저 밀어붙이지 않습니다.</p>
+          <div class="meta">
+            <span><b>평일 10:00~19:00</b> · 전화 또는 방문</span>
+            <span><b>lobbyinseoul@gmail.com</b></span>
+            <span>서울·수도권 기준, 그 외 지역은 일정 협의</span>
+          </div>
+        </div>
+
+        <div class="consult-card">
+          <form id="form-consult" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="">
+            <input type="hidden" name="subject" value="[Value-X] 새 상담 신청">
+            <input type="hidden" name="from_name" value="Value-X 홈페이지">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <h3>무료 1차 진단 신청</h3>
+            <p class="sub">세 가지만 적어 주세요. 나머지는 전화로 여쭙겠습니다.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-name">이름 / 상호<span class="req">*</span></label>
+                <input type="text" id="c-name" name="이름/상호" placeholder="예: 김사장 / A 고깃집" required>
+              </div>
+              <div class="field">
+                <label for="c-phone">연락처<span class="req">*</span></label>
+                <input type="tel" id="c-phone" name="연락처" placeholder="010-0000-0000" required>
+              </div>
+              <div class="field full">
+                <label for="c-worry">한 줄 고민<span class="req">*</span></label>
+                <textarea id="c-worry" name="한 줄 고민" placeholder="예: 리뷰는 괜찮은데 신규 손님이 없습니다." required></textarea>
+              </div>
+            </div>
+
+            <div class="consent">
+              <input type="checkbox" id="c-agree" name="개인정보 동의" value="동의함" required>
+              <label for="c-agree"><b>(필수)</b> 상담을 위한 연락처 수집에 동의합니다. 상담 종료 후 3개월 안에 파기합니다.</label>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-submit">무료 1차 진단 신청하기</button>
+            </div>
+
+            <div class="form-status" hidden aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">자주 묻는 질문</span>
+        <h2>계약 전에<br>확인하실 것들.</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>계약 기간은 어떻게 되나요?</summary>
+          <div class="answer">4주 현장 컨설팅은 4주, 월 관리는 <b>3개월 단위</b>입니다. 3개월이 지나면 1개월 단위로 이어가거나 정리할 수 있습니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>광고비도 포함된 금액인가요?</summary>
+          <div class="answer">아닙니다. 광고비와 체험단 실비는 별도입니다. <b>마진을 붙이지 않고</b> 사장님 계정에서 직접 결제하시면 됩니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>중간에 그만두면 환불되나요?</summary>
+          <div class="answer">환불과 중도 해지 기준은 <b>계약서에 명시</b>하고 계약 전에 설명드립니다. 구두로 약속하지 않고 문서로 남깁니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>매장 방문이 가능한 지역은 어디까지인가요?</summary>
+          <div class="answer">서울과 수도권을 기준으로 합니다. 그 외 지역은 일정과 방문 비용을 미리 협의해서 정합니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>성과를 보장하나요?</summary>
+          <div class="answer"><b>보장하지 않습니다.</b> 순위나 매출을 보장한다고 말하는 업체는 한 번 더 의심해 보시는 게 좋습니다. 대신 순위에 영향을 주는 지표를 매달 숫자로 보여드립니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>상담까지 비용이 있나요?</summary>
+          <div class="answer">사전 질문지와 1차 진단, 견적까지 <b>비용이 없습니다.</b> 계약하지 않아도 진단에서 나온 문제 지점은 정리해 드립니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>가격에 부가세가 포함되어 있나요?</summary>
+          <div class="answer">부가세 표기는 상담 시 안내드립니다. 계약서에 금액과 범위를 함께 적고 진행합니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <rect width="30" height="30" rx="8" fill="#2563EB"/>
+            <path d="M10 10l10 10M20 10L10 20" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">Value-X</span>
+        </div>
+        <p>요식업 매장을 보고 견적 내는 마케팅. 4주 현장 진단부터 월 관리까지.</p>
+      </div>
+      <div class="footer-info">
+        <div><b>상호</b><span>Value-X</span></div>
+        <div><b>대표</b><span>심정호</span></div>
+        <div><b>이메일</b><a href="mailto:lobbyinseoul@gmail.com">lobbyinseoul@gmail.com</a></div>
+        <div><b>상담시간</b><span>평일 10:00~19:00</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Value-X. All rights reserved.</span>
+      <span>요식업 매장 전문 마케팅</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   메일 알림 설정
+   ▼ 아래 WEB3FORMS_ACCESS_KEY 에 Web3Forms 액세스 키를 넣으면
+     두 폼의 내용이 lobbyinseoul@gmail.com 으로 자동 발송됩니다.
+     키가 비어 있으면 메일 앱(mailto)으로 내용을 넘깁니다.
+   ───────────────────────────────────────────────────────────── */
+const WEB3FORMS_ACCESS_KEY = ""; // 예: "a1b2c3d4-...."
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const CONTACT_EMAIL = "lobbyinseoul@gmail.com";
+const CONTACT_HOURS = "평일 10:00~19:00";
+
+/* 참고: FormSubmit 경로는 현재 서비스 장애로 사용하지 않습니다.
+   https://formsubmit.co/ajax/lobbyinseoul@gmail.com
+   (서비스가 복구되면 위 엔드포인트로 바꿔 쓸 수 있습니다.) */
+
+(function () {
+  "use strict";
+
+  /* ── 모바일 메뉴 ── */
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileNav = document.getElementById("mobileNav");
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener("click", function () {
+      var open = mobileNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    });
+    mobileNav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        mobileNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ── 폼 수집 ── */
+  var SKIP = { access_key: 1, botcheck: 1, from_name: 1, subject: 1, redirect: 1 };
+
+  function collect(form) {
+    var out = {};
+    var nodes = form.querySelectorAll("input[name], select[name], textarea[name]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (SKIP[el.name]) continue;
+      if (el.type === "checkbox" || el.type === "radio") {
+        if (!el.checked) continue;
+        out[el.name] = out[el.name] ? out[el.name] + ", " + el.value : el.value;
+      } else {
+        var v = (el.value || "").trim();
+        if (v) out[el.name] = v;
+      }
+    }
+    return out;
+  }
+
+  function subjectFor(kind, data) {
+    if (kind === "questionnaire") {
+      return "[Value-X] 새 사전 질문지 — " + (data["상호명"] || "상호 미기재");
+    }
+    return "[Value-X] 새 상담 신청 — " + (data["이름/상호"] || "이름 미기재");
+  }
+
+  function mailtoFor(subject, data) {
+    var body = Object.keys(data).map(function (k) {
+      return k + ": " + data[k];
+    }).join("\n");
+    return "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body + "\n\n— Value-X 홈페이지에서 보냄");
+  }
+
+  function statusBox(form) {
+    return form.querySelector(".form-status");
+  }
+
+  function showStatus(form, ok, title, lines) {
+    var box = statusBox(form);
+    if (!box) return;
+    var mailLink = "mailto:" + CONTACT_EMAIL;
+    var html = "";
+    html += '<div class="icon" aria-hidden="true">' + (ok ? "✓" : "!") + "</div>";
+    html += "<h3>" + title + "</h3>";
+    for (var i = 0; i < lines.length; i++) html += "<p>" + lines[i] + "</p>";
+    html += '<a class="mail" href="' + mailLink + '">' + CONTACT_EMAIL + "</a>";
+    html += '<p class="hours">상담시간 ' + CONTACT_HOURS + "</p>";
+    if (!ok) html += '<button type="button" class="again">다시 작성하기</button>';
+    box.className = "form-status " + (ok ? "ok" : "err");
+    box.innerHTML = html;
+    box.hidden = false;
+
+    // 폼 입력부만 숨기고 상태 박스는 남긴다
+    for (var j = 0; j < form.children.length; j++) {
+      var child = form.children[j];
+      if (child !== box) child.style.display = "none";
+    }
+
+    if (!ok) {
+      var again = box.querySelector(".again");
+      if (again) again.addEventListener("click", function () {
+        box.hidden = true;
+        box.innerHTML = "";
+        for (var k = 0; k < form.children.length; k++) {
+          form.children[k].style.display = "";
+        }
+      });
+    }
+  }
+
+  function handle(form, kind) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // 허니팟: 봇이면 조용히 넘김
+      var hp = form.querySelector('input[name="botcheck"]');
+      if (hp && hp.checked) {
+        showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
+        return;
+      }
+
+      var data = collect(form);
+      var subject = subjectFor(kind, data);
+      var btn = form.querySelector('button[type="submit"]');
+      var oldText = btn ? btn.textContent : "";
+
+      // 키가 없으면 메일 앱으로 넘김 (지금 배포 상태)
+      if (!WEB3FORMS_ACCESS_KEY) {
+        var href = mailtoFor(subject, data);
+        window.location.href = href;
+        showStatus(form, true, "메일 앱에서 전송을 눌러 주세요.", [
+          "내용이 메일로 채워졌습니다. 전송을 눌러야 접수됩니다.",
+          "메일 앱이 열리지 않으면 아래 주소로 보내주세요."
+        ]);
+        return;
+      }
+
+      // Web3Forms AJAX
+      if (btn) { btn.disabled = true; btn.textContent = "보내는 중…"; }
+
+      var payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: subject,
+        from_name: "Value-X 홈페이지"
+      };
+      Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+
+      fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().then(function (json) { return { ok: res.ok, json: json }; })
+            .catch(function () { return { ok: res.ok, json: {} }; });
+        })
+        .then(function (r) {
+          if (r.ok && r.json && r.json.success) {
+            showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
+            form.reset();
+          } else {
+            showStatus(form, false, "전송에 실패했습니다.", ["lobbyinseoul@gmail.com으로 직접 보내주세요."]);
+            if (btn) { btn.disabled = false; btn.textContent = oldText; }
+          }
+        })
+        .catch(function () {
+          showStatus(form, false, "전송에 실패했습니다.", ["lobbyinseoul@gmail.com으로 직접 보내주세요."]);
+          if (btn) { btn.disabled = false; btn.textContent = oldText; }
+        });
+    });
+  }
+
+  var q = document.getElementById("form-questionnaire");
+  var c = document.getElementById("form-consult");
+  if (q) handle(q, "questionnaire");
+  if (c) handle(c, "consult");
+
+  // 키가 설정돼 있으면 JS 없이 제출해도 동작하도록 hidden 필드에도 채운다
+  if (WEB3FORMS_ACCESS_KEY) {
+    var keys = document.querySelectorAll('form input[name="access_key"]');
+    for (var n = 0; n < keys.length; n++) keys[n].value = WEB3FORMS_ACCESS_KEY;
+  }
+})();
+</script>
+</body>
+</html>
