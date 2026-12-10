@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Value-X | 요식업 매장을 보고 견적 내는 마케팅</title>
-<meta name="description" content="요식업 매장 전문 마케팅 Value-X. 4주 현장 진단 후 견적, 네이버 플레이스·리뷰·콘텐츠·광고 운영. 무료 1차 진단과 사전 질문지는 홈페이지에서.">
+<meta name="description" content="요식업 매장 전문 마케팅 Value-X. 무료 1차 진단 후 월 관리 견적, 네이버 플레이스·리뷰·콘텐츠·광고 운영. 무료 1차 진단과 사전 질문지는 홈페이지에서.">
 <meta name="theme-color" content="#0B1120">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563EB'/%3E%3Cpath d='M11 11l10 10M21 11L11 21' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <style>
   :root {
     --bg: #F8FAFC;
@@ -115,7 +116,8 @@
     gap: 10px;
     flex-shrink: 0;
   }
-  .brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
+  .brand-mark { height: 30px; width: auto; flex-shrink: 0; display: block; }
+  .footer-brand .brand-mark { height: 30px; }
   .brand-name {
     font-size: 19px;
     font-weight: 800;
@@ -450,8 +452,8 @@
   /* ── Plans ── */
   .plans {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
     align-items: stretch;
   }
   @media (max-width: 980px) {
@@ -1263,10 +1265,7 @@
 <header class="header">
   <div class="header-inner">
     <a class="brand" href="#top" aria-label="Value-X 홈">
-      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-        <rect width="30" height="30" rx="8" fill="#2563EB"/>
-        <path d="M10 10l10 10M20 10L10 20" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
-      </svg>
+      <img class="brand-mark" src="assets/valuex-logo.png" width="36" height="30" alt="Value-X 로고" decoding="async">
       <span class="brand-name">Value-X</span>
       <span class="brand-tag">요식업 마케팅</span>
     </a>
@@ -1310,10 +1309,10 @@
           <a class="btn btn-primary" href="#consult">무료 1차 진단 신청</a>
           <a class="btn btn-ghost" href="#questionnaire">사전 질문지 작성하기</a>
         </div>
-        <p class="hero-note">상담과 견적까지 <b>비용 없음</b> · 평일 10:00~19:00</p>
+        <p class="hero-note">상담과 견적까지 <b>비용 없음</b> · 평일 10:00~18:00</p>
       </div>
       <div class="hero-visual">
-        <img src="assets/valuex-hero.png" width="2400" height="1600" alt="VALUE-X · F&amp;B 마케팅 컨설팅 브랜드 이미지" fetchpriority="high" decoding="async">
+        <img src="assets/valuex-hero.png" width="2400" height="1600" alt="VALUE-X · 요식업 마케팅 운영 브랜드 이미지" fetchpriority="high" decoding="async">
       </div>
     </div>
   </section>
@@ -1331,7 +1330,7 @@
           <div class="trust-lbl">네이버 실무 경험</div>
         </div>
         <div class="trust-item">
-          <div class="trust-val mono"><i>4주</i> 현장 선진단</div>
+          <div class="trust-val mono"><i>1차</i> 진단 무료</div>
           <div class="trust-lbl">매장을 보고 견적과 전략을 냅니다</div>
         </div>
         <div class="trust-item">
@@ -1356,7 +1355,7 @@
             <tr><th scope="col">구분</th><th scope="col">일반 대행사</th><th scope="col" class="us">Value-X</th></tr>
           </thead>
           <tbody>
-            <tr><td>진단</td><td>사진 몇 장, 당일 견적</td><td class="us">4주 매장 실사 후 견적</td></tr>
+            <tr><td>진단</td><td>사진 몇 장, 당일 견적</td><td class="us">무료 1차 진단 후 견적</td></tr>
             <tr><td>담당</td><td>계약 후 담당자 교체</td><td class="us">진단부터 운영까지 한 사람</td></tr>
             <tr><td>콘텐츠</td><td>어디서나 보는 템플릿</td><td class="us">매장에 맞춘 촬영과 문구</td></tr>
             <tr><td>광고비</td><td>마진을 붙여 집행</td><td class="us">마진 0원, 사장님 계정에서 직접 결제</td></tr>
@@ -1372,24 +1371,11 @@
     <div class="container">
       <div class="section-head">
         <span class="kicker">상품과 가격</span>
-        <h2>필요한 것만,<br>기간을 정해서.</h2>
-        <p>처음부터 월 관리를 권하지 않습니다. 4주 동안 매장을 보고, 지금 새는 곳이 어디인지 먼저 정리합니다.</p>
+        <h2>매달 필요한 것만,<br>꾸준하게.</h2>
+        <p>무료 1차 진단으로 매장과 상권을 먼저 봅니다. 지금 새는 곳이 어디인지 정리한 다음, 필요한 월 관리만 골라서 시작합니다.</p>
       </div>
 
       <div class="plans">
-        <article class="plan">
-          <div class="plan-name">4주 현장 컨설팅</div>
-          <div class="plan-desc">매장을 처음 진단하는 분께. 한 번으로 끝나는 실사·리포트·실행 코칭.</div>
-          <div class="plan-price"><b>1,000,000</b><span>원 · 1회</span></div>
-          <ul>
-            <li><strong>매장·상권 실사 2회</strong></li>
-            <li>경쟁 매장·키워드 진단 리포트</li>
-            <li>4주 실행 코칭</li>
-            <li>3개월 실행 캘린더</li>
-          </ul>
-          <a class="plan-cta" href="#consult">이 상품 상담하기</a>
-        </article>
-
         <article class="plan">
           <div class="plan-name">월 관리 Basic</div>
           <div class="plan-desc">플레이스 기본기를 매주 손보는 가장 단순한 구성.</div>
@@ -1477,9 +1463,9 @@
           <li class="step">
             <div class="step-num mono">04</div>
             <div class="step-body">
-              <h3>4주 현장 선진단</h3>
-              <p>매장과 상권을 실사하고 진단 리포트를 만듭니다. 리포트에 적은 실행 항목은 함께 돌려봅니다.</p>
-              <span class="step-meta">실사 · 리포트 · 실행</span>
+              <h3>첫 달 세팅</h3>
+              <p>진단에서 짚은 문제를 기준으로 플레이스, 사진, 문구, 키워드 기본기를 먼저 세팅합니다.</p>
+              <span class="step-meta">기본기 세팅 · 실행</span>
             </div>
           </li>
           <li class="step">
@@ -1633,11 +1619,11 @@
         </div>
 
         <div class="form-card">
-          <form id="form-questionnaire" action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="">
-            <input type="hidden" name="subject" value="[Value-X] 새 사전 질문지">
-            <input type="hidden" name="from_name" value="Value-X 홈페이지">
-            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <form id="form-questionnaire" action="https://formsubmit.co/jungho_shim@naver.com" method="POST">
+            <input type="hidden" name="_subject" value="[Value-X] 사전 질문지 접수">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <fieldset class="form-section">
               <legend><span>1</span>매장 정보</legend>
@@ -1735,7 +1721,7 @@
                     <option value="">선택해 주세요</option>
                     <option>평일 오전 (10~12시)</option>
                     <option>평일 오후 (12~15시)</option>
-                    <option>평일 저녁 (15~19시)</option>
+                    <option>평일 늦은 오후 (15~18시)</option>
                     <option>주말 (시간 협의)</option>
                   </select>
                 </div>
@@ -1749,7 +1735,7 @@
 
             <div class="submit-row">
               <button type="submit" class="btn btn-submit">사전 질문지 보내기</button>
-              <span class="submit-note">평일 10:00~19:00에 확인합니다.</span>
+              <span class="submit-note">평일 10:00~18:00에 확인합니다.</span>
             </div>
 
             <div class="form-status" hidden aria-live="polite"></div>
@@ -1767,18 +1753,18 @@
           <h2>1차 진단은<br>무료입니다.</h2>
           <p>짧게 적어 주시면 전화로 30분, 매장 상황에 맞는 방향부터 정리해 드립니다. 견적을 먼저 밀어붙이지 않습니다.</p>
           <div class="meta">
-            <span><b>평일 10:00~19:00</b> · 전화 또는 방문</span>
-            <span><b>lobbyinseoul@gmail.com</b></span>
+            <span><b>평일 10:00~18:00</b> · 전화 또는 방문</span>
+            <span><b>jungho_shim@naver.com</b></span>
             <span>서울·수도권 기준, 그 외 지역은 일정 협의</span>
           </div>
         </div>
 
         <div class="consult-card">
-          <form id="form-consult" action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="">
-            <input type="hidden" name="subject" value="[Value-X] 새 상담 신청">
-            <input type="hidden" name="from_name" value="Value-X 홈페이지">
-            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <form id="form-consult" action="https://formsubmit.co/jungho_shim@naver.com" method="POST">
+            <input type="hidden" name="_subject" value="[Value-X] 무료 1차 진단 신청">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <h3>무료 1차 진단 신청</h3>
             <p class="sub">세 가지만 적어 주세요. 나머지는 전화로 여쭙겠습니다.</p>
@@ -1825,7 +1811,7 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>계약 기간은 어떻게 되나요?</summary>
-          <div class="answer">4주 현장 컨설팅은 4주, 월 관리는 <b>3개월 단위</b>입니다. 3개월이 지나면 1개월 단위로 이어가거나 정리할 수 있습니다.</div>
+          <div class="answer">월 관리는 <b>3개월 단위</b>입니다. 3개월이 지나면 1개월 단위로 이어가거나 정리할 수 있습니다.</div>
         </details>
         <details class="faq-item">
           <summary>광고비도 포함된 금액인가요?</summary>
@@ -1861,19 +1847,16 @@
     <div class="footer-top">
       <div class="footer-brand">
         <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-            <rect width="30" height="30" rx="8" fill="#2563EB"/>
-            <path d="M10 10l10 10M20 10L10 20" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
-          </svg>
+          <img class="brand-mark" src="assets/valuex-logo-light.png" width="36" height="30" alt="Value-X 로고" decoding="async">
           <span class="brand-name">Value-X</span>
         </div>
-        <p>요식업 매장을 보고 견적 내는 마케팅. 4주 현장 진단부터 월 관리까지.</p>
+        <p>요식업 매장을 보고 견적 내는 마케팅. 무료 1차 진단부터 월 관리까지.</p>
       </div>
       <div class="footer-info">
         <div><b>상호</b><span>Value-X</span></div>
         <div><b>대표</b><span>심정호</span></div>
-        <div><b>이메일</b><a href="mailto:lobbyinseoul@gmail.com">lobbyinseoul@gmail.com</a></div>
-        <div><b>상담시간</b><span>평일 10:00~19:00</span></div>
+        <div><b>이메일</b><a href="mailto:jungho_shim@naver.com">jungho_shim@naver.com</a></div>
+        <div><b>상담시간</b><span>평일 10:00~18:00</span></div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1885,19 +1868,15 @@
 
 <script>
 /* ─────────────────────────────────────────────────────────────
-   메일 알림 설정
-   ▼ 아래 WEB3FORMS_ACCESS_KEY 에 Web3Forms 액세스 키를 넣으면
-     두 폼의 내용이 lobbyinseoul@gmail.com 으로 자동 발송됩니다.
-     키가 비어 있으면 메일 앱(mailto)으로 내용을 넘깁니다.
+   메일 알림 설정 (FormSubmit)
+   두 폼의 내용이 jungho_shim@naver.com 으로 자동 발송됩니다.
+   ▶ 첫 접수 시 네이버 메일로 활성화(Activate Form) 메일이 한 번 오고,
+     그 메일의 버튼을 누른 뒤부터 자동 수신됩니다.
+   ▶ 메일 전송이 막히면 아래 주소로 직접 보낼 수 있게 안내합니다.
    ───────────────────────────────────────────────────────────── */
-const WEB3FORMS_ACCESS_KEY = ""; // 예: "a1b2c3d4-...."
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-const CONTACT_EMAIL = "lobbyinseoul@gmail.com";
-const CONTACT_HOURS = "평일 10:00~19:00";
-
-/* 참고: FormSubmit 경로는 현재 서비스 장애로 사용하지 않습니다.
-   https://formsubmit.co/ajax/lobbyinseoul@gmail.com
-   (서비스가 복구되면 위 엔드포인트로 바꿔 쓸 수 있습니다.) */
+const CONTACT_EMAIL = "jungho_shim@naver.com";
+const CONTACT_HOURS = "평일 10:00~18:00";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
 
 (function () {
   "use strict";
@@ -1920,14 +1899,14 @@ const CONTACT_HOURS = "평일 10:00~19:00";
   }
 
   /* ── 폼 수집 ── */
-  var SKIP = { access_key: 1, botcheck: 1, from_name: 1, subject: 1, redirect: 1 };
+  var SKIP = { botcheck: 1 };
 
   function collect(form) {
     var out = {};
     var nodes = form.querySelectorAll("input[name], select[name], textarea[name]");
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
-      if (SKIP[el.name]) continue;
+      if (SKIP[el.name] || el.name.charAt(0) === "_") continue;
       if (el.type === "checkbox" || el.type === "radio") {
         if (!el.checked) continue;
         out[el.name] = out[el.name] ? out[el.name] + ", " + el.value : el.value;
@@ -1941,9 +1920,9 @@ const CONTACT_HOURS = "평일 10:00~19:00";
 
   function subjectFor(kind, data) {
     if (kind === "questionnaire") {
-      return "[Value-X] 새 사전 질문지 — " + (data["상호명"] || "상호 미기재");
+      return "[Value-X] 사전 질문지 접수 — " + (data["상호명"] || "상호 미기재");
     }
-    return "[Value-X] 새 상담 신청 — " + (data["이름/상호"] || "이름 미기재");
+    return "[Value-X] 무료 1차 진단 신청 — " + (data["이름/상호"] || "이름 미기재");
   }
 
   function mailtoFor(subject, data) {
@@ -1997,7 +1976,7 @@ const CONTACT_HOURS = "평일 10:00~19:00";
       e.preventDefault();
 
       // 허니팟: 봇이면 조용히 넘김
-      var hp = form.querySelector('input[name="botcheck"]');
+      var hp = form.querySelector('input[name="_honey"]');
       if (hp && hp.checked) {
         showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
         return;
@@ -2008,51 +1987,81 @@ const CONTACT_HOURS = "평일 10:00~19:00";
       var btn = form.querySelector('button[type="submit"]');
       var oldText = btn ? btn.textContent : "";
 
-      // 키가 없으면 메일 앱으로 넘김 (지금 배포 상태)
-      if (!WEB3FORMS_ACCESS_KEY) {
-        var href = mailtoFor(subject, data);
-        window.location.href = href;
-        showStatus(form, true, "메일 앱에서 전송을 눌러 주세요.", [
-          "내용이 메일로 채워졌습니다. 전송을 눌러야 접수됩니다.",
-          "메일 앱이 열리지 않으면 아래 주소로 보내주세요."
-        ]);
-        return;
-      }
-
-      // Web3Forms AJAX
+      // FormSubmit AJAX (JSON)
       if (btn) { btn.disabled = true; btn.textContent = "보내는 중…"; }
 
       var payload = {
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: subject,
-        from_name: "Value-X 홈페이지"
+        _subject: subject,
+        _template: "table",
+        _captcha: "false",
+        "보낸곳": "Value-X 홈페이지"
       };
       Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
 
-      fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
-      })
-        .then(function (res) {
-          return res.json().then(function (json) { return { ok: res.ok, json: json }; })
-            .catch(function () { return { ok: res.ok, json: {} }; });
-        })
+      var fallback = function () {
+        showStatus(form, false, "전송에 실패했습니다.", [
+          "아래 주소로 직접 보내주시면 바로 확인합니다.",
+          '<a href="' + mailtoFor(subject, data) + '">메일 앱으로 보내기</a>'
+        ]);
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
+      };
+
+      var urlencoded = function (obj) {
+        return Object.keys(obj).map(function (k) {
+          return encodeURIComponent(k) + "=" + encodeURIComponent(obj[k]);
+        }).join("&");
+      };
+
+      // 12초 안에 응답이 없으면 다음 방식으로 넘어간다
+      var attempt = function (body, type) {
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+        return fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": type,
+            "Accept": "application/json"
+          },
+          body: body,
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            if (timer) clearTimeout(timer);
+            return { ok: res.ok, json: json };
+          });
+        }).catch(function (err) {
+          if (timer) clearTimeout(timer);
+          throw err;
+        });
+      };
+
+      var result = function (r) {
+        var s = r.json ? r.json.success : null;
+        var msg = r.json && r.json.message ? String(r.json.message) : "";
+        if (r.ok && (s === true || s === "true")) {
+          showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
+          form.reset();
+          return true;
+        }
+        if (/activat/i.test(msg)) {
+          showStatus(form, true, "메일을 확인해 주세요.", ["확인 메일의 활성화 버튼을 한 번 누르면 이후 접수분부터 메일로 도착합니다."]);
+          return true;
+        }
+        return false;
+      };
+
+      // 1) JSON(AJAX) → 2) 폼 인코딩(프리플라이트 없음) → 3) 메일 앱 안내
+      attempt(JSON.stringify(payload), "application/json")
         .then(function (r) {
-          if (r.ok && r.json && r.json.success) {
-            showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
-            form.reset();
-          } else {
-            showStatus(form, false, "전송에 실패했습니다.", ["lobbyinseoul@gmail.com으로 직접 보내주세요."]);
-            if (btn) { btn.disabled = false; btn.textContent = oldText; }
-          }
+          if (result(r)) return null;
+          return attempt(urlencoded(payload), "application/x-www-form-urlencoded")
+            .then(function (r2) { if (!result(r2)) fallback(); })
+            .catch(fallback);
         })
         .catch(function () {
-          showStatus(form, false, "전송에 실패했습니다.", ["lobbyinseoul@gmail.com으로 직접 보내주세요."]);
-          if (btn) { btn.disabled = false; btn.textContent = oldText; }
+          return attempt(urlencoded(payload), "application/x-www-form-urlencoded")
+            .then(function (r2) { if (!result(r2)) fallback(); })
+            .catch(fallback);
         });
     });
   }
@@ -2061,12 +2070,6 @@ const CONTACT_HOURS = "평일 10:00~19:00";
   var c = document.getElementById("form-consult");
   if (q) handle(q, "questionnaire");
   if (c) handle(c, "consult");
-
-  // 키가 설정돼 있으면 JS 없이 제출해도 동작하도록 hidden 필드에도 채운다
-  if (WEB3FORMS_ACCESS_KEY) {
-    var keys = document.querySelectorAll('form input[name="access_key"]');
-    for (var n = 0; n < keys.length; n++) keys[n].value = WEB3FORMS_ACCESS_KEY;
-  }
 })();
 </script>
 </body>
