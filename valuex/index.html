@@ -400,7 +400,13 @@
   @media (max-width: 900px) { .scam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) {
     .scam { padding: 20px 18px 18px; }
-    .scam-grid { grid-template-columns: 1fr; }
+    .scam-grid { grid-template-columns: 1fr; gap: 0; }
+    .scam-item {
+      border: 0; border-radius: 0; background: transparent;
+      padding: 12px 0; border-bottom: 1px solid var(--line-2);
+    }
+    .scam-item:last-child { border-bottom: 0; padding-bottom: 4px; }
+    .scam-item > span { margin-bottom: 4px; }
   }
 
   /* ── Setup ── */
