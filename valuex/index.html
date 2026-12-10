@@ -2010,38 +2010,62 @@ const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
         if (btn) { btn.disabled = false; btn.textContent = oldText; }
       };
 
-      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+      var urlencoded = function (obj) {
+        return Object.keys(obj).map(function (k) {
+          return encodeURIComponent(k) + "=" + encodeURIComponent(obj[k]);
+        }).join("&");
+      };
 
-      fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload),
-        signal: ctrl ? ctrl.signal : undefined
-      })
-        .then(function (res) {
-          return res.json().then(function (json) { return { ok: res.ok, json: json }; })
-            .catch(function () { return { ok: res.ok, json: {} }; });
-        })
-        .then(function (r) {
+      // 12초 안에 응답이 없으면 다음 방식으로 넘어간다
+      var attempt = function (body, type) {
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+        return fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": type,
+            "Accept": "application/json"
+          },
+          body: body,
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            if (timer) clearTimeout(timer);
+            return { ok: res.ok, json: json };
+          });
+        }).catch(function (err) {
           if (timer) clearTimeout(timer);
-          var s = r.json ? r.json.success : null;
-          var msg = r.json && r.json.message ? String(r.json.message) : "";
-          if (r.ok && (s === true || s === "true")) {
-            showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
-            form.reset();
-          } else if (/activat/i.test(msg)) {
-            showStatus(form, true, "메일을 확인해 주세요.", ["확인 메일의 활성화 버튼을 한 번 누르면 이후 접수분부터 메일로 도착합니다."]);
-          } else {
-            fallback();
-          }
+          throw err;
+        });
+      };
+
+      var result = function (r) {
+        var s = r.json ? r.json.success : null;
+        var msg = r.json && r.json.message ? String(r.json.message) : "";
+        if (r.ok && (s === true || s === "true")) {
+          showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
+          form.reset();
+          return true;
+        }
+        if (/activat/i.test(msg)) {
+          showStatus(form, true, "메일을 확인해 주세요.", ["확인 메일의 활성화 버튼을 한 번 누르면 이후 접수분부터 메일로 도착합니다."]);
+          return true;
+        }
+        return false;
+      };
+
+      // 1) JSON(AJAX) → 2) 폼 인코딩(프리플라이트 없음) → 3) 메일 앱 안내
+      attempt(JSON.stringify(payload), "application/json")
+        .then(function (r) {
+          if (result(r)) return null;
+          return attempt(urlencoded(payload), "application/x-www-form-urlencoded")
+            .then(function (r2) { if (!result(r2)) fallback(); })
+            .catch(fallback);
         })
         .catch(function () {
-          if (timer) clearTimeout(timer);
-          fallback();
+          return attempt(urlencoded(payload), "application/x-www-form-urlencoded")
+            .then(function (r2) { if (!result(r2)) fallback(); })
+            .catch(fallback);
         });
     });
   }
