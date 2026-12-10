@@ -2019,7 +2019,7 @@ const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
       // 12초 안에 응답이 없으면 다음 방식으로 넘어간다
       var attempt = function (body, type) {
         var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
         return fetch(FORM_ENDPOINT, {
           method: "POST",
           headers: {
