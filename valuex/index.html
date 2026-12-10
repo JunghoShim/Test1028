@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Value-X | 요식업 매장 플레이스·광고·콘텐츠 운영 · 가격 정찰제</title>
-<meta name="description" content="요식업 매장만 다루는 마케팅 대행사 Value-X. 초기 세팅 100만 원, 월 관리는 39·59·79·99만 원 정찰제. 3개월 단위 계약, 광고비 마진 0원. 사전 질문지와 방문 상담으로 매장에 맞는 전략을 설계합니다.">
+<meta name="description" content="요식업 매장만 다루는 마케팅 대행사 Value-X. 초기 세팅 100만 원, 월 관리는 39·59·79·99만 원 정찰제(부가세 별도). 3개월 단위 계약, 광고비 마진 0원. 사전 질문지와 방문 상담으로 매장에 맞는 전략을 설계합니다.">
 <meta name="theme-color" content="#081424">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Value-X | 가격은 정찰제, 전략은 매장 맞춤">
-<meta property="og:description" content="초기 세팅 100만 원, 월 관리 39·59·79·99만 원. 모든 가격을 공개합니다. 질문지와 방문 상담은 가격을 매기는 자리가 아니라, 매장에 맞는 전략을 설계하는 자리입니다.">
+<meta property="og:description" content="초기 세팅 100만 원, 월 관리 39·59·79·99만 원(부가세 별도). 모든 가격을 공개합니다. 질문지와 방문 상담은 가격을 매기는 자리가 아니라, 매장에 맞는 전략을 설계하는 자리입니다.">
 <meta property="og:image" content="https://valuex-kr.vercel.app/assets/valuex-hero.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -339,6 +339,70 @@
     .declare { grid-template-columns: 1fr; gap: 24px; padding: 30px 22px 28px; }
   }
 
+  /* ── 현장 원칙 ── */
+  .onsite {
+    margin-top: 16px; border-radius: 18px; border: 1px solid var(--line);
+    background: var(--paper-2); padding: 30px 32px;
+    display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: 30px; align-items: center;
+  }
+  .onsite-k {
+    display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em;
+    color: var(--brand); margin-bottom: 10px;
+  }
+  .onsite-q {
+    font-size: clamp(19px, 2.3vw, 25px); font-weight: 800; letter-spacing: -0.045em;
+    line-height: 1.42; color: var(--ink);
+  }
+  .onsite-q em { font-style: normal; color: var(--brand); }
+  .onsite-copy > p { font-size: 13.5px; color: var(--ink-2); line-height: 1.75; }
+  .onsite-list {
+    list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px; margin-top: 18px;
+  }
+  .onsite-list b {
+    display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    color: var(--brand); margin-bottom: 2px;
+  }
+  .onsite-list span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 800px) {
+    .onsite { grid-template-columns: 1fr; gap: 22px; padding: 24px 20px; }
+    .onsite-list { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  /* ── 계약 전 체크 ── */
+  .scam {
+    margin-top: 16px; border: 1px solid var(--line); border-radius: 18px;
+    background: var(--paper); padding: 26px 28px 22px;
+  }
+  .scam-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .scam-k { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: #B4483C; }
+  .scam-head p { font-size: 13px; color: var(--ink-2); }
+  .scam-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .scam-item {
+    border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px;
+    background: #FCFDFF; min-width: 0;
+  }
+  .scam-item > span {
+    display: block; font-size: 10px; font-weight: 800; letter-spacing: .1em;
+    color: #C0CAD6; margin-bottom: 6px;
+  }
+  .scam-item b {
+    display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.45; margin-bottom: 4px;
+  }
+  .scam-item small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .scam-foot {
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-2);
+    font-size: 12.5px; color: var(--ink-2); line-height: 1.7;
+  }
+  .scam-foot b { color: var(--brand); font-weight: 700; }
+  @media (max-width: 900px) { .scam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .scam { padding: 20px 18px 18px; }
+    .scam-grid { grid-template-columns: 1fr; }
+  }
+
   /* ── Setup ── */
   .setup {
     display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
@@ -434,31 +498,6 @@
   .plan-cta:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
   .plan.featured .plan-cta { background: var(--brand); border-color: var(--brand); color: #fff; }
   .plan.featured .plan-cta:hover { background: var(--brand-600); border-color: var(--brand-600); color: #fff; }
-
-  /* 79 vs 99 */
-  .diff {
-    margin-top: 18px; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-    gap: 26px; align-items: center;
-    border: 1px solid var(--line); border-radius: 18px; background: var(--paper);
-    padding: 26px 28px;
-  }
-  .diff-k { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--brand); margin-bottom: 9px; }
-  .diff h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; margin-bottom: 8px; }
-  .diff p { font-size: 13px; color: var(--ink-2); line-height: 1.7; }
-  .diff-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .diff-card {
-    border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px; background: #FCFDFF; min-width: 0;
-  }
-  .diff-card.on { border-color: var(--brand); background: var(--brand-soft); }
-  .diff-card > span { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
-  .diff-card.on > span { color: var(--brand); }
-  .diff-card b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
-  .diff-card b i { font-style: normal; color: var(--brand); font-weight: 800; padding: 0 3px; }
-  .diff-card small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
-  @media (max-width: 840px) {
-    .diff { grid-template-columns: 1fr; gap: 18px; padding: 22px 20px; }
-  }
-  @media (max-width: 400px) { .diff-cards { grid-template-columns: 1fr; } }
 
   .common {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
@@ -878,7 +917,7 @@
       <div class="rate-card reveal">
         <div class="rate-top">
           <span class="rate-badge">정찰제 가격표</span>
-          <span class="rate-sub">상담을 받아야 알 수 있는 가격은 없습니다 · 부가세 표기는 상담 시 안내</span>
+          <span class="rate-sub">상담을 받아야 알 수 있는 가격은 없습니다 · 부가세 별도</span>
         </div>
         <div class="rate-grid">
           <div class="rate-cell is-setup">
@@ -928,9 +967,9 @@
           <p class="std-fix"><i>VALUE-X</i>홈페이지에 그대로 적힌 정찰제. 상담에서 가격은 바뀌지 않습니다.</p>
         </div>
         <div class="std">
-          <span class="std-k">02 담당</span>
-          <p class="std-pain"><i>흔한 업체</i>계약하면 담당자가 바뀝니다</p>
-          <p class="std-fix"><i>VALUE-X</i>처음 상담한 사람이 세팅부터 월 보고까지 맡습니다.</p>
+          <span class="std-k">02 매장</span>
+          <p class="std-pain"><i>흔한 업체</i>계약 전엔 매장에 한 번도 안 옵니다</p>
+          <p class="std-fix"><i>VALUE-X</i>계약 전에 매장을 직접 보고 판단합니다.</p>
         </div>
         <div class="std">
           <span class="std-k">03 콘텐츠</span>
@@ -944,9 +983,25 @@
         </div>
       </div>
 
+      <div class="onsite reveal">
+        <div>
+          <span class="onsite-k">현장 원칙</span>
+          <p class="onsite-q">“요식업인데, 매장도 안 보고<br>마케팅을 한다는 게 <em>말이 됩니까.</em>”</p>
+        </div>
+        <div class="onsite-copy">
+          <p>상권·동선·음식·분위기를 보지 않고서는, 어떤 문구가 먹히고 어떤 사진이 필요한지 알 수 없습니다. 상담은 매장에서, 직접 보고 합니다.</p>
+          <ul class="onsite-list">
+            <li><b>상권</b><span>같은 골목 경쟁 매장과 손님이 들어오는 방향</span></li>
+            <li><b>동선</b><span>입구·좌석·주문·퇴장이 막히는 지점</span></li>
+            <li><b>음식</b><span>실제 접시와 양, 사진이 되는 순간</span></li>
+            <li><b>분위기</b><span>누가 어떤 시간에 오는 매장인지</span></li>
+          </ul>
+        </div>
+      </div>
+
       <div class="declare reveal">
         <div>
-          <p class="declare-quote">가격은 숨기지 않습니다.<br>대신 전략은 <em>숨기지 않고 보여드립니다.</em></p>
+          <p class="declare-quote">가격은 숨기지 않습니다.<br>전략도 <em>숨기지 않고 보여드립니다.</em></p>
           <p class="declare-sub">정찰제라는 말은, 상담을 받아야 가격을 알 수 없다는 뜻이 아닙니다. 질문지와 방문 상담은 가격을 매기는 자리가 아니라, 이 매장에 지금 필요한 순서를 설계하는 자리입니다.</p>
         </div>
         <ul class="declare-list">
@@ -962,7 +1017,41 @@
             <b>분석</b>
             <span>질문지와 매장 분석으로, 이 매장에서 먼저 손댈 지점과 순서를 설계합니다.</span>
           </li>
+          <li>
+            <b>기준</b>
+            <span>매장 데이터와 현장 체크리스트로 운영 기준을 문서에 남깁니다.</span>
+          </li>
         </ul>
+      </div>
+
+      <div class="scam reveal">
+        <div class="scam-head">
+          <span class="scam-k">계약 전 체크</span>
+          <p>이런 말을 하는 업체는, 계약서에서 같은 문장을 먼저 찾아보세요.</p>
+        </div>
+        <div class="scam-grid">
+          <div class="scam-item">
+            <span>01</span>
+            <b>“효과 없으면 100% 환불”</b>
+            <small>환불 조항은 예외투성이인 경우가 많습니다</small>
+          </div>
+          <div class="scam-item">
+            <span>02</span>
+            <b>“매출 얼마 무조건 보장”</b>
+            <small>매출 보장 문장은 계약서에 없습니다</small>
+          </div>
+          <div class="scam-item">
+            <span>03</span>
+            <b>“전화로만 장기 약정”</b>
+            <small>매장엔 안 오고 계약부터 재촉합니다</small>
+          </div>
+          <div class="scam-item">
+            <span>04</span>
+            <b>“조회수·트래픽 책임”</b>
+            <small>매크로·어뷰징은 걸리면 매장이 불이익을 받습니다</small>
+          </div>
+        </div>
+        <p class="scam-foot">Value-X는 <b>“100% 환불”, “매출 보장”, “트래픽 대행”</b> 같은 말을 쓰지 않습니다. 정찰제 가격과 매달 실제 숫자로만 이야기합니다.</p>
       </div>
     </div>
   </section>
@@ -983,7 +1072,7 @@
           <h3>네이버 플레이스 · 광고 초기 세팅</h3>
           <p class="desc">시작 전에 한 번, 계정과 광고 구조를 바로 잡습니다. 세팅이 끝나면 월 관리로 넘어갑니다.</p>
           <div class="setup-price">
-            <b class="num">1,000,000</b><span>원 / 1회</span>
+            <b class="num">1,000,000</b><span>원 / 1회 · 부가세 별도</span>
           </div>
         </div>
         <ul>
@@ -1011,7 +1100,7 @@
           <div class="plan-top"><span class="plan-no">01</span><span class="plan-name">BASIC</span></div>
           <p class="plan-for">플레이스는 있는데, 관리할 사람이 없는 매장</p>
           <div class="plan-price"><b class="num">390,000</b><span>원 / 월</span></div>
-          <p class="plan-term">3개월 계약 · 1,170,000원</p>
+          <p class="plan-term">3개월 단위 계약 · 부가세 별도</p>
           <div class="chips">
             <span class="on">플레이스</span><span class="on">광고</span><span>새소식</span><span>리뷰</span><span>SEO</span><span>릴스</span><span>인스타</span><span>쓰레드</span>
           </div>
@@ -1028,14 +1117,14 @@
           <div class="plan-top"><span class="plan-no">02</span><span class="plan-name">STANDARD</span></div>
           <p class="plan-for">검색에서 밀리지 않게, 콘텐츠와 리뷰까지 챙겨야 하는 매장</p>
           <div class="plan-price"><b class="num">590,000</b><span>원 / 월</span></div>
-          <p class="plan-term">3개월 계약 · 1,770,000원</p>
+          <p class="plan-term">3개월 단위 계약 · 부가세 별도</p>
           <div class="chips">
             <span class="on">플레이스</span><span class="on">광고</span><span class="on">새소식</span><span class="on">리뷰</span><span class="on">SEO</span><span>릴스</span><span>인스타</span><span>쓰레드</span>
           </div>
           <ul class="plan-list">
             <li class="all">Basic 전체 포함</li>
             <li><b>플레이스 새소식 콘텐츠 관리</b><small>기획·작성·발행</small></li>
-            <li><b>리뷰 댓글(답글) 관리</b><small>방문자 리뷰 답글 전수 처리</small></li>
+            <li><b>리뷰 댓글(답글) 관리</b><small>신규 방문자 리뷰 답글 작성·관리</small></li>
             <li><b>SEO 최적화</b><small>업체명·메뉴·지역 키워드 정리</small></li>
           </ul>
           <a class="plan-cta" href="#consult" data-plan="Standard 59만">Standard로 상담</a>
@@ -1045,7 +1134,7 @@
           <div class="plan-top"><span class="plan-no">03</span><span class="plan-name">PRO</span></div>
           <p class="plan-for">플레이스 밖에서도 보이고 싶은 매장</p>
           <div class="plan-price"><b class="num">790,000</b><span>원 / 월</span></div>
-          <p class="plan-term">3개월 계약 · 2,370,000원</p>
+          <p class="plan-term">3개월 단위 계약 · 부가세 별도</p>
           <div class="chips">
             <span class="on">플레이스</span><span class="on">광고</span><span class="on">새소식</span><span class="on">리뷰</span><span class="on">SEO</span><span class="on">릴스</span><span class="pick span2">인스타·쓰레드 택1</span>
           </div>
@@ -1062,7 +1151,7 @@
           <div class="plan-top"><span class="plan-no">04</span><span class="plan-name">ALL-IN-ONE</span></div>
           <p class="plan-for">인스타와 쓰레드를 함께 굴려야 하는 매장</p>
           <div class="plan-price"><b class="num">990,000</b><span>원 / 월</span></div>
-          <p class="plan-term">3개월 계약 · 2,970,000원</p>
+          <p class="plan-term">3개월 단위 계약 · 부가세 별도</p>
           <div class="chips">
             <span class="on">플레이스</span><span class="on">광고</span><span class="on">새소식</span><span class="on">리뷰</span><span class="on">SEO</span><span class="on">릴스</span><span class="on">인스타</span><span class="on">쓰레드</span>
           </div>
@@ -1076,36 +1165,16 @@
         </article>
       </div>
 
-      <div class="diff reveal">
-        <div>
-          <span class="diff-k">헷갈리는 두 칸</span>
-          <h3>79만과 99만은<br>채널 수 하나 차이입니다.</h3>
-          <p>릴스는 둘 다 월 1회 촬영합니다. 인스타와 쓰레드를 같이 운영할 사람이 필요하면 99만, 한 채널만 제대로 하면 79만입니다.</p>
-        </div>
-        <div class="diff-cards">
-          <div class="diff-card">
-            <span>PRO · 79만</span>
-            <b>인스타 <i>또는</i> 쓰레드</b>
-            <small>한 채널을 제대로 운영</small>
-          </div>
-          <div class="diff-card on">
-            <span>ALL-IN-ONE · 99만</span>
-            <b>인스타 <i>+</i> 쓰레드</b>
-            <small>두 채널을 동시에 운영</small>
-          </div>
-        </div>
-      </div>
-
       <div class="common reveal">
         <b>모든 상품 공통</b>
         <span>매월 초 성과 보고서</span>
-        <span>유선·메신저 피드백</span>
-        <span>계약 범위 밖 추가 비용 없음</span>
+        <span>평일 업무시간 유선·메신저 피드백</span>
+        <span>추가 비용은 계약 전 문서로 합의</span>
       </div>
 
       <p class="plans-note reveal">
         <b>월 관리는 모두 3개월 단위 계약입니다.</b> 3개월 뒤 이어갈지는 그때 정하시면 됩니다.<br>
-        광고비는 상품 금액에 포함되지 않으며, 마진 없이 사장님 계정에서 직접 결제합니다. 부가세 표기는 상담 시 안내드립니다.
+        광고비는 상품 금액에 포함되지 않으며, 마진 없이 사장님 계정에서 직접 결제합니다. 모든 금액은 부가세 별도입니다.
       </p>
     </div>
   </section>
@@ -1532,10 +1601,6 @@
           <div class="answer">플레이스와 콘텐츠, 리뷰, SEO, 릴스 월 1회는 같습니다. 차이는 <b>채널 수</b>입니다. Pro는 인스타그램과 쓰레드 중 <b>한 채널</b>, All-in-One은 <b>두 채널 모두</b> 관리합니다. 계정 세팅도 선택한 채널만큼 포함됩니다.</div>
         </details>
         <details class="faq-item">
-          <summary>초기 세팅 100만 원은 꼭 해야 하나요?</summary>
-          <div class="answer">이미 플레이스와 광고가 정리되어 있고 관리만 필요하다면 월 관리부터 시작할 수 있습니다. 다만 계정 구조나 광고 세팅이 엉켜 있으면 세팅부터 하는 편이 결과가 빠릅니다. 상담에서 판단해 드립니다.</div>
-        </details>
-        <details class="faq-item">
           <summary>상품 금액에 광고비도 포함인가요?</summary>
           <div class="answer">아닙니다. 광고비는 별도입니다. <b>마진을 붙이지 않고</b> 사장님 계정에서 직접 결제하시면 됩니다.</div>
         </details>
@@ -1581,7 +1646,7 @@
           <img class="brand-mark" src="assets/valuex-logo-light.png" width="38" height="30" alt="Value-X 로고" decoding="async">
           <span class="brand-name">Value-X</span>
         </div>
-        <p>요식업 매장의 플레이스·광고·콘텐츠 운영. 상담부터 월초 보고까지 한 사람이 맡습니다.</p>
+        <p>요식업 매장의 플레이스·광고·콘텐츠 운영. 매장 데이터와 체크리스트 기준으로 상담부터 월초 보고까지 운영합니다.</p>
       </div>
       <div class="footer-info">
         <div><b>상호</b><span>Value-X</span></div>
@@ -1598,7 +1663,7 @@
 </footer>
 
 <div class="sticky-cta" id="stickyCta">
-  <p><b>월 39만 원부터</b>3개월 단위 · 가격표 공개</p>
+  <p><b>월 39만 원부터</b>3개월 단위 · 부가세 별도</p>
   <a href="#consult">무료 매장 분석</a>
 </div>
 
