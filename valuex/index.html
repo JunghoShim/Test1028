@@ -2010,28 +2010,39 @@ const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
         if (btn) { btn.disabled = false; btn.textContent = oldText; }
       };
 
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+
       fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
       })
         .then(function (res) {
           return res.json().then(function (json) { return { ok: res.ok, json: json }; })
             .catch(function () { return { ok: res.ok, json: {} }; });
         })
         .then(function (r) {
+          if (timer) clearTimeout(timer);
           var s = r.json ? r.json.success : null;
+          var msg = r.json && r.json.message ? String(r.json.message) : "";
           if (r.ok && (s === true || s === "true")) {
             showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
             form.reset();
+          } else if (/activat/i.test(msg)) {
+            showStatus(form, true, "메일을 확인해 주세요.", ["확인 메일의 활성화 버튼을 한 번 누르면 이후 접수분부터 메일로 도착합니다."]);
           } else {
             fallback();
           }
         })
-        .catch(fallback);
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          fallback();
+        });
     });
   }
 
