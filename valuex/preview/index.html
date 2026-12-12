@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Value-X | 매장 직접 방문</title>
+<meta name="description" content="마케팅 사기만 수차례, 직접 차린 정직한 대행사">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07121F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Value-X">
+<meta property="og:title" content="Value-X | 매장 직접 방문">
+<meta property="og:description" content="마케팅 사기만 수차례, 직접 차린 정직한 대행사">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Value-X | 매장 직접 방문">
+<meta name="twitter:description" content="마케팅 사기만 수차례, 직접 차린 정직한 대행사">
+<meta property="og:image" content="https://valuex-kr.vercel.app/assets/valuex-hero.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #07121F;
+    --navy-2: #0C1D31;
+    --ink: #0B1A2B;
+    --ink-2: #2F4258;
+    --muted: #647789;
+    --line: #E2E8EF;
+    --line-2: #EEF2F7;
+    --paper: #FFFFFF;
+    --paper-2: #F7F9FC;
+    --brand: #12549B;
+    --brand-600: #0C3F76;
+    --brand-soft: #EEF4FB;
+    --brand-line: #CFE0F2;
+    --sky: #5FB0E0;
+    --ok: #0F7A5A;
+    --max: 1080px;
+    --gutter: clamp(20px, 4vw, 32px);
+    --r: 16px;
+    --r-sm: 10px;
+    --shadow: 0 1px 2px rgba(11, 26, 43, .04), 0 18px 48px rgba(11, 26, 43, .07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.72;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  html.js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    html.js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    * { transition: none !important; }
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  b, strong { font-weight: 700; }
+  em { font-style: normal; }
+
+  .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  section[id], div[id] { scroll-margin-top: 84px; }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  .skip {
+    position: absolute; left: 12px; top: -64px; z-index: 200;
+    background: var(--brand); color: #fff; padding: 10px 16px; border-radius: 8px;
+    font-size: 14px; font-weight: 700; transition: top .15s;
+  }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 4px; }
+
+  /* ── Header ── */
+  .header {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(7, 18, 31, .92);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+  .header-inner {
+    max-width: var(--max); margin: 0 auto; padding: 14px var(--gutter);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; }
+  .brand-mark { height: 30px; width: auto; flex-shrink: 0; }
+  .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
+  .brand-tag {
+    font-size: 13px; font-weight: 700; letter-spacing: .01em; color: var(--sky);
+    border: 1px solid rgba(95, 176, 224, .38); background: rgba(95, 176, 224, .1);
+    padding: 3px 9px; border-radius: 99px; white-space: nowrap;
+  }
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nav a {
+    font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .72);
+    padding: 8px 12px; border-radius: 8px; white-space: nowrap;
+    transition: color .15s, background .15s;
+  }
+  .nav a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+  .header-cta {
+    background: #fff; color: var(--navy); font-size: 14.5px; font-weight: 700;
+    padding: 10px 18px; border-radius: 9px; white-space: nowrap; transition: background .15s;
+  }
+  .header-cta:hover { background: #DCE9F6; }
+  .menu-btn {
+    display: none; width: 42px; height: 42px; flex: 0 0 auto;
+    border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .04); border-radius: 10px;
+    cursor: pointer; align-items: center; justify-content: center;
+  }
+  .menu-btn span { display: block; width: 18px; height: 1.7px; background: #fff; position: relative; }
+  .menu-btn span::before, .menu-btn span::after {
+    content: ""; position: absolute; left: 0; width: 18px; height: 1.7px; background: #fff;
+  }
+  .menu-btn span::before { top: -6px; }
+  .menu-btn span::after { top: 6px; }
+  .mobile-nav {
+    display: none; border-top: 1px solid rgba(255, 255, 255, .08);
+    background: var(--navy-2); padding: 8px var(--gutter) 16px;
+  }
+  .mobile-nav.open { display: block; }
+  .mobile-nav a {
+    display: block; padding: 13px 4px; font-size: 16px; font-weight: 600; color: rgba(255, 255, 255, .8);
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+  }
+  .mobile-nav a:last-child { color: var(--sky); border-bottom: 0; }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16.5px; font-weight: 700; padding: 15px 26px; border-radius: 10px;
+    border: 1px solid transparent; cursor: pointer; text-align: center;
+    transition: background .16s, border-color .16s, color .16s;
+  }
+  .btn-primary { background: #1E6FD0; color: #fff; }
+  .btn-primary:hover { background: #1A61B8; }
+  .btn-ghost { border-color: rgba(255, 255, 255, .26); color: #fff; }
+  .btn-ghost:hover { border-color: rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .06); }
+  .btn-line { border-color: var(--line); color: var(--ink); background: #fff; }
+  .btn-line:hover { border-color: var(--brand-line); color: var(--brand); }
+
+  /* ── Hero ── */
+  .hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(120% 90% at 20% 0%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(120% 90% at 20% 0%, #000 20%, transparent 78%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(60% 55% at 82% 12%, rgba(38, 112, 196, .34), transparent 70%);
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: var(--max); margin: 0 auto;
+    padding: clamp(56px, 7vw, 92px) var(--gutter) clamp(96px, 11vw, 148px);
+    display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(36px, 5vw, 64px); align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 14px; font-weight: 700; letter-spacing: .02em; color: rgba(255, 255, 255, .78);
+    border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .05);
+    padding: 7px 14px; border-radius: 99px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+  .hero h1 {
+    margin-top: 24px;
+    font-size: clamp(40px, 5.3vw, 64px);
+    font-weight: 800; line-height: 1.16; letter-spacing: -0.038em;
+  }
+  .hero h1 em { color: var(--sky); }
+  .hero-lead {
+    margin-top: 26px; max-width: 33em;
+    font-size: clamp(17px, 1.5vw, 19px); line-height: 1.78; color: rgba(255, 255, 255, .76);
+  }
+  .hero-lead b { color: #fff; font-weight: 700; }
+  .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { margin-top: 18px; font-size: 15px; color: rgba(255, 255, 255, .58); }
+  .hero-note b { color: rgba(255, 255, 255, .9); font-weight: 700; }
+  .hero-visual { position: relative; }
+  .hero-visual img {
+    width: 100%; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .13);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .45);
+  }
+
+  /* ── Rate card ── */
+  .rate { position: relative; z-index: 2; margin-top: calc(-1 * clamp(44px, 5vw, 66px)); }
+  .rate-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+    box-shadow: var(--shadow); padding: clamp(20px, 2.4vw, 28px);
+  }
+  .rate-top { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .rate-badge { font-size: 13.5px; font-weight: 800; letter-spacing: .1em; color: var(--brand); }
+  .rate-sub { font-size: 14.5px; color: var(--muted); }
+  .rate-grid {
+    display: grid; grid-template-columns: 1.15fr repeat(4, 1fr);
+    border-top: 1px solid var(--line-2);
+  }
+  .rate-cell { padding: 18px 6px 4px 0; }
+  .rate-cell + .rate-cell { border-left: 1px solid var(--line-2); padding-left: clamp(12px, 1.6vw, 20px); }
+  .rate-k { display: block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--muted); }
+  .rate-cell b { display: block; margin-top: 6px; font-size: clamp(19px, 2vw, 23px); font-weight: 800; letter-spacing: -0.03em; }
+  .rate-u { display: block; font-size: 14px; color: var(--muted); }
+  .rate-cell.is-setup b { color: var(--brand); }
+
+  /* ── Section shell ── */
+  .section { padding: clamp(72px, 8.6vw, 116px) 0; }
+  .section.alt { background: var(--paper-2); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+  .sec-head { max-width: 44em; }
+  .sec-head .sub { margin-top: 20px; font-size: clamp(16.5px, 1.4vw, 18px); color: var(--ink-2); }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13.5px; font-weight: 800; letter-spacing: .12em; color: var(--brand);
+  }
+  .kicker b { font-weight: 800; }
+  .kicker::after { content: ""; width: 26px; height: 1px; background: var(--brand-line); }
+  .sec-head h2 {
+    margin-top: 16px;
+    font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; line-height: 1.26; letter-spacing: -0.035em;
+  }
+  .term-badge {
+    display: inline-block; margin-top: 18px; font-size: 14.5px; font-weight: 700; color: var(--brand);
+    background: var(--brand-soft); border: 1px solid var(--brand-line); padding: 6px 13px; border-radius: 99px;
+  }
+
+  /* ── 기준 ── */
+  .std-grid { margin-top: clamp(36px, 4.4vw, 56px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .std {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+    padding: clamp(22px, 2.6vw, 30px);
+  }
+  .std-k { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: .1em; color: var(--brand); }
+  .std h3 { margin-top: 12px; font-size: clamp(19px, 1.8vw, 22px); font-weight: 800; line-height: 1.4; letter-spacing: -0.025em; }
+  .std p { margin-top: 10px; font-size: 16px; color: var(--muted); }
+  .std p b { color: var(--ink); font-weight: 700; }
+
+  .quote-band {
+    margin-top: 16px; padding: clamp(28px, 3.6vw, 44px);
+    background: var(--navy); color: #fff; border-radius: var(--r);
+    display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 3vw, 40px); align-items: center;
+  }
+  .quote-band .q { font-size: clamp(21px, 2.3vw, 27px); font-weight: 800; line-height: 1.45; letter-spacing: -0.03em; }
+  .quote-band .q em { color: var(--sky); }
+  .quote-band .a { font-size: 16.5px; line-height: 1.75; color: rgba(255, 255, 255, .7); }
+  .quote-band .a b { color: #fff; font-weight: 700; }
+
+  .scam { margin-top: clamp(36px, 4.4vw, 56px); border-top: 1px solid var(--line); padding-top: clamp(28px, 3vw, 40px); }
+  .scam-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .scam-k { font-size: 13.5px; font-weight: 800; letter-spacing: .1em; color: var(--brand); }
+  .scam-head p { font-size: clamp(17px, 1.5vw, 19px); font-weight: 700; color: var(--ink); }
+  .scam-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .scam-item { border-left: 2px solid var(--line); padding: 2px 0 2px 16px; }
+  .scam-item span { display: block; font-size: 13px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .scam-item b { display: block; margin-top: 5px; font-size: 16.5px; font-weight: 700; line-height: 1.5; }
+  .scam-item small { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+  .scam-foot { margin-top: 24px; font-size: 16px; color: var(--ink-2); }
+  .scam-foot b { color: var(--ink); font-weight: 700; }
+
+  /* ── 상품 ── */
+  .setup {
+    margin-top: clamp(36px, 4.4vw, 56px);
+    background: #fff; border: 1px solid var(--brand-line); border-radius: var(--r);
+    padding: clamp(24px, 3vw, 36px);
+    display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(24px, 3.4vw, 44px);
+  }
+  .setup-tag { font-size: 13.5px; font-weight: 800; letter-spacing: .1em; color: var(--brand); }
+  .setup h3 { margin-top: 10px; font-size: clamp(21px, 2.1vw, 26px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+  .setup .desc { margin-top: 12px; font-size: 16.5px; color: var(--ink-2); }
+  .setup-price { margin-top: 20px; display: flex; align-items: baseline; gap: 8px; }
+  .setup-price b { font-size: clamp(28px, 3vw, 34px); font-weight: 800; letter-spacing: -0.04em; color: var(--brand); }
+  .setup-price span { font-size: 14.5px; color: var(--muted); }
+  .setup ul { list-style: none; display: grid; gap: 14px; align-content: start; }
+  .setup li { display: grid; grid-template-columns: 1fr; gap: 2px; padding-bottom: 13px; border-bottom: 1px solid var(--line-2); }
+  .setup li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .setup li b { font-size: 16.5px; font-weight: 700; }
+  .setup li span { font-size: 15.5px; color: var(--muted); line-height: 1.6; }
+
+  .plans { margin-top: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .plan {
+    position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+    padding: clamp(22px, 2.8vw, 32px); display: flex; flex-direction: column;
+  }
+  .plan.featured { border-color: var(--brand); box-shadow: var(--shadow); }
+  .plan-rec {
+    position: absolute; top: -1px; right: 24px; transform: translateY(-50%);
+    background: var(--brand); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .04em;
+    padding: 4px 12px; border-radius: 99px;
+  }
+  .plan-top { display: flex; align-items: baseline; gap: 10px; }
+  .plan-no { font-size: 13px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .plan-name { font-size: 14px; font-weight: 800; letter-spacing: .12em; color: var(--brand); }
+  .plan-for { margin-top: 12px; font-size: 18px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; }
+  .plan-price { margin-top: 14px; display: flex; align-items: baseline; gap: 6px; }
+  .plan-price b { font-size: clamp(30px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.045em; }
+  .plan-price span { font-size: 15px; color: var(--muted); }
+  .plan-term { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+  .plan-list { list-style: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-2); display: grid; gap: 11px; }
+  .plan-list li { font-size: 16px; color: var(--ink-2); display: grid; grid-template-columns: 1fr; gap: 1px; }
+  .plan-list li b { font-size: 16.5px; font-weight: 700; color: var(--ink); }
+  .plan-list li small { font-size: 15px; color: var(--muted); line-height: 1.55; }
+  .plan-list li.all { font-weight: 700; color: var(--brand); font-size: 15.5px; }
+  .plan-cta {
+    margin-top: auto; padding-top: 22px;
+  }
+  .plan-cta a {
+    display: block; text-align: center; font-size: 16px; font-weight: 700;
+    border: 1px solid var(--line); border-radius: 10px; padding: 13px 12px;
+    transition: background .16s, border-color .16s, color .16s;
+  }
+  .plan-cta a:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .plan.featured .plan-cta a { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .plan.featured .plan-cta a:hover { background: var(--brand-600); }
+
+  .common {
+    margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 18px 24px;
+  }
+  .common b { font-size: 15px; font-weight: 800; color: var(--brand); }
+  .common span { font-size: 15.5px; color: var(--ink-2); }
+  .common span + span::before { content: "·"; margin-right: 10px; color: var(--line); }
+  .plans-note { margin-top: 18px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+  .plans-note b { color: var(--ink-2); font-weight: 700; }
+
+  /* ── 진행 ── */
+  .steps { margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
+  .step {
+    display: grid; grid-template-columns: 84px 240px 1fr; gap: 24px; align-items: baseline;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .step-no { font-size: 22px; font-weight: 800; color: var(--brand-line); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .step-t { font-size: clamp(19px, 1.8vw, 21px); font-weight: 800; letter-spacing: -0.025em; }
+  .step-d { font-size: 16.5px; color: var(--ink-2); }
+  .step-d small { display: block; margin-top: 3px; font-size: 14.5px; color: var(--muted); }
+  .journey-foot { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  .journey-foot p { font-size: 16.5px; color: var(--ink-2); }
+  .journey-foot b { font-weight: 700; color: var(--ink); }
+  .journey-foot a { font-size: 16px; font-weight: 700; color: var(--brand); }
+  .journey-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ── 사례 ── */
+  .cases { margin-top: clamp(36px, 4.4vw, 52px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .case {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+    padding: clamp(22px, 2.4vw, 28px); display: flex; flex-direction: column;
+  }
+  .case-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .case-plan { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--brand); }
+  .case-loc { font-size: 14px; color: var(--muted); }
+  .case h3 { margin-top: 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+  .case h3 span { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+  .case p { margin-top: 10px; font-size: 15.5px; line-height: 1.68; color: var(--ink-2); }
+  .case-stats { margin-top: auto; padding-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--line-2); }
+  .case-stats b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--brand); }
+  .case-stats span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+  .cases-foot { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+  .cases-foot span { font-size: 14.5px; color: var(--muted); }
+  .cases-foot a { font-size: 16px; font-weight: 700; color: var(--brand); }
+  .cases-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ── Forms ── */
+  .form-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(32px, 4.4vw, 64px); align-items: start; }
+  .form-intro h2 { margin-top: 14px; font-size: clamp(28px, 3vw, 38px); font-weight: 800; line-height: 1.28; letter-spacing: -0.035em; }
+  .form-intro > p { margin-top: 18px; font-size: 16.5px; color: var(--ink-2); }
+  .form-intro ul { list-style: none; margin-top: 22px; display: grid; gap: 9px; }
+  .form-intro ul li { position: relative; padding-left: 16px; font-size: 15.5px; color: var(--muted); }
+  .form-intro ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--brand-line); }
+  .intro-card { margin-top: 28px; background: var(--brand-soft); border: 1px solid var(--brand-line); border-radius: var(--r-sm); padding: 22px 24px; }
+  .intro-card > b { font-size: 15px; font-weight: 800; color: var(--brand); }
+  .intro-card ul { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
+  .intro-card li { display: flex; gap: 10px; font-size: 16px; color: var(--ink-2); }
+  .intro-card li span { font-size: 13px; font-weight: 800; color: var(--brand); padding-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .form-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: clamp(22px, 3vw, 34px); }
+  .form-section { border: 0; }
+  .form-section + .form-section { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line-2); }
+  .form-section legend { display: flex; align-items: center; gap: 9px; font-size: 16.5px; font-weight: 800; padding: 0; margin-bottom: 16px; }
+  .form-section legend span {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px; background: var(--brand-soft);
+    color: var(--brand); font-size: 12.5px; font-weight: 800;
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 15px; font-weight: 700; color: var(--ink-2); }
+  .req { color: var(--brand); margin-left: 2px; }
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+    width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 9px;
+    padding: 12px 14px; font-size: 16px; color: var(--ink); transition: border-color .15s, box-shadow .15s;
+  }
+  select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23647789' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(18, 84, 155, .1); }
+  input::placeholder, textarea::placeholder { color: #9AA9B8; }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.65; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .checks label {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; cursor: pointer;
+  }
+  .checks input { accent-color: var(--brand); width: 15px; height: 15px; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 22px; }
+  .consent input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--brand); flex: 0 0 auto; }
+  .consent label { font-size: 14.5px; line-height: 1.6; color: var(--muted); cursor: pointer; }
+  .consent b { color: var(--brand); }
+  .submit-row { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .btn-submit { background: var(--brand); color: #fff; border: 0; padding: 15px 28px; }
+  .btn-submit:hover { background: var(--brand-600); }
+  .btn-submit:disabled { opacity: .65; cursor: default; }
+  .submit-note { font-size: 14.5px; color: var(--muted); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .form-status { padding: 28px 4px; text-align: center; }
+  .form-status .icon {
+    width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800;
+  }
+  .form-status.ok .icon { background: #E8F5EF; color: var(--ok); }
+  .form-status.err .icon { background: #FDECEC; color: #C0392B; }
+  .form-status h3 { font-size: 21px; font-weight: 800; }
+  .form-status p { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
+  .form-status .mail { display: inline-block; margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--brand); }
+  .form-status .hours { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+  .form-status .again { margin-top: 16px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+
+  /* ── Consult ── */
+  .consult { background: var(--navy); color: #fff; padding: clamp(64px, 8vw, 104px) 0; position: relative; overflow: hidden; }
+  .consult::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(55% 60% at 12% 100%, rgba(38, 112, 196, .28), transparent 72%);
+  }
+  .consult-inner { position: relative; z-index: 1; display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .consult-kicker { font-size: 13.5px; font-weight: 800; letter-spacing: .12em; color: var(--sky); }
+  .consult h2 { margin-top: 14px; font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; line-height: 1.26; letter-spacing: -0.035em; }
+  .consult-copy > p { margin-top: 18px; font-size: 16.5px; line-height: 1.75; color: rgba(255, 255, 255, .72); }
+  .consult-meta { margin-top: 26px; display: grid; gap: 8px; }
+  .consult-meta span { font-size: 15.5px; color: rgba(255, 255, 255, .62); }
+  .consult-meta b { color: #fff; font-weight: 700; }
+  .consult-card { background: #fff; border-radius: var(--r); padding: clamp(22px, 3vw, 32px); box-shadow: 0 30px 70px rgba(0, 0, 0, .3); }
+  .consult-card h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+  .consult-card .sub { margin-top: 6px; margin-bottom: 20px; font-size: 15.5px; color: var(--muted); }
+  .consult-card .form-grid { gap: 12px; }
+  .pickbar {
+    display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--brand);
+    background: var(--brand-soft); border: 1px solid var(--brand-line); border-radius: 8px;
+    padding: 9px 13px; margin-bottom: 16px;
+  }
+  .pickbar b { font-weight: 800; }
+  .pickbar button { margin-left: auto; background: none; border: 0; color: var(--brand); font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+  /* ── FAQ ── */
+  .faq-list { margin-top: clamp(28px, 3.4vw, 40px); border-top: 1px solid var(--line); }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item summary {
+    list-style: none; cursor: pointer; position: relative;
+    padding: 20px 44px 20px 0; font-size: 17.5px; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    font-size: 22px; font-weight: 400; color: var(--brand); line-height: 1;
+  }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item .answer { padding: 0 44px 24px 0; font-size: 16.5px; line-height: 1.78; color: var(--ink-2); }
+  .faq-item .answer b { color: var(--ink); font-weight: 700; }
+  .faq-foot { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  .faq-foot p { font-size: 16.5px; color: var(--ink-2); }
+  .faq-foot b { font-weight: 700; color: var(--ink); }
+  .faq-foot a { font-size: 16px; font-weight: 700; color: var(--brand); }
+  .faq-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ── Footer ── */
+  .footer { background: var(--navy); color: rgba(255, 255, 255, .66); padding: clamp(44px, 5vw, 64px) 0 28px; }
+  .footer-top { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .footer-brand .brand { gap: 9px; }
+  .footer-brand .brand-name { font-size: 18px; }
+  .footer-brand p { margin-top: 14px; max-width: 30em; font-size: 15.5px; line-height: 1.7; color: rgba(255, 255, 255, .55); }
+  .footer-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 24px; align-content: start; }
+  .footer-info div { display: flex; flex-direction: column; gap: 2px; }
+  .footer-info b { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: rgba(255, 255, 255, .42); }
+  .footer-info span, .footer-info a { font-size: 15px; color: rgba(255, 255, 255, .78); }
+  .footer-info a:hover { color: #fff; }
+  .footer-bottom { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 14px; color: rgba(255, 255, 255, .42); }
+
+  /* ── Sticky CTA ── */
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    display: none; align-items: center; gap: 14px;
+    padding: 11px 18px calc(11px + env(safe-area-inset-bottom));
+    background: rgba(7, 18, 31, .96); border-top: 1px solid rgba(255, 255, 255, .12);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    transform: translateY(105%); transition: transform .25s ease;
+  }
+  .sticky-cta.show { transform: none; }
+  .sticky-cta p { font-size: 14px; line-height: 1.35; color: rgba(255, 255, 255, .6); }
+  .sticky-cta p b { display: block; font-size: 16px; font-weight: 800; color: #fff; }
+  .sticky-cta a {
+    margin-left: auto; flex: 0 0 auto; background: #fff; color: var(--navy);
+    font-size: 15px; font-weight: 800; padding: 12px 18px; border-radius: 9px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .nav { display: none; }
+    .header-cta { display: none; }
+    .menu-btn { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; max-width: 560px; }
+    .hero-lead { max-width: 40em; }
+    .rate-grid { grid-template-columns: repeat(2, 1fr); }
+    .rate-cell { padding: 16px 12px 4px 0; }
+    .rate-cell + .rate-cell { padding-left: 12px; }
+    .rate-cell.is-setup { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-bottom: 1px solid var(--line-2); padding-bottom: 14px; }
+    .rate-cell.is-setup + .rate-cell { border-left: 0; padding-left: 0; }
+    .scam-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .setup { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 64px 1fr; gap: 6px 18px; }
+    .step-d { grid-column: 2; }
+    .cases { grid-template-columns: repeat(2, 1fr); }
+    .form-layout { grid-template-columns: 1fr; }
+    .consult-inner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .quote-band { grid-template-columns: 1fr; gap: 18px; }
+    .plans { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16.5px; }
+    .hero-inner { padding-top: 32px; }
+    .hero h1 { font-size: clamp(34px, 9.6vw, 44px); }
+    .hero-actions .btn { flex: 1 1 100%; }
+    .rate { margin-top: -34px; }
+    .rate-top { margin-bottom: 14px; }
+    .rate-cell b { font-size: 20px; }
+    .std-grid { grid-template-columns: 1fr; }
+    .scam-grid { grid-template-columns: 1fr; gap: 14px; }
+    .scam-item { padding-left: 14px; }
+    .scam-head { gap: 6px; flex-direction: column; }
+    .cases { grid-template-columns: 1fr; }
+    .step { padding: 18px 0; }
+    .step-no { font-size: 19px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 20px 18px; }
+    .common { padding: 16px 18px; }
+    .common span { font-size: 15px; }
+    .common span + span::before { display: none; }
+    .footer-info { grid-template-columns: 1fr; }
+    .sticky-cta { display: flex; }
+    .faq-item summary { font-size: 16.5px; padding-right: 34px; }
+    .faq-item .answer { padding-right: 8px; font-size: 16px; }
+    body { padding-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Value-X 홈">
+      <img class="brand-mark" src="../assets/valuex-logo-light.png" width="38" height="30" alt="Value-X 로고" decoding="async">
+      <span class="brand-name">Value-X</span>
+      <span class="brand-tag">요식업 마케팅</span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#standard">기준</a>
+      <a href="#pricing">상품과 가격</a>
+      <a href="#process">진행 방식</a>
+      <a href="#portfolio">사례</a>
+      <a href="#questionnaire">사전 질문지</a>
+    </nav>
+
+    <a class="header-cta" href="#consult">무료 매장 분석</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#standard">기준</a>
+    <a href="#pricing">상품과 가격</a>
+    <a href="#process">진행 방식</a>
+    <a href="#portfolio">사례</a>
+    <a href="#questionnaire">사전 질문지</a>
+    <a href="#consult">무료 매장 분석 신청</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span>요식업 매장만 · 서울·수도권 방문</div>
+        <h1>가격은 정찰제,<br>전략은 <em>매장 맞춤.</em></h1>
+        <p class="hero-lead">
+          마케팅 업체에 여덟 번, 2,000만 원을 잃었습니다. 계약서는 그럴듯했고 매출은 그대로였습니다.
+          <b>그래서 가격은 처음부터 다 공개하고, 매장에 맞는 전략만 설계합니다.</b>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#consult">무료 매장 분석 신청</a>
+          <a class="btn btn-ghost" href="#questionnaire">5분 사전 질문지</a>
+        </div>
+        <p class="hero-note">평일 10:00~18:00 · 상담과 분석 자료까지 <b>비용 없음</b></p>
+      </div>
+      <div class="hero-visual">
+        <img src="../assets/valuex-hero.png" width="2400" height="1600" alt="VALUE-X · 요식업 마케팅 대행사" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- 가격표 -->
+  <div class="rate">
+    <div class="container">
+      <div class="rate-card reveal">
+        <div class="rate-top">
+          <span class="rate-badge">정찰제 가격표</span>
+          <span class="rate-sub">상담해야 알 수 있는 가격은 없습니다 · 부가세 별도</span>
+        </div>
+        <div class="rate-grid">
+          <div class="rate-cell is-setup">
+            <span class="rate-k">초기 세팅</span>
+            <b class="num">1,000,000</b>
+            <span class="rate-u">원 · 1회</span>
+          </div>
+          <div class="rate-cell">
+            <span class="rate-k">BASIC</span>
+            <b class="num">390,000</b>
+            <span class="rate-u">원 / 월</span>
+          </div>
+          <div class="rate-cell">
+            <span class="rate-k">STANDARD</span>
+            <b class="num">590,000</b>
+            <span class="rate-u">원 / 월</span>
+          </div>
+          <div class="rate-cell">
+            <span class="rate-k">PRO</span>
+            <b class="num">790,000</b>
+            <span class="rate-u">원 / 월</span>
+          </div>
+          <div class="rate-cell">
+            <span class="rate-k">ALL-IN-ONE</span>
+            <b class="num">990,000</b>
+            <span class="rate-u">원 / 월</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 기준 -->
+  <section class="section" id="standard">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">01 기준</span>
+        <h2>대행사에 질려 있는 이유는<br>네 가지입니다.</h2>
+        <p class="sub">그 네 가지를 계약서에 적고 지킵니다. 가격부터 다릅니다.</p>
+      </div>
+
+      <div class="std-grid reveal">
+        <div class="std">
+          <span class="std-k">01 가격</span>
+          <h3>사진 몇 장 보내면, 다음 날 고무줄 견적.</h3>
+          <p><b>Value-X는</b> 홈페이지에 적힌 정찰제. 상담에서 가격은 바뀌지 않습니다.</p>
+        </div>
+        <div class="std">
+          <span class="std-k">02 매장</span>
+          <h3>보통은 아예 매장에 안 옵니다.</h3>
+          <p><b>Value-X는</b> 계약 전에 매장을 직접 보고 판단합니다.</p>
+        </div>
+        <div class="std">
+          <span class="std-k">03 콘텐츠</span>
+          <h3>어디서나 본 템플릿 콘텐츠.</h3>
+          <p><b>Value-X는</b> 매장 사진과 실제 메뉴, 그 매장의 말투로 만듭니다.</p>
+        </div>
+        <div class="std">
+          <span class="std-k">04 광고비</span>
+          <h3>대행사가 마진을 붙여 집행합니다.</h3>
+          <p><b>Value-X는</b> 마진 0원. 사장님 계정에서 직접 결제합니다.</p>
+        </div>
+      </div>
+
+      <div class="quote-band reveal">
+        <p class="q">“요식업인데, 매장도 안 보고<br>마케팅을 한다는 게 <em>말이 됩니까.</em>”</p>
+        <p class="a">상권·동선·음식·분위기를 보지 않고서는 어떤 문구가 먹히고 어떤 사진이 필요한지 알 수 없습니다. <b>상담은 매장에서, 직접 보고 합니다.</b></p>
+      </div>
+
+      <div class="scam reveal">
+        <div class="scam-head">
+          <span class="scam-k">계약 전 체크</span>
+          <p>이런 말을 하는 업체는, 계약서에서 같은 문장을 먼저 찾아보세요.</p>
+        </div>
+        <div class="scam-grid">
+          <div class="scam-item">
+            <span>01</span>
+            <b>“효과 없으면 100% 환불”</b>
+            <small>환불 조항은 예외투성이인 경우가 많습니다</small>
+          </div>
+          <div class="scam-item">
+            <span>02</span>
+            <b>“매출 얼마 무조건 보장”</b>
+            <small>매출 보장 문장은 계약서에 없습니다</small>
+          </div>
+          <div class="scam-item">
+            <span>03</span>
+            <b>“전화로만 장기 약정”</b>
+            <small>매장엔 안 오고 계약부터 재촉합니다</small>
+          </div>
+          <div class="scam-item">
+            <span>04</span>
+            <b>“조회수·트래픽 책임”</b>
+            <small>매크로·어뷰징은 걸리면 매장이 불이익을 받습니다</small>
+          </div>
+        </div>
+        <p class="scam-foot">Value-X는 <b>“100% 환불”, “매출 보장”, “트래픽 대행”</b> 같은 말을 쓰지 않습니다. 정찰제 가격과 매달 실제 숫자로만 이야기합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상품과 가격 -->
+  <section class="section alt" id="pricing">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">02 상품과 가격</span>
+        <h2>세팅은 한 번,<br>관리는 석 달.</h2>
+        <p class="sub">처음 한 번 뼈대를 세우고, 그다음부터 매달 관리합니다. 작게 시작해 다음 달에 한 칸 올리셔도 됩니다.</p>
+        <span class="term-badge">모든 월 관리 상품 · 3개월 단위 계약</span>
+      </div>
+
+      <div class="setup reveal">
+        <div>
+          <span class="setup-tag">STEP 0 · 1회</span>
+          <h3>플레이스 · 광고 · SNS 초기 세팅</h3>
+          <p class="desc">시작 전에 한 번, 플레이스와 광고 구조, 인스타그램·쓰레드 계정까지 바로 잡습니다.</p>
+          <div class="setup-price">
+            <b class="num">1,000,000</b><span>원 / 1회 · 부가세 별도</span>
+          </div>
+        </div>
+        <ul>
+          <li><b>네이버 플레이스 세팅</b><span>업체 정보·메뉴·사진·영업시간·예약 정비</span></li>
+          <li><b>플레이스 광고 세팅</b><span>키워드·예산·소재와 광고 구조 정리</span></li>
+          <li><b>인스타그램·쓰레드 기본 세팅</b><span>프로필·하이라이트·첫 게시물 (두 채널 모두)</span></li>
+          <li><b>사진·메뉴 정리 기준</b><span>매장에 맞는 촬영과 편집 기준 전달</span></li>
+          <li><b>계정 권한·운영 문서</b><span>권한 정리와 운영 가이드 전달</span></li>
+        </ul>
+      </div>
+
+      <div class="plans reveal">
+        <article class="plan">
+          <div class="plan-top"><span class="plan-no">01</span><span class="plan-name">BASIC</span></div>
+          <p class="plan-for">플레이스는 있는데, 관리할 사람이 없는 매장</p>
+          <div class="plan-price"><b class="num">390,000</b><span>원 / 월</span></div>
+          <p class="plan-term">3개월 단위 계약 · 부가세 별도</p>
+          <ul class="plan-list">
+            <li><b>매장 현황 진단</b><small>정보·사진·리뷰·경쟁 매장 점검</small></li>
+            <li><b>플레이스 계정 관리</b><small>정보·메뉴·사진·영업시간</small></li>
+            <li><b>플레이스 광고 관리</b><small>키워드·예산·소재 조정</small></li>
+            <li><b>월 성과 지표 확인</b></li>
+          </ul>
+          <div class="plan-cta"><a href="#consult" data-plan="Basic 39만">Basic으로 상담</a></div>
+        </article>
+
+        <article class="plan featured">
+          <span class="plan-rec">추천</span>
+          <div class="plan-top"><span class="plan-no">02</span><span class="plan-name">STANDARD</span></div>
+          <p class="plan-for">검색에서 밀리지 않게, 콘텐츠와 리뷰까지 챙겨야 하는 매장</p>
+          <div class="plan-price"><b class="num">590,000</b><span>원 / 월</span></div>
+          <p class="plan-term">3개월 단위 계약 · 부가세 별도</p>
+          <ul class="plan-list">
+            <li class="all">Basic 전체 포함</li>
+            <li><b>플레이스 새소식 콘텐츠</b><small>기획·작성·발행</small></li>
+            <li><b>리뷰 답글 관리</b><small>신규 방문자 리뷰 답글 작성·관리</small></li>
+            <li><b>SEO 최적화</b><small>업체명·메뉴·지역 키워드 정리</small></li>
+          </ul>
+          <div class="plan-cta"><a href="#consult" data-plan="Standard 59만">Standard로 상담</a></div>
+        </article>
+
+        <article class="plan">
+          <div class="plan-top"><span class="plan-no">03</span><span class="plan-name">PRO</span></div>
+          <p class="plan-for">플레이스 밖에서도 보이고 싶은 매장</p>
+          <div class="plan-price"><b class="num">790,000</b><span>원 / 월</span></div>
+          <p class="plan-term">3개월 단위 계약 · 부가세 별도</p>
+          <ul class="plan-list">
+            <li class="all">Standard 전체 포함</li>
+            <li><b>인스타 릴스 월 1회</b><small>방문 촬영·편집·업로드</small></li>
+            <li><b>인스타 또는 쓰레드 운영 (택1)</b><small>둘 중 한 채널을 골라 운영</small></li>
+          </ul>
+          <div class="plan-cta"><a href="#consult" data-plan="Pro 79만">Pro로 상담</a></div>
+        </article>
+
+        <article class="plan">
+          <div class="plan-top"><span class="plan-no">04</span><span class="plan-name">ALL-IN-ONE</span></div>
+          <p class="plan-for">인스타와 쓰레드를 함께 굴려야 하는 매장</p>
+          <div class="plan-price"><b class="num">990,000</b><span>원 / 월</span></div>
+          <p class="plan-term">3개월 단위 계약 · 부가세 별도</p>
+          <ul class="plan-list">
+            <li class="all">Standard 전체 포함</li>
+            <li><b>인스타 릴스 월 1회</b><small>방문 촬영·편집·업로드</small></li>
+            <li><b>인스타·쓰레드 모두 운영</b><small>두 채널을 같은 전략으로 운영</small></li>
+          </ul>
+          <div class="plan-cta"><a href="#consult" data-plan="All-in-One 99만">All-in-One으로 상담</a></div>
+        </article>
+      </div>
+
+      <div class="common reveal">
+        <b>모든 상품 공통</b>
+        <span>매월 초 성과 보고서</span>
+        <span>평일 유선·메신저 피드백</span>
+        <span>추가 비용은 계약 전 문서로 합의</span>
+      </div>
+
+      <p class="plans-note reveal">
+        <b>월 관리는 모두 3개월 단위입니다.</b> 3개월 뒤 이어갈지는 그때 정하시면 됩니다.
+        광고비는 상품 금액에 포함되지 않으며, 마진 없이 사장님 계정에서 직접 결제합니다. 모든 금액은 부가세 별도입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 진행 방식 -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">03 진행 방식</span>
+        <h2>질문지에서<br>성과 보고서까지.</h2>
+        <p class="sub">다섯 단계입니다. 계약은 2단계에서, 현장 방문과 릴스 촬영은 3단계에서 시작합니다.</p>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step">
+          <div class="step-no num">01</div>
+          <div class="step-t">사전 질문지</div>
+          <p class="step-d">상호·업종·매출대·지금 겪는 문제를 홈페이지에서 적어 주세요.<small>약 5분 · 전화로 같은 질문을 다시 하지 않습니다</small></p>
+        </div>
+        <div class="step">
+          <div class="step-no num">02</div>
+          <div class="step-t">분석 자료 · 방문 상담</div>
+          <p class="step-d">질문지와 공개된 매장 정보로 분석 자료를 만들고, 찾아가 플랜과 순서를 정합니다.<small>무료 · 여기서 계약합니다</small></p>
+        </div>
+        <div class="step">
+          <div class="step-no num">03</div>
+          <div class="step-t">현장 체크리스트</div>
+          <p class="step-d">사진·동선·메뉴·응대·리뷰를 그 자리에서 확인합니다. 79만·99만은 이날 릴스까지 촬영합니다.<small>결제 후 첫 방문</small></p>
+        </div>
+        <div class="step">
+          <div class="step-no num">04</div>
+          <div class="step-t">실행 가이드 · 세팅</div>
+          <p class="step-d">체크리스트를 묶어 실행 가이드를 전달하고, 같은 기준으로 플레이스·광고·계정을 세팅합니다.<small>1주차</small></p>
+        </div>
+        <div class="step">
+          <div class="step-no num">05</div>
+          <div class="step-t">성과 리포트</div>
+          <p class="step-d">저장·길찾기·예약·문의·리뷰가 어떻게 움직였는지 숫자로 정리해 보냅니다.<small>매월 초</small></p>
+        </div>
+      </div>
+
+      <div class="journey-foot reveal">
+        <p>1·2단계는 <b>비용이 없습니다.</b> 상담에서 플랜이 정해지면 그때 계약하고 결제합니다.</p>
+        <a href="#questionnaire">사전 질문지 먼저 쓰기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 사례 -->
+  <section class="section alt" id="portfolio">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">04 사례</span>
+        <h2>어느 칸으로 시작했고,<br>무엇을 손봤는지.</h2>
+        <p class="sub">상품이 같아도 매장마다 순서는 다릅니다. 매출이 멈추는 지점부터 손봅니다.</p>
+      </div>
+
+      <div class="cases reveal">
+        <article class="case">
+          <div class="case-top"><span class="case-plan">STANDARD 59만</span><span class="case-loc">마포구</span></div>
+          <h3>A 고깃집<span>한식</span></h3>
+          <p>3년 전 사진과 끊긴 재방문을, 재촬영과 회식 코스 새소식으로 잡았습니다.</p>
+          <div class="case-stats">
+            <div><b class="num">+64%</b><span>플레이스 저장</span></div>
+            <div><b class="num">+28%</b><span>길찾기</span></div>
+            <div><b class="num">2→9건</b><span>월 대관 문의</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-top"><span class="case-plan">PRO 79만</span><span class="case-loc">송파구</span></div>
+          <h3>B 오마카세<span>일식</span></h3>
+          <p>전화 예약만 받던 매장에 네이버 예약과 월 1회 릴스를 붙였습니다.</p>
+          <div class="case-stats">
+            <div><b class="num">+37%</b><span>주중 예약</span></div>
+            <div><b class="num">6.2→9.4%</b><span>예약 전환율</span></div>
+            <div><b class="num">+41%</b><span>릴스 조회</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-top"><span class="case-plan">BASIC 39만</span><span class="case-loc">성동구</span></div>
+          <h3>C 베이커리<span>카페</span></h3>
+          <p>오후에 비던 매장을, 오후 한정 디저트 세트와 시간대 광고로 채웠습니다.</p>
+          <div class="case-stats">
+            <div><b class="num">+22%</b><span>오후 매출</span></div>
+            <div><b class="num">-8%</b><span>월 광고비</span></div>
+            <div><b class="num">+19%</b><span>플레이스 저장</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-top"><span class="case-plan">ALL-IN-ONE 99만</span><span class="case-loc">영등포구</span></div>
+          <h3>D 치킨·호프<span>주점</span></h3>
+          <p>배달 앱 의존을 홀 매출로 돌리고, 리뷰 답글을 전수 처리했습니다.</p>
+          <div class="case-stats">
+            <div><b class="num">+24%</b><span>홀 매출</span></div>
+            <div><b class="num">3.9→4.5</b><span>리뷰 평점</span></div>
+            <div><b class="num">4→11건</b><span>월 단체 예약</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-top"><span class="case-plan">초기 세팅 + BASIC</span><span class="case-loc">동작구</span></div>
+          <h3>E 분식<span>배달</span></h3>
+          <p>만들어만 둔 플레이스를 세팅하고, 광고 키워드를 포장 중심으로 다시 짰습니다.</p>
+          <div class="case-stats">
+            <div><b class="num">120→90만</b><span>월 광고비</span></div>
+            <div><b class="num">+31%</b><span>포장 주문</span></div>
+            <div><b class="num">+9%</b><span>객단가</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-top"><span class="case-plan">초기 세팅 + ALL-IN-ONE</span><span class="case-loc">강서구</span></div>
+          <h3>F 직영점<span>프랜차이즈</span></h3>
+          <p>본사 가이드에 지역 특색을 더해, 가족·단체 모객을 붙였습니다.</p>
+          <div class="case-stats">
+            <div><b class="num">+16%</b><span>월 매출</span></div>
+            <div><b class="num">5→14건</b><span>월 단체 예약</span></div>
+            <div><b class="num">+48%</b><span>지역 키워드 유입</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="cases-foot reveal">
+        <span>사례별 수치는 매장 규모와 기간에 따라 다를 수 있습니다.</span>
+        <a href="#consult">내 매장은 어디서 멈추는지 상담하기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 사전 질문지 -->
+  <section class="section" id="questionnaire">
+    <div class="container">
+      <div class="form-layout">
+        <div class="form-intro reveal">
+          <span class="kicker">05 사전 질문지</span>
+          <h2>적어 주신 내용으로<br>분석 자료를 만듭니다.</h2>
+          <p>모르는 항목은 비워 두셔도 됩니다. 상담 전에 정리해 두시면 방문 상담이 짧아집니다.</p>
+          <ul>
+            <li>작성 후 평일 기준 24시간 안에 연락드립니다.</li>
+            <li>매출·연락처는 상담 목적으로만 사용합니다.</li>
+            <li>질문지 제출만으로 계약이 되지 않습니다.</li>
+          </ul>
+          <div class="intro-card">
+            <b>방문 상담에서 정하는 것</b>
+            <ul>
+              <li><span>01</span>지금 매출이 멈춘 지점</li>
+              <li><span>02</span>먼저 손댈 순서와 범위</li>
+              <li><span>03</span>이 매장에 맞는 플랜</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <form id="form-questionnaire" action="https://formsubmit.co/jungho_shim@naver.com" method="POST">
+            <input type="hidden" name="_subject" value="[Value-X] 사전 질문지 접수">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <fieldset class="form-section">
+              <legend><span>1</span>매장 정보</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="q-name">상호명<span class="req">*</span></label>
+                  <input type="text" id="q-name" name="상호명" placeholder="예: A 고깃집" required>
+                </div>
+                <div class="field">
+                  <label for="q-industry">업종<span class="req">*</span></label>
+                  <select id="q-industry" name="업종" required>
+                    <option value="">선택해 주세요</option>
+                    <option>한식·고깃집</option>
+                    <option>일식·오마카세</option>
+                    <option>카페·베이커리</option>
+                    <option>치킨·호프</option>
+                    <option>분식·배달</option>
+                    <option>프랜차이즈·뷔페</option>
+                    <option>기타</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="q-area">지역<span class="req">*</span></label>
+                  <input type="text" id="q-area" name="지역" placeholder="예: 서울 마포구" required>
+                </div>
+                <div class="field">
+                  <label for="q-size">매장 규모</label>
+                  <input type="text" id="q-size" name="매장 규모" placeholder="예: 25평 / 40석">
+                </div>
+                <div class="field full">
+                  <label for="q-revenue">월 매출대<span class="req">*</span></label>
+                  <select id="q-revenue" name="월 매출대" required>
+                    <option value="">선택해 주세요</option>
+                    <option>1,000만 원 미만</option>
+                    <option>1,000~2,000만 원</option>
+                    <option>2,000~3,000만 원</option>
+                    <option>3,000~5,000만 원</option>
+                    <option>5,000만 원 이상</option>
+                    <option>밝히기 어려움</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend><span>2</span>지금 상황</legend>
+              <div class="form-grid">
+                <div class="field full">
+                  <label>현재 하고 있는 마케팅</label>
+                  <div class="checks">
+                    <label><input type="checkbox" name="현재 마케팅" value="네이버 플레이스">네이버 플레이스</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="인스타그램">인스타그램</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="블로그">블로그</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="배달앱">배달앱</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="지역 광고">지역 광고</label>
+                    <label><input type="checkbox" name="현재 마케팅" value="없음">없음</label>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="q-budget">월 광고비 예산<span class="req">*</span></label>
+                  <select id="q-budget" name="월 광고비 예산" required>
+                    <option value="">선택해 주세요</option>
+                    <option>30만 원 미만</option>
+                    <option>30~50만 원</option>
+                    <option>50~100만 원</option>
+                    <option>100만 원 이상</option>
+                    <option>아직 미정</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="q-problem">지금 가장 큰 문제<span class="req">*</span></label>
+                  <textarea id="q-problem" name="가장 큰 문제" placeholder="예: 점심은 괜찮은데 저녁 손님이 없습니다. 플레이스는 해 놨는데 문의가 거의 없습니다." required></textarea>
+                </div>
+                <div class="field full">
+                  <label for="q-goal">3개월 목표<span class="req">*</span></label>
+                  <textarea id="q-goal" name="3개월 목표" placeholder="예: 평일 저녁 예약을 하루 5팀까지 올리고 싶습니다." required></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend><span>3</span>연락처</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="q-phone">연락처<span class="req">*</span></label>
+                  <input type="tel" id="q-phone" name="연락처" placeholder="010-0000-0000" required>
+                </div>
+                <div class="field">
+                  <label for="q-email">이메일</label>
+                  <input type="email" id="q-email" name="이메일" placeholder="example@mail.com">
+                </div>
+                <div class="field full">
+                  <label for="q-time">희망 상담 시간대<span class="req">*</span></label>
+                  <select id="q-time" name="희망 상담 시간" required>
+                    <option value="">선택해 주세요</option>
+                    <option>평일 오전 (10~12시)</option>
+                    <option>평일 오후 (12~15시)</option>
+                    <option>평일 늦은 오후 (15~18시)</option>
+                    <option>주말 (시간 협의)</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="consent">
+              <input type="checkbox" id="q-agree" name="개인정보 동의" value="동의함" required>
+              <label for="q-agree"><b>(필수)</b> 상담을 위한 연락처·매장 정보 수집에 동의합니다. 수집한 정보는 상담 목적으로만 사용하고, 상담 종료 후 3개월 안에 파기합니다.</label>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-submit">사전 질문지 보내기</button>
+              <span class="submit-note">평일 10:00~18:00에 확인합니다.</span>
+            </div>
+
+            <div class="form-status" hidden aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상담 신청 -->
+  <section class="consult" id="consult">
+    <div class="container">
+      <div class="consult-inner">
+        <div class="consult-copy reveal">
+          <span class="consult-kicker">무료 매장 분석</span>
+          <h2>상담 신청은<br>네 칸이면 됩니다.</h2>
+          <p>가격표는 위에 그대로 있습니다. 상담에서는 이 매장에 어느 칸이 맞는지, 무엇부터 손댈지만 정합니다.</p>
+          <div class="consult-meta">
+            <span><b>평일 10:00~18:00</b> · 전화 또는 방문</span>
+            <span><b>jungho_shim@naver.com</b></span>
+            <span>서울·수도권 기준, 그 외 지역은 일정 협의</span>
+          </div>
+        </div>
+
+        <div class="consult-card reveal">
+          <form id="form-consult" action="https://formsubmit.co/jungho_shim@naver.com" method="POST">
+            <input type="hidden" name="_subject" value="[Value-X] 상담 신청">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="관심 상품" id="c-plan" value="">
+
+            <h3>상담 신청</h3>
+            <p class="sub">네 칸만 적고 바로 보내 주세요.</p>
+
+            <div class="pickbar" id="pickBar" hidden>
+              선택한 상품 <b id="pickName"></b>
+              <button type="button" id="pickClear">변경</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="c-shop">상호명<span class="req">*</span></label>
+                <input type="text" id="c-shop" name="상호명" placeholder="예: A 고깃집" required>
+              </div>
+              <div class="field">
+                <label for="c-name">이름<span class="req">*</span></label>
+                <input type="text" id="c-name" name="이름" placeholder="예: 김정호" required>
+              </div>
+              <div class="field">
+                <label for="c-phone">연락처<span class="req">*</span></label>
+                <input type="tel" id="c-phone" name="연락처" placeholder="010-0000-0000" required>
+              </div>
+              <div class="field">
+                <label for="c-email">이메일<span class="req">*</span></label>
+                <input type="email" id="c-email" name="이메일" placeholder="example@mail.com" required>
+              </div>
+            </div>
+
+            <div class="consent">
+              <input type="checkbox" id="c-agree" name="개인정보 동의" value="동의함" required>
+              <label for="c-agree"><b>(필수)</b> 상담을 위한 연락처 수집에 동의합니다. 상담 종료 후 3개월 안에 파기합니다.</label>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-submit">무료 매장 분석 신청하기</button>
+              <span class="submit-note">평일 10:00~18:00에 확인합니다.</span>
+            </div>
+
+            <div class="form-status" hidden aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">06 자주 묻는 질문</span>
+        <h2>계약 전에<br>확인하실 것들.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item" open>
+          <summary>정찰제인데 왜 매장을 보고 상담하나요?</summary>
+          <div class="answer">가격은 <b>정해져 있습니다.</b> 상담에서 가격을 정하지 않습니다. 방문 상담은 이 매장에 지금 필요한 전략과 순서를 설계하는 시간입니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>79만 원과 99만 원은 무엇이 다른가요?</summary>
+          <div class="answer">플레이스·콘텐츠·리뷰·SEO·릴스 월 1회는 같습니다. 차이는 <b>채널 수</b>입니다. Pro는 인스타그램과 쓰레드 중 한 채널, All-in-One은 두 채널 모두 운영합니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>상품 금액에 광고비도 포함인가요?</summary>
+          <div class="answer">아닙니다. 광고비는 별도이며, <b>마진을 붙이지 않고</b> 사장님 계정에서 직접 결제하시면 됩니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>계약 기간은 어떻게 되나요?</summary>
+          <div class="answer">월 관리는 <b>모든 상품이 3개월 단위</b>이고, 초기 세팅은 1회 결제입니다. 3개월 뒤 이어갈지는 그때 정하시면 됩니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>인스타 릴스는 누가 찍나요?</summary>
+          <div class="answer">Pro(79만 원)와 All-in-One(99만 원) 모두 <b>월 1회</b> 촬영합니다. 결제 후 담당자가 직접 매장을 방문해 체크리스트를 작성하고, 당일에 릴스까지 촬영합니다. 편집과 업로드까지 진행합니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>중간에 그만두면 환불되나요?</summary>
+          <div class="answer">환불과 중도 해지 기준은 <b>계약서에 명시</b>하고 계약 전에 설명드립니다. 구두 약속 대신 문서로 남깁니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>성과를 보장하나요?</summary>
+          <div class="answer"><b>보장하지 않습니다.</b> 순위나 매출을 보장한다고 말하는 업체는 한 번 더 의심해 보시는 게 좋습니다. 대신 순위에 영향을 주는 지표를 매달 숫자로 보여드립니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>상담까지 비용이 있나요?</summary>
+          <div class="answer">사전 질문지, 분석 자료, 방문 상담까지 <b>비용이 없습니다.</b> 계약하지 않아도 상담에서 나온 문제 지점은 정리해 드립니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>매장 방문이 가능한 지역은 어디까지인가요?</summary>
+          <div class="answer">서울과 수도권을 기준으로 합니다. 그 외 지역은 일정과 방문 비용을 미리 협의해서 정합니다.</div>
+        </details>
+      </div>
+
+      <div class="faq-foot reveal">
+        <p><b>가격표는 위에 그대로 있습니다.</b> 남은 건 이 매장에 어느 칸이 맞는지 정하는 일입니다.</p>
+        <a href="#consult">무료 매장 분석 신청 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <img class="brand-mark" src="../assets/valuex-logo-light.png" width="38" height="30" alt="Value-X 로고" decoding="async">
+          <span class="brand-name">Value-X</span>
+        </div>
+        <p>요식업 매장의 플레이스·광고·콘텐츠 운영. 매장 데이터와 체크리스트 기준으로 상담부터 월초 보고까지 운영합니다.</p>
+      </div>
+      <div class="footer-info">
+        <div><b>상호</b><span>Value-X</span></div>
+        <div><b>대표</b><span>심정호</span></div>
+        <div><b>이메일</b><a href="mailto:jungho_shim@naver.com">jungho_shim@naver.com</a></div>
+        <div><b>상담시간</b><span>평일 10:00~18:00</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Value-X. All rights reserved.</span>
+      <span>요식업 매장 전문 마케팅</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <p><b>월 39만 원부터</b>3개월 단위 · 부가세 별도</p>
+  <a href="#consult">무료 매장 분석</a>
+</div>
+
+<script>
+/* Value-X 홈페이지 (미리보기 버전)
+   두 폼의 내용이 jungho_shim@naver.com 으로 발송됩니다. */
+(function () {
+  "use strict";
+
+  document.documentElement.classList.add("js");
+
+  var CONTACT_EMAIL = "jungho_shim@naver.com";
+  var CONTACT_HOURS = "평일 10:00~18:00";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+
+  /* ── 모바일 메뉴 ── */
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileNav = document.getElementById("mobileNav");
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener("click", function () {
+      var open = mobileNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    });
+    mobileNav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        mobileNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "메뉴 열기");
+      }
+    });
+  }
+
+  /* ── 상품 카드 → 상담 폼으로 플랜 전달 ── */
+  var pickBar = document.getElementById("pickBar");
+  var pickName = document.getElementById("pickName");
+  var pickInput = document.getElementById("c-plan");
+  var pickClear = document.getElementById("pickClear");
+
+  function setPlan(name) {
+    if (pickInput) pickInput.value = name || "";
+    if (pickName) pickName.textContent = name || "";
+    if (pickBar) pickBar.hidden = !name;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"), function (el) {
+    el.addEventListener("click", function () {
+      setPlan(el.getAttribute("data-plan"));
+    });
+  });
+  if (pickClear) {
+    pickClear.addEventListener("click", function () { setPlan(""); });
+  }
+
+  /* ── 모바일 하단 고정 CTA ── */
+  var sticky = document.getElementById("stickyCta");
+  if (sticky) {
+    var toggleSticky = function () {
+      sticky.classList.toggle("show", window.scrollY > 620);
+    };
+    window.addEventListener("scroll", toggleSticky, { passive: true });
+    toggleSticky();
+  }
+
+  /* ── 섹션 등장 ── */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (revealEls.length) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      Array.prototype.forEach.call(revealEls, function (el) { io.observe(el); });
+    } else {
+      Array.prototype.forEach.call(revealEls, function (el) { el.classList.add("in"); });
+    }
+  }
+
+  /* ── 폼 수집 ── */
+  var SKIP = { botcheck: 1 };
+
+  function collect(form) {
+    var out = {};
+    var nodes = form.querySelectorAll("input[name], select[name], textarea[name]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (SKIP[el.name] || el.name.charAt(0) === "_") continue;
+      if (el.type === "checkbox" || el.type === "radio") {
+        if (!el.checked) continue;
+        out[el.name] = out[el.name] ? out[el.name] + ", " + el.value : el.value;
+      } else {
+        var v = (el.value || "").trim();
+        if (v) out[el.name] = v;
+      }
+    }
+    return out;
+  }
+
+  function subjectFor(kind, data) {
+    if (kind === "questionnaire") {
+      return "[Value-X] 사전 질문지 접수 — " + (data["상호명"] || "상호 미기재");
+    }
+    return "[Value-X] 상담 신청 — " + (data["상호명"] || "상호 미기재") + " / " + (data["이름"] || "이름 미기재");
+  }
+
+  function mailtoFor(subject, data) {
+    var body = Object.keys(data).map(function (k) {
+      return k + ": " + data[k];
+    }).join("\n");
+    return "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body + "\n\n— Value-X 홈페이지에서 보냄");
+  }
+
+  function showStatus(form, ok, title, lines) {
+    var box = form.querySelector(".form-status");
+    if (!box) return;
+    var html = "";
+    html += '<div class="icon" aria-hidden="true">' + (ok ? "✓" : "!") + "</div>";
+    html += "<h3>" + title + "</h3>";
+    for (var i = 0; i < lines.length; i++) html += "<p>" + lines[i] + "</p>";
+    html += '<a class="mail" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>";
+    html += '<p class="hours">상담시간 ' + CONTACT_HOURS + "</p>";
+    if (!ok) html += '<button type="button" class="again">다시 작성하기</button>';
+    box.className = "form-status " + (ok ? "ok" : "err");
+    box.innerHTML = html;
+    box.hidden = false;
+
+    for (var j = 0; j < form.children.length; j++) {
+      var child = form.children[j];
+      if (child !== box) child.style.display = "none";
+    }
+
+    if (!ok) {
+      var again = box.querySelector(".again");
+      if (again) again.addEventListener("click", function () {
+        box.hidden = true;
+        box.innerHTML = "";
+        for (var k = 0; k < form.children.length; k++) {
+          form.children[k].style.display = "";
+        }
+      });
+    }
+  }
+
+  function handle(form, kind) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var hp = form.querySelector('input[name="_honey"]');
+      if (hp && hp.value) return;
+
+      var data = collect(form);
+      var subject = subjectFor(kind, data);
+      var btn = form.querySelector('button[type="submit"]');
+      var oldText = btn ? btn.textContent : "";
+
+      if (btn) { btn.disabled = true; btn.textContent = "보내는 중…"; }
+
+      var payload = {
+        _subject: subject,
+        _template: "table",
+        _captcha: "false",
+        "보낸곳": "Value-X 홈페이지"
+      };
+      Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+
+      var fallback = function () {
+        showStatus(form, false, "전송에 실패했습니다.", [
+          "아래 주소로 직접 보내주시면 바로 확인합니다.",
+          '<a href="' + mailtoFor(subject, data) + '">메일 앱으로 보내기</a>'
+        ]);
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
+      };
+
+      var urlencoded = function (obj) {
+        return Object.keys(obj).map(function (k) {
+          return encodeURIComponent(k) + "=" + encodeURIComponent(obj[k]);
+        }).join("&");
+      };
+
+      var attempt = function (body, type) {
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+        return fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": type, "Accept": "application/json" },
+          body: body,
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (json) {
+            if (timer) clearTimeout(timer);
+            return { ok: res.ok, json: json };
+          });
+        }).catch(function (err) {
+          if (timer) clearTimeout(timer);
+          throw err;
+        });
+      };
+
+      var result = function (r) {
+        var s = r.json ? r.json.success : null;
+        var msg = r.json && r.json.message ? String(r.json.message) : "";
+        if (r.ok && (s === true || s === "true")) {
+          showStatus(form, true, "접수됐습니다.", ["평일 기준 24시간 안에 연락드립니다."]);
+          setPlan("");
+          form.reset();
+          return true;
+        }
+        if (/activat/i.test(msg)) {
+          showStatus(form, true, "메일을 확인해 주세요.", ["확인 메일의 활성화 버튼을 한 번 누르면 이후 접수분부터 메일로 도착합니다."]);
+          return true;
+        }
+        return false;
+      };
+
+      attempt(JSON.stringify(payload), "application/json")
+        .then(function (r) {
+          if (result(r)) return null;
+          return attempt(urlencoded(payload), "application/x-www-form-urlencoded")
+            .then(function (r2) { if (!result(r2)) fallback(); })
+            .catch(fallback);
+        })
+        .catch(function () {
+          return attempt(urlencoded(payload), "application/x-www-form-urlencoded")
+            .then(function (r2) { if (!result(r2)) fallback(); })
+            .catch(fallback);
+        });
+    });
+  }
+
+  var q = document.getElementById("form-questionnaire");
+  var c = document.getElementById("form-consult");
+  if (q) handle(q, "questionnaire");
+  if (c) handle(c, "consult");
+})();
+</script>
+</body>
+</html>
