@@ -335,21 +335,76 @@
   .plans-note { margin-top: 18px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
   .plans-note b { color: var(--ink-2); font-weight: 700; }
 
-  /* ── 진행 ── */
-  .steps { margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
-  .step {
-    display: grid; grid-template-columns: 84px 240px 1fr; gap: 24px; align-items: baseline;
-    padding: 22px 0; border-bottom: 1px solid var(--line);
+  /* ── 진행 (3단계 가로형) ── */
+  .pflow { margin-top: clamp(32px, 4vw, 48px); display: flex; align-items: stretch; }
+  .pcard {
+    position: relative; flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+    padding: 26px 24px 26px; overflow: hidden;
   }
-  .step-no { font-size: 22px; font-weight: 800; color: var(--brand-line); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .step-t { font-size: clamp(19px, 1.8vw, 21px); font-weight: 800; letter-spacing: -0.025em; }
-  .step-d { font-size: 16.5px; color: var(--ink-2); }
-  .step-d small { display: block; margin-top: 3px; font-size: 14.5px; color: var(--muted); }
-  .journey-foot { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
-  .journey-foot p { font-size: 16.5px; color: var(--ink-2); }
-  .journey-foot b { font-weight: 700; color: var(--ink); }
-  .journey-foot a { font-size: 16px; font-weight: 700; color: var(--brand); }
-  .journey-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pcard::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--brand) 0%, var(--sky) 100%);
+  }
+  .pcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 22px; }
+  .picon {
+    width: 52px; height: 52px; flex: 0 0 52px; border-radius: 14px;
+    display: grid; place-items: center;
+    background: var(--brand-soft); border: 1px solid var(--brand-line); color: var(--brand);
+  }
+  .picon svg { width: 26px; height: 26px; display: block; }
+  .pstep {
+    font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--brand);
+    background: var(--brand-soft); border: 1px solid var(--brand-line);
+    border-radius: 7px; padding: 5px 9px 6px; white-space: nowrap;
+  }
+  .pcard h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.36; }
+  .pcard > p { margin: 12px 0 22px; font-size: 16px; line-height: 1.72; color: var(--ink-2); letter-spacing: -0.01em; }
+  .pcard-foot { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line-2); display: flex; align-items: center; }
+  .pwhen {
+    font-size: 13px; font-weight: 700; color: var(--brand-600);
+    background: var(--brand-soft); border: 1px solid var(--brand-line);
+    border-radius: 99px; padding: 6px 13px 7px; white-space: nowrap;
+  }
+  .parrow { flex: 0 0 40px; display: flex; justify-content: center; padding-top: 45px; color: var(--brand); }
+  .parrow svg { width: 22px; height: 13px; display: block; opacity: .45; }
+  .pfoot {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px 28px;
+    margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line-2);
+  }
+  .pfoot p { font-size: 16px; color: var(--muted); line-height: 1.65; }
+  .pfoot p b { color: var(--ink); font-weight: 700; }
+  .pfoot a { flex: 0 0 auto; font-size: 16px; font-weight: 700; color: var(--brand); }
+  .pfoot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* 진행 — 카드 트랙 안에서만 가로 스와이프 */
+  @media (max-width: 960px) {
+    .pflow {
+      gap: 0; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-padding-left: var(--gutter);
+      margin: 0 calc(-1 * var(--gutter));
+      padding: 4px var(--gutter) 18px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .pflow::-webkit-scrollbar { display: none; }
+    .pcard { flex: 0 0 min(292px, calc(100vw - 92px)); scroll-snap-align: start; padding: 22px 20px 24px; }
+    .pcard-top { margin-bottom: 18px; }
+    .picon { width: 46px; height: 46px; flex-basis: 46px; border-radius: 13px; }
+    .picon svg { width: 23px; height: 23px; }
+    .pcard h3 { font-size: 20px; }
+    .pcard > p { font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+    .pcard-foot { padding-top: 16px; }
+    .pwhen { font-size: 12.5px; padding: 5px 12px 6px; }
+    .parrow { flex: 0 0 26px; padding-top: 40px; }
+    .parrow svg { width: 17px; height: 11px; }
+  }
+  @media (max-width: 640px) {
+    .pflow { margin-top: 26px; }
+    .pfoot { display: block; margin-top: 24px; padding-top: 20px; }
+    .pfoot p { font-size: 14.5px; }
+    .pfoot a { display: inline-block; margin-top: 10px; font-size: 15px; }
+  }
 
   /* ── 사례 ── */
   .cases { margin-top: clamp(36px, 4.4vw, 52px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -532,8 +587,6 @@
     .rate-cell:nth-child(4), .rate-cell:nth-child(5) { border-top: 1px solid var(--line-2); padding-top: 16px; }
     .scam-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .setup { grid-template-columns: 1fr; }
-    .step { grid-template-columns: 64px 1fr; gap: 6px 18px; }
-    .step-d { grid-column: 2; }
     .cases { grid-template-columns: repeat(2, 1fr); }
     .form-layout { grid-template-columns: 1fr; }
     .consult-inner { grid-template-columns: 1fr; }
@@ -557,8 +610,6 @@
     .scam-item { padding-left: 14px; }
     .scam-head { gap: 6px; flex-direction: column; }
     .cases { grid-template-columns: 1fr; }
-    .step { padding: 18px 0; }
-    .step-no { font-size: 19px; }
     .form-grid { grid-template-columns: 1fr; }
     .form-card { padding: 20px 18px; }
     .common { padding: 16px 18px; }
@@ -845,41 +896,82 @@
     <div class="container">
       <div class="sec-head reveal">
         <span class="kicker">03 진행 방식</span>
-        <h2>질문지에서<br>성과 보고서까지.</h2>
-        <p class="sub">다섯 단계입니다. 계약은 2단계에서, 현장 방문과 릴스 촬영은 3단계에서 시작합니다.</p>
+        <h2>사전 질문에서<br>매월 보고까지.</h2>
+        <p class="sub">사전 질문 → 매장 방문 → 월간 관리, 세 단계입니다.<br>계약과 현장 실사는 2단계 방문에서 함께 진행합니다.</p>
       </div>
 
-      <div class="steps reveal">
-        <div class="step">
-          <div class="step-no num">01</div>
-          <div class="step-t">사전 질문지</div>
-          <p class="step-d">상호·업종·매출대·지금 겪는 문제를 홈페이지에서 적어 주세요.<small>약 5분 · 전화로 같은 질문을 다시 하지 않습니다</small></p>
+      <div class="pflow reveal">
+
+        <article class="pcard">
+          <div class="pcard-top">
+            <span class="picon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="4.2" width="14" height="17" rx="2.6"/>
+                <path d="M9.3 4.2V3.4A1.4 1.4 0 0 1 10.7 2h2.6a1.4 1.4 0 0 1 1.4 1.4v.8"/>
+                <path d="M8.6 9.6h6.8"/>
+                <path d="M8.6 13.2h6.8"/>
+                <path d="M8.6 16.8h4.2"/>
+              </svg>
+            </span>
+            <span class="pstep">STEP 01</span>
+          </div>
+          <h3>사전 질문 작성</h3>
+          <p>매장 정보와 현재 고민을 온라인으로 접수하시면, 방문 전 상권·플레이스 사전 분석을 마칩니다.</p>
+          <div class="pcard-foot"><span class="pwhen">온라인 5분 · 무료</span></div>
+        </article>
+
+        <div class="parrow" aria-hidden="true">
+          <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 7h20"/><path d="M16 2l5 5-5 5"/>
+          </svg>
         </div>
-        <div class="step">
-          <div class="step-no num">02</div>
-          <div class="step-t">분석 자료 · 방문 상담</div>
-          <p class="step-d">질문지와 공개된 매장 정보로 분석 자료를 만들고, 찾아가 플랜과 순서를 정합니다.<small>무료 · 여기서 계약합니다</small></p>
+
+        <article class="pcard">
+          <div class="pcard-top">
+            <span class="picon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.2 9.8v8.4A1.8 1.8 0 0 0 6 20h12a1.8 1.8 0 0 0 1.8-1.8V9.8"/>
+                <path d="M3.2 7.4 4.9 4h14.2l1.7 3.4"/>
+                <path d="M4.2 9.8a2.2 2.2 0 0 0 3.9 1.3 2.2 2.2 0 0 0 3.9 0 2.2 2.2 0 0 0 3.9 0 2.2 2.2 0 0 0 3.9-1.3"/>
+                <path d="M9.8 20v-4.6h4.4V20"/>
+              </svg>
+            </span>
+            <span class="pstep">STEP 02</span>
+          </div>
+          <h3>매장 방문 및 계약</h3>
+          <p>매장을 직접 방문해 현황을 진단하고, 계약 진행 시 현장 체크리스트 작성과 릴스 촬영(79·99만)까지 당일에 마칩니다.</p>
+          <div class="pcard-foot"><span class="pwhen">직접 방문 · 당일 실사</span></div>
+        </article>
+
+        <div class="parrow" aria-hidden="true">
+          <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 7h20"/><path d="M16 2l5 5-5 5"/>
+          </svg>
         </div>
-        <div class="step">
-          <div class="step-no num">03</div>
-          <div class="step-t">현장 체크리스트</div>
-          <p class="step-d">사진·동선·메뉴·응대·리뷰를 그 자리에서 확인합니다. 79만·99만은 이날 릴스까지 촬영합니다.<small>결제 후 첫 방문</small></p>
-        </div>
-        <div class="step">
-          <div class="step-no num">04</div>
-          <div class="step-t">실행 가이드 · 세팅</div>
-          <p class="step-d">체크리스트를 묶어 실행 가이드를 전달하고, 같은 기준으로 플레이스·광고·계정을 세팅합니다.<small>1주차</small></p>
-        </div>
-        <div class="step">
-          <div class="step-no num">05</div>
-          <div class="step-t">성과 리포트</div>
-          <p class="step-d">저장·길찾기·예약·문의·리뷰가 어떻게 움직였는지 숫자로 정리해 보냅니다.<small>매월 초</small></p>
-        </div>
+
+        <article class="pcard">
+          <div class="pcard-top">
+            <span class="picon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.4" y="4" width="17.2" height="16" rx="2.8"/>
+                <path d="M7.8 16.2v-3.1"/>
+                <path d="M12 16.2V9.8"/>
+                <path d="M16.2 16.2v-4.6"/>
+                <path d="M7.8 8.2h2.6"/>
+              </svg>
+            </span>
+            <span class="pstep">STEP 03</span>
+          </div>
+          <h3>세팅 후 월간 관리</h3>
+          <p>플레이스·광고·SNS 초기 세팅을 완료한 뒤, 매월 운영 관리와 전월 성과 리포트를 제공합니다.</p>
+          <div class="pcard-foot"><span class="pwhen">착수 · 매월 초 보고</span></div>
+        </article>
+
       </div>
 
-      <div class="journey-foot reveal">
-        <p>1·2단계는 <b>비용이 없습니다.</b> 상담에서 플랜이 정해지면 그때 계약하고 결제합니다.</p>
-        <a href="#questionnaire">사전 질문지 먼저 쓰기 →</a>
+      <div class="pfoot reveal">
+        <p><b>1단계는 무료입니다.</b> 플랜이 정해지면 2단계 방문에서 계약하고, 이후 매월 관리로 이어집니다.</p>
+        <a href="#questionnaire">사전 질문 작성하기 →</a>
       </div>
     </div>
   </section>
