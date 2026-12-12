@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Value-X | 매장 직접 방문</title>
-<meta name="description" content="마케팅 사기만 수차례, 직접 차린 정직한 대행사">
+<title>Value-X | 매장 맞춤 요식업 마케팅</title>
+<meta name="description" content="광고가 아닌 마케팅을 설계합니다. 분석·브랜딩·노출까지 매장에 맞춘 정찰제 마케팅 파트너.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#07121F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Value-X">
-<meta property="og:title" content="Value-X | 매장 직접 방문">
-<meta property="og:description" content="마케팅 사기만 수차례, 직접 차린 정직한 대행사">
+<meta property="og:title" content="Value-X | 매장 맞춤 요식업 마케팅">
+<meta property="og:description" content="광고가 아닌 마케팅을 설계합니다. 분석·브랜딩·노출까지 매장에 맞춘 정찰제 마케팅 파트너.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Value-X | 매장 직접 방문">
-<meta name="twitter:description" content="마케팅 사기만 수차례, 직접 차린 정직한 대행사">
+<meta name="twitter:title" content="Value-X | 매장 맞춤 요식업 마케팅">
+<meta name="twitter:description" content="광고가 아닌 마케팅을 설계합니다. 분석·브랜딩·노출까지 매장에 맞춘 정찰제 마케팅 파트너.">
 <meta property="og:image" content="https://valuex-kr.vercel.app/assets/valuex-hero.png">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
@@ -505,9 +505,9 @@
   @media (min-width: 1025px) { .form-intro { position: sticky; top: 104px; } }
   .form-intro h2 { margin-top: 14px; font-size: clamp(28px, 3vw, 38px); font-weight: 800; line-height: 1.28; letter-spacing: -0.035em; }
   .form-intro > p { margin-top: 18px; font-size: 16.5px; color: var(--ink-2); }
-  .form-intro ul { list-style: none; margin-top: 22px; display: grid; gap: 9px; }
-  .form-intro ul li { position: relative; padding-left: 16px; font-size: 15.5px; color: var(--muted); }
-  .form-intro ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--brand-line); }
+  .form-intro > ul { list-style: none; margin-top: 22px; display: grid; gap: 9px; }
+  .form-intro > ul > li { position: relative; padding-left: 16px; font-size: 15.5px; color: var(--muted); }
+  .form-intro > ul > li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--brand-line); }
   .intro-card { margin-top: 28px; background: var(--brand-soft); border: 1px solid var(--brand-line); border-radius: var(--r-sm); padding: 22px 24px; }
   .intro-card > b { font-size: 15px; font-weight: 800; color: var(--brand); }
   .intro-card ul { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
@@ -690,6 +690,146 @@
     .faq-item .answer { padding-right: 8px; font-size: 16px; }
     body { padding-bottom: 84px; }
   }
+
+  /* ── 01 본질과 기준 ── */
+  .phil {
+    margin-top: clamp(32px, 4vw, 48px);
+    background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--r);
+    padding: clamp(20px, 2.6vw, 32px);
+  }
+  .phil-flow { display: flex; align-items: stretch; }
+  .phil-step {
+    flex: 1 1 0; min-width: 0; background: #fff;
+    border: 1px solid var(--line); border-radius: var(--r-sm);
+    padding: clamp(18px, 2.2vw, 24px);
+    display: flex; flex-direction: column;
+  }
+  .phil-k {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .1em; color: var(--brand);
+  }
+  .phil-k i {
+    display: inline-grid; place-items: center; width: 22px; height: 22px;
+    border-radius: 7px; background: var(--brand); color: #fff;
+    font-size: 11.5px; font-weight: 800; font-style: normal; letter-spacing: 0;
+  }
+  .phil-step h3 { margin-top: 13px; font-size: clamp(17px, 1.5vw, 19px); font-weight: 800; line-height: 1.42; letter-spacing: -0.028em; }
+  .phil-step p { margin-top: 8px; font-size: 15px; line-height: 1.66; color: var(--muted); letter-spacing: -0.012em; }
+  .phil-arrow { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; color: var(--brand); }
+  .phil-arrow svg { width: 20px; height: 12px; display: block; opacity: .5; }
+  .phil-foot {
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-size: 15.5px; line-height: 1.7; color: var(--ink-2);
+  }
+  .phil-foot b { color: var(--brand); font-weight: 800; }
+
+  /* ── 흔한 대행사 vs Value-X 비교 ── */
+  .compare {
+    margin-top: 16px; background: #fff; border: 1px solid var(--line);
+    border-radius: var(--r); overflow: hidden;
+  }
+  .compare-head, .compare-row { display: grid; grid-template-columns: 118px minmax(0, 1fr) minmax(0, 1fr); }
+  .compare-head { background: var(--paper-2); border-bottom: 1px solid var(--line); }
+  .compare-head span, .compare-head b {
+    padding: 12px clamp(14px, 1.8vw, 22px); font-size: 12.5px; font-weight: 800; letter-spacing: .08em;
+  }
+  .compare-head span { color: var(--muted); }
+  .compare-head b.bad { color: var(--muted); }
+  .compare-head b.good { color: var(--brand); background: var(--brand-soft); border-left: 1px solid var(--brand-line); }
+  .compare-row { border-bottom: 1px solid var(--line-2); }
+  .compare-row:last-child { border-bottom: 0; }
+  .cmp-k {
+    display: flex; align-items: center;
+    padding: 16px clamp(14px, 1.8vw, 22px);
+    font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em;
+  }
+  .cmp-bad, .cmp-good {
+    display: flex; align-items: center; gap: 9px;
+    padding: 16px clamp(14px, 1.8vw, 22px);
+    font-size: 15.5px; line-height: 1.55; letter-spacing: -0.015em;
+  }
+  .cmp-bad { color: var(--muted); }
+  .cmp-bad::before { content: "–"; flex: 0 0 auto; font-weight: 800; color: #B7C3D0; }
+  .cmp-good { color: var(--ink); background: var(--brand-soft); border-left: 1px solid var(--brand-line); font-weight: 700; }
+  .cmp-good::before { content: "✓"; flex: 0 0 auto; font-size: 12px; font-weight: 900; color: var(--brand); }
+  .cmp-bad i, .cmp-good i { display: none; }
+
+  /* ── 3대 체크포인트 ── */
+  .check3 { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .chk {
+    position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+    padding: clamp(20px, 2.3vw, 26px) clamp(18px, 2vw, 24px);
+  }
+  .chk::before {
+    content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 2px;
+    background: var(--brand); border-radius: 2px;
+  }
+  .chk-no { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; color: var(--brand); }
+  .chk h3 { margin-top: 10px; font-size: clamp(17px, 1.5vw, 19px); font-weight: 800; line-height: 1.45; letter-spacing: -0.028em; }
+  .chk p { margin-top: 9px; font-size: 15px; line-height: 1.66; color: var(--muted); letter-spacing: -0.012em; }
+
+  /* ── 사례 문제/해결/결과 ── */
+  .case-flow { margin-top: 12px; display: grid; gap: 10px; }
+  .case-step { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 9px; align-items: start; }
+  .case-step b {
+    padding: 3px 0 4px; text-align: center; border-radius: 6px;
+    background: var(--paper-2); border: 1px solid var(--line);
+    font-size: 11.5px; font-weight: 800; color: var(--brand-600); letter-spacing: 0;
+  }
+  .case-step p { margin-top: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); letter-spacing: -0.012em; }
+  .case-result { margin-top: auto; padding-top: 15px; border-top: 1px solid var(--line-2); }
+  .case-res-k { display: block; margin-bottom: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; color: var(--muted); }
+  .case-result .case-stats { margin-top: 0; padding-top: 0; border-top: 0; }
+  .case-flow + .case-result { margin-top: auto; }
+
+  /* ── Value-X의 3가지 약속 ── */
+  .promise {
+    margin-top: clamp(30px, 3.6vw, 44px); background: var(--navy); color: #fff;
+    border-radius: var(--r); padding: clamp(24px, 3.2vw, 38px);
+  }
+  .promise-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .promise-head .k { font-size: 12.5px; font-weight: 800; letter-spacing: .12em; color: var(--sky); }
+  .promise-head h3 { font-size: clamp(20px, 2.1vw, 25px); font-weight: 800; letter-spacing: -0.032em; }
+  .promise-grid { margin-top: clamp(20px, 2.4vw, 28px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .promise-card { padding: 0 clamp(16px, 2.2vw, 28px); border-left: 1px solid rgba(255, 255, 255, .14); }
+  .promise-card:first-child { padding-left: 0; border-left: 0; }
+  .promise-card:last-child { padding-right: 0; }
+  .promise-card span { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--sky); }
+  .promise-card b { display: block; margin-top: 8px; font-size: 16.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.024em; }
+  .promise-card p { margin-top: 8px; font-size: 14.5px; line-height: 1.66; color: rgba(255, 255, 255, .6); letter-spacing: -0.012em; }
+
+  @media (max-width: 960px) {
+    .phil-flow { display: grid; gap: 10px; }
+    .phil-arrow { display: none; }
+    .check3 { grid-template-columns: 1fr; }
+    .chk::before { top: 18px; bottom: 18px; }
+  }
+  @media (max-width: 760px) {
+    .compare { border-radius: var(--r-sm); }
+    .compare-head { display: none; }
+    .compare-row {
+      display: block; padding: 16px clamp(16px, 4vw, 20px);
+      border-bottom: 1px solid var(--line-2);
+    }
+    .cmp-k {
+      display: block; padding: 0 0 10px;
+      font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--brand);
+    }
+    .cmp-bad, .cmp-good { display: block; padding: 0 0 0 20px; font-size: 15px; background: none; border-left: 0; line-height: 1.5; }
+    .cmp-bad { padding-bottom: 10px; }
+    .cmp-bad::before, .cmp-good::before { position: absolute; margin-left: -20px; }
+    .cmp-bad::before { content: "–"; }
+    .cmp-bad i, .cmp-good i {
+      display: block; margin-bottom: 2px;
+      font-size: 11px; font-weight: 800; letter-spacing: .06em; font-style: normal;
+    }
+    .cmp-bad i { color: #9AA9B8; }
+    .cmp-good i { color: var(--brand); }
+    .cmp-good { font-weight: 700; color: var(--ink); }
+    .promise-grid { grid-template-columns: 1fr; gap: 16px; }
+    .promise-card { padding: 16px 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+    .promise-card:first-child { padding-top: 0; border-top: 0; }
+  }
 </style>
 </head>
 <body>
@@ -709,7 +849,7 @@
       <a href="#pricing">상품과 가격</a>
       <a href="#process">진행 방식</a>
       <a href="#portfolio">사례</a>
-      <a href="#questionnaire">사전 질문지</a>
+      <a href="#faq">자주 묻는 질문</a>
     </nav>
 
     <a class="header-cta" href="#consult">무료 매장 분석</a>
@@ -723,6 +863,7 @@
     <a href="#pricing">상품과 가격</a>
     <a href="#process">진행 방식</a>
     <a href="#portfolio">사례</a>
+    <a href="#faq">자주 묻는 질문</a>
     <a href="#questionnaire">사전 질문지</a>
     <a href="#consult">무료 매장 분석 신청</a>
   </div>
@@ -737,10 +878,10 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <div class="eyebrow"><span class="dot"></span>요식업 매장만 · 서울·수도권 방문</div>
-        <h1>가격은 정찰제,<br>전략은 <em>매장 맞춤.</em></h1>
+        <h1>광고 대행이 아니라,<br>매장 마케팅을 <em>설계합니다.</em></h1>
         <p class="hero-lead">
-          마케팅 업체에 여덟 번, 2,000만 원을 잃었습니다. 계약서는 그럴듯했고 매출은 그대로였습니다.
-          <b>그래서 가격은 처음부터 다 공개하고, 매장에 맞는 전략만 설계합니다.</b>
+          플레이스, 릴스, 체험단은 모두 광고 수단일 뿐입니다.
+          <b>상권과 타깃을 분석하고, 매장에 맞게 브랜딩한 뒤, 손님이 있는 채널에 노출</b>시키는 것까지 — 정찰제 가격으로 함께합니다.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#consult">무료 매장 분석 신청</a>
@@ -793,71 +934,87 @@
     </div>
   </div>
 
-  <!-- 기준 -->
+  <!-- 01 본질과 기준 -->
   <section class="section" id="standard">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="kicker">01 기준</span>
-        <h2>대행사에 질려 있는 이유는<br>네 가지입니다.</h2>
-        <p class="sub">그 네 가지를 계약서에 적고 지킵니다. 가격부터 다릅니다.</p>
+        <span class="kicker">01 본질과 기준</span>
+        <h2>광고와 마케팅은<br>다릅니다.</h2>
+        <p class="sub">플레이스, 파워링크, 인스타, 릴스, 체험단은 모두 <b>광고 수단</b>입니다. 매출을 만드는 것은 그 앞에 있는 설계입니다.</p>
       </div>
 
-      <div class="std-grid reveal">
-        <div class="std">
-          <span class="std-k">01 가격</span>
-          <h3>사진 몇 장 보내면, 다음 날 고무줄 견적.</h3>
-          <p><b>Value-X는</b> 홈페이지에 적힌 정찰제. 상담에서 가격은 바뀌지 않습니다.</p>
+      <div class="phil reveal" id="philosophy">
+        <div class="phil-flow">
+          <article class="phil-step">
+            <span class="phil-k"><i>01</i>타깃 분석</span>
+            <h3>누구에게 말을 걸지 먼저 정합니다.</h3>
+            <p>상권과 입지, 지금 오는 손님과 와야 할 손님을 확인합니다. 타깃이 정해지지 않은 광고는 그냥 비용입니다.</p>
+          </article>
+          <div class="phil-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h20"/><path d="M16 2l5 5-5 5"/></svg>
+          </div>
+          <article class="phil-step">
+            <span class="phil-k"><i>02</i>매장 브랜딩</span>
+            <h3>그 타깃이 반응하는 매장으로 정리합니다.</h3>
+            <p>메뉴 구성과 객단가, 사진과 소개 문구까지. 큰 공사 없이 손댈 수 있는 것부터 바꿉니다.</p>
+          </article>
+          <div class="phil-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h20"/><path d="M16 2l5 5-5 5"/></svg>
+          </div>
+          <article class="phil-step">
+            <span class="phil-k"><i>03</i>채널 노출</span>
+            <h3>손님이 실제로 쓰는 채널에 노출합니다.</h3>
+            <p>정리된 매장을 플레이스·인스타 등 손님이 있는 채널에 올립니다. 광고는 이 단계에서 처음 나갑니다.</p>
+          </article>
         </div>
-        <div class="std">
-          <span class="std-k">02 매장</span>
-          <h3>보통은 아예 매장에 안 옵니다.</h3>
-          <p><b>Value-X는</b> 계약 전에 매장을 직접 보고 판단합니다.</p>
-        </div>
-        <div class="std">
-          <span class="std-k">03 콘텐츠</span>
-          <h3>어디서나 본 템플릿 콘텐츠.</h3>
-          <p><b>Value-X는</b> 매장 사진과 실제 메뉴, 그 매장의 말투로 만듭니다.</p>
-        </div>
-        <div class="std">
-          <span class="std-k">04 광고비</span>
-          <h3>대행사가 마진을 붙여 집행합니다.</h3>
-          <p><b>Value-X는</b> 마진 0원. 사장님 계정에서 직접 결제합니다.</p>
-        </div>
+        <p class="phil-foot">순서가 뒤집히면 광고비만 나갑니다. <b>분석 → 브랜딩 → 노출</b>, 이 순서로 매장을 설계합니다.</p>
       </div>
 
       <div class="quote-band reveal">
-        <p class="q">“요식업인데, 매장도 안 보고<br>마케팅을 한다는 게 <em>말이 됩니까.</em>”</p>
-        <p class="a">상권·동선·음식·분위기를 보지 않고서는 어떤 문구가 먹히고 어떤 사진이 필요한지 알 수 없습니다. <b>상담은 매장에서, 직접 보고 합니다.</b></p>
+        <p class="q">“광고비를 두 배로 늘리면,<br>매출도 <em>두 배가 될까요?</em>”</p>
+        <p class="a">타깃이 정해지지 않은 광고는 아무리 많이 써도 손님을 데려오지 못합니다. <b>상권과 타깃이 먼저, 광고는 그다음입니다.</b></p>
       </div>
 
-      <div class="scam reveal">
-        <div class="scam-head">
-          <span class="scam-k">계약 전 체크</span>
-          <p>이런 말을 하는 업체는, 계약서에서 같은 문장을 먼저 찾아보세요.</p>
+      <div class="compare reveal">
+        <div class="compare-head"><span>구분</span><b class="bad">흔한 대행사</b><b class="good">Value-X</b></div>
+        <div class="compare-row">
+          <span class="cmp-k">매장 방문</span>
+          <span class="cmp-bad"><i>흔한 대행사</i>매장을 보지 않고 공장형으로 운영</span>
+          <em class="cmp-good"><i>Value-X</i>계약 전 매장을 직접 방문해 진단</em>
         </div>
-        <div class="scam-grid">
-          <div class="scam-item">
-            <span>01</span>
-            <b>“효과 없으면 100% 환불”</b>
-            <small>환불 조항은 예외투성이인 경우가 많습니다</small>
-          </div>
-          <div class="scam-item">
-            <span>02</span>
-            <b>“매출 얼마 무조건 보장”</b>
-            <small>매출 보장 문장은 계약서에 없습니다</small>
-          </div>
-          <div class="scam-item">
-            <span>03</span>
-            <b>“전화로만 장기 약정”</b>
-            <small>매장엔 안 오고 계약부터 재촉합니다</small>
-          </div>
-          <div class="scam-item">
-            <span>04</span>
-            <b>“조회수·트래픽 책임”</b>
-            <small>매크로·어뷰징은 걸리면 매장이 불이익을 받습니다</small>
-          </div>
+        <div class="compare-row">
+          <span class="cmp-k">약속</span>
+          <span class="cmp-bad"><i>흔한 대행사</i>“무조건 됩니다”, 매출 보장 장담</span>
+          <em class="cmp-good"><i>Value-X</i>가능한 것과 불가능한 것을 솔직하게</em>
         </div>
-        <p class="scam-foot">Value-X는 <b>“100% 환불”, “매출 보장”, “트래픽 대행”</b> 같은 말을 쓰지 않습니다. 정찰제 가격과 매달 실제 숫자로만 이야기합니다.</p>
+        <div class="compare-row">
+          <span class="cmp-k">가격</span>
+          <span class="cmp-bad"><i>흔한 대행사</i>상담을 받아야 알 수 있는 가격</span>
+          <em class="cmp-good"><i>Value-X</i>정찰제로 처음부터 전부 공개</em>
+        </div>
+        <div class="compare-row">
+          <span class="cmp-k">광고비</span>
+          <span class="cmp-bad"><i>흔한 대행사</i>대행사가 마진을 붙여 집행</span>
+          <em class="cmp-good"><i>Value-X</i>마진 0원, 사장님 계정에서 직접 결제</em>
+        </div>
+      </div>
+
+      <div class="check3 reveal">
+        <article class="chk">
+          <span class="chk-no">CHECK 01</span>
+          <h3>“매장도 안 보고<br>마케팅을 한다고요?”</h3>
+          <p>상권·동선·음식·분위기를 보지 않고서는 어떤 문구가 먹히는지 알 수 없습니다. 그래서 계약 전에 매장을 봅니다.</p>
+        </article>
+        <article class="chk">
+          <span class="chk-no">CHECK 02</span>
+          <h3>“무조건 된다고<br>장담하는 곳인가요?”</h3>
+          <p>매출과 순위는 보장할 수 없습니다. 지킬 수 있는 것만 약속하고, 안 되는 부분은 계약 전에 먼저 말합니다.</p>
+        </article>
+        <article class="chk">
+          <span class="chk-no">CHECK 03</span>
+          <h3>“어디서나 본<br>공장형 마케팅인가요?”</h3>
+          <p>같은 상품이라도 매장마다 먼저 손댈 곳이 다릅니다. 메뉴·사진·채널 세팅을 그 매장 기준으로 짭니다.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -1040,79 +1197,115 @@
     </div>
   </section>
 
-  <!-- 사례 -->
+  <!-- 04 사례 -->
   <section class="section alt" id="portfolio">
     <div class="container">
       <div class="sec-head reveal">
         <span class="kicker">04 사례</span>
-        <h2>어느 칸으로 시작했고,<br>무엇을 손봤는지.</h2>
-        <p class="sub">상품이 같아도 매장마다 순서는 다릅니다. 매출이 멈추는 지점부터 손봅니다.</p>
+        <h2>어디서 멈췄고,<br>무엇을 바꿨는지.</h2>
+        <p class="sub">상품이 같아도 매장마다 순서는 다릅니다. 문제 → 해결 → 결과 순으로 정리했습니다.</p>
       </div>
 
       <div class="cases reveal">
         <article class="case">
           <div class="case-top"><span class="case-plan">STANDARD 59만</span><span class="case-loc">마포구</span></div>
           <h3>A 고깃집<span>한식</span></h3>
-          <p>3년 전 사진과 끊긴 재방문을, 재촬영과 회식 코스 새소식으로 잡았습니다.</p>
-          <div class="case-stats">
-            <div><b class="num">+64%</b><span>플레이스 저장</span></div>
-            <div><b class="num">+28%</b><span>길찾기</span></div>
-            <div><b class="num">2→9건</b><span>월 대관 문의</span></div>
+          <div class="case-flow">
+            <div class="case-step"><b>문제</b><p>3년 전 사진 그대로, 한 번 온 손님이 다시 오지 않았습니다.</p></div>
+            <div class="case-step"><b>해결</b><p>메뉴 재촬영과 회식 코스 새소식으로 재방문 동선을 만들었습니다.</p></div>
+          </div>
+          <div class="case-result">
+            <span class="case-res-k">결과</span>
+            <div class="case-stats">
+              <div><b class="num">+64%</b><span>플레이스 저장</span></div>
+              <div><b class="num">+28%</b><span>길찾기</span></div>
+              <div><b class="num">2→9건</b><span>월 대관 문의</span></div>
+            </div>
           </div>
         </article>
 
         <article class="case">
           <div class="case-top"><span class="case-plan">PRO 79만</span><span class="case-loc">송파구</span></div>
           <h3>B 오마카세<span>일식</span></h3>
-          <p>전화 예약만 받던 매장에 네이버 예약과 월 1회 릴스를 붙였습니다.</p>
-          <div class="case-stats">
-            <div><b class="num">+37%</b><span>주중 예약</span></div>
-            <div><b class="num">6.2→9.4%</b><span>예약 전환율</span></div>
-            <div><b class="num">+41%</b><span>릴스 조회</span></div>
+          <div class="case-flow">
+            <div class="case-step"><b>문제</b><p>전화 예약만 받아, 예약이 몰리는 시간대에 문의를 놓쳤습니다.</p></div>
+            <div class="case-step"><b>해결</b><p>네이버 예약과 월 1회 릴스를 붙여 예약 동선을 짧게 만들었습니다.</p></div>
+          </div>
+          <div class="case-result">
+            <span class="case-res-k">결과</span>
+            <div class="case-stats">
+              <div><b class="num">+37%</b><span>주중 예약</span></div>
+              <div><b class="num">6.2→9.4%</b><span>예약 전환율</span></div>
+              <div><b class="num">+41%</b><span>릴스 조회</span></div>
+            </div>
           </div>
         </article>
 
         <article class="case">
           <div class="case-top"><span class="case-plan">BASIC 39만</span><span class="case-loc">성동구</span></div>
           <h3>C 베이커리<span>카페</span></h3>
-          <p>오후에 비던 매장을, 오후 한정 디저트 세트와 시간대 광고로 채웠습니다.</p>
-          <div class="case-stats">
-            <div><b class="num">+22%</b><span>오후 매출</span></div>
-            <div><b class="num">-8%</b><span>월 광고비</span></div>
-            <div><b class="num">+19%</b><span>플레이스 저장</span></div>
+          <div class="case-flow">
+            <div class="case-step"><b>문제</b><p>오전은 붐비는데, 오후 세 시간 동안 매장이 비었습니다.</p></div>
+            <div class="case-step"><b>해결</b><p>오후 한정 디저트 세트와 시간대 광고로 빈 시간을 채웠습니다.</p></div>
+          </div>
+          <div class="case-result">
+            <span class="case-res-k">결과</span>
+            <div class="case-stats">
+              <div><b class="num">+22%</b><span>오후 매출</span></div>
+              <div><b class="num">-8%</b><span>월 광고비</span></div>
+              <div><b class="num">+19%</b><span>플레이스 저장</span></div>
+            </div>
           </div>
         </article>
 
         <article class="case">
           <div class="case-top"><span class="case-plan">ALL-IN-ONE 99만</span><span class="case-loc">영등포구</span></div>
-          <h3>D 치킨·호프<span>주점</span></h3>
-          <p>배달 앱 의존을 홀 매출로 돌리고, 리뷰 답글을 전수 처리했습니다.</p>
-          <div class="case-stats">
-            <div><b class="num">+24%</b><span>홀 매출</span></div>
-            <div><b class="num">3.9→4.5</b><span>리뷰 평점</span></div>
-            <div><b class="num">4→11건</b><span>월 단체 예약</span></div>
+          <h3>D 치킨·호프<span>호프</span></h3>
+          <div class="case-flow">
+            <div class="case-step"><b>문제</b><p>배달 앱에만 의존해, 홀 매출이 계속 비었습니다.</p></div>
+            <div class="case-step"><b>해결</b><p>홀 메뉴와 단체석을 다시 정리하고, 리뷰 답글을 전수 처리했습니다.</p></div>
+          </div>
+          <div class="case-result">
+            <span class="case-res-k">결과</span>
+            <div class="case-stats">
+              <div><b class="num">+24%</b><span>홀 매출</span></div>
+              <div><b class="num">3.9→4.5</b><span>리뷰 평점</span></div>
+              <div><b class="num">4→11건</b><span>월 단체 예약</span></div>
+            </div>
           </div>
         </article>
 
         <article class="case">
           <div class="case-top"><span class="case-plan">초기 세팅 + BASIC</span><span class="case-loc">동작구</span></div>
           <h3>E 분식<span>배달</span></h3>
-          <p>만들어만 둔 플레이스를 세팅하고, 광고 키워드를 포장 중심으로 다시 짰습니다.</p>
-          <div class="case-stats">
-            <div><b class="num">120→90만</b><span>월 광고비</span></div>
-            <div><b class="num">+31%</b><span>포장 주문</span></div>
-            <div><b class="num">+9%</b><span>객단가</span></div>
+          <div class="case-flow">
+            <div class="case-step"><b>문제</b><p>만들어만 둔 플레이스에 신규 유입이 없었습니다.</p></div>
+            <div class="case-step"><b>해결</b><p>플레이스를 세팅하고, 광고 키워드를 포장 중심으로 다시 짰습니다.</p></div>
+          </div>
+          <div class="case-result">
+            <span class="case-res-k">결과</span>
+            <div class="case-stats">
+              <div><b class="num">120→90만</b><span>월 광고비</span></div>
+              <div><b class="num">+31%</b><span>포장 주문</span></div>
+              <div><b class="num">+9%</b><span>객단가</span></div>
+            </div>
           </div>
         </article>
 
         <article class="case">
           <div class="case-top"><span class="case-plan">초기 세팅 + ALL-IN-ONE</span><span class="case-loc">강서구</span></div>
           <h3>F 직영점<span>프랜차이즈</span></h3>
-          <p>본사 가이드에 지역 특색을 더해, 가족·단체 모객을 붙였습니다.</p>
-          <div class="case-stats">
-            <div><b class="num">+16%</b><span>월 매출</span></div>
-            <div><b class="num">5→14건</b><span>월 단체 예약</span></div>
-            <div><b class="num">+48%</b><span>지역 키워드 유입</span></div>
+          <div class="case-flow">
+            <div class="case-step"><b>문제</b><p>본사 가이드만으로는 지역 손님이 움직이지 않았습니다.</p></div>
+            <div class="case-step"><b>해결</b><p>본사 가이드에 지역 특색을 더해, 가족·단체 모객을 붙였습니다.</p></div>
+          </div>
+          <div class="case-result">
+            <span class="case-res-k">결과</span>
+            <div class="case-stats">
+              <div><b class="num">+16%</b><span>월 매출</span></div>
+              <div><b class="num">5→14건</b><span>월 단체 예약</span></div>
+              <div><b class="num">+48%</b><span>지역 키워드 유입</span></div>
+            </div>
           </div>
         </article>
       </div>
@@ -1126,12 +1319,97 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">05 자주 묻는 질문</span>
+        <h2>계약 전에<br>확인하실 것들.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item" open>
+          <summary>정찰제인데 왜 매장을 보고 상담하나요?</summary>
+          <div class="answer">가격은 <b>정해져 있습니다.</b> 상담에서 가격을 정하지 않습니다. 방문 상담은 이 매장에 지금 필요한 전략과 순서를 설계하는 시간입니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>인테리어도 바꿔야 하나요?</summary>
+          <div class="answer">아닙니다. <b>큰 비용이 드는 인테리어 교체 없이</b> 메뉴 구성·사진·채널 세팅부터 손봅니다. 손님이 사진으로 먼저 보는 것이 조명과 접시, 메뉴판이기 때문입니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>79만 원과 99만 원은 무엇이 다른가요?</summary>
+          <div class="answer">플레이스·콘텐츠·리뷰·SEO·릴스 월 1회는 같습니다. 차이는 <b>채널 수</b>입니다. Pro는 인스타그램과 쓰레드 중 한 채널, All-in-One은 두 채널 모두 운영합니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>광고는 어떤 채널로 진행하나요?</summary>
+          <div class="answer">기본은 <b>네이버 플레이스와 인스타그램</b> 중심입니다. 매장과 타깃에 따라 파워링크·블로그·쓰레드 등 필요한 채널을 더합니다. 쓰지 않을 채널에 비용을 쓰지 않는 것이 먼저입니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>상품 금액에 광고비도 포함인가요?</summary>
+          <div class="answer">아닙니다. 광고비는 별도이며, <b>마진을 붙이지 않고</b> 사장님 계정에서 직접 결제하시면 됩니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>계약 기간은 어떻게 되나요?</summary>
+          <div class="answer">월 관리는 <b>모든 상품이 3개월 단위</b>이고, 초기 세팅은 1회 결제입니다. 3개월 뒤 이어갈지는 그때 정하시면 됩니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>인스타 릴스는 누가 찍나요?</summary>
+          <div class="answer">Pro(79만 원)와 All-in-One(99만 원) 모두 <b>월 1회</b> 촬영합니다. 결제 후 담당자가 직접 매장을 방문해 체크리스트를 작성하고, 당일에 릴스까지 촬영합니다. 편집과 업로드까지 진행합니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>중간에 그만두면 환불되나요?</summary>
+          <div class="answer">환불과 중도 해지 기준은 <b>계약서에 명시</b>하고 계약 전에 설명드립니다. 구두 약속 대신 문서로 남깁니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>성과를 보장하나요?</summary>
+          <div class="answer"><b>보장하지 않습니다.</b> 순위나 매출을 보장한다고 말하는 업체는 한 번 더 의심해 보시는 게 좋습니다. 대신 순위에 영향을 주는 지표를 매달 숫자로 보여드립니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>상담까지 비용이 있나요?</summary>
+          <div class="answer">사전 질문지, 분석 자료, 방문 상담까지 <b>비용이 없습니다.</b> 계약하지 않아도 상담에서 나온 문제 지점은 정리해 드립니다.</div>
+        </details>
+        <details class="faq-item">
+          <summary>매장 방문이 가능한 지역은 어디까지인가요?</summary>
+          <div class="answer">서울과 수도권을 기준으로 합니다. 그 외 지역은 일정과 방문 비용을 미리 협의해서 정합니다.</div>
+        </details>
+      </div>
+
+      <div class="promise reveal">
+        <div class="promise-head">
+          <span class="k">VALUE-X의 약속</span>
+          <h3>세 가지는 지킵니다.</h3>
+        </div>
+        <div class="promise-grid">
+          <div class="promise-card">
+            <span>01</span>
+            <b>무조건 된다는 거짓말을 하지 않습니다.</b>
+            <p>매출과 순위는 보장하지 않습니다. 지킬 수 있는 것만 약속하고 계약서에 적습니다.</p>
+          </div>
+          <div class="promise-card">
+            <span>02</span>
+            <b>실제로 도움이 되는 마케팅만 진행합니다.</b>
+            <p>조회수만 올리는 작업이 아니라, 매장 운영과 매출 구조에 닿는 일부터 합니다.</p>
+          </div>
+          <div class="promise-card">
+            <span>03</span>
+            <b>누구에게나 추천할 수 있는 회사가 되겠습니다.</b>
+            <p>한 번 계약한 매장이 다음 매장을 소개할 수 있도록, 월초 보고와 피드백을 지킵니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-foot reveal">
+        <p><b>가격표는 위에 그대로 있습니다.</b> 남은 건 이 매장에 어느 칸이 맞는지 정하는 일입니다.</p>
+        <a href="#consult">무료 매장 분석 신청 →</a>
+      </div>
+    </div>
+  </section>
   <!-- 사전 질문지 -->
   <section class="section" id="questionnaire">
     <div class="container">
       <div class="form-layout">
         <div class="form-intro reveal">
-          <span class="kicker">05 사전 질문지</span>
+          <span class="kicker">06 사전 질문지</span>
           <h2>적어 주신 내용으로<br>분석 자료를 만듭니다.</h2>
           <p>모르는 항목은 비워 두셔도 됩니다. 상담 전에 정리해 두시면 방문 상담이 짧아집니다.</p>
           <ul>
@@ -1343,59 +1621,6 @@
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="kicker">06 자주 묻는 질문</span>
-        <h2>계약 전에<br>확인하실 것들.</h2>
-      </div>
-
-      <div class="faq-list reveal">
-        <details class="faq-item" open>
-          <summary>정찰제인데 왜 매장을 보고 상담하나요?</summary>
-          <div class="answer">가격은 <b>정해져 있습니다.</b> 상담에서 가격을 정하지 않습니다. 방문 상담은 이 매장에 지금 필요한 전략과 순서를 설계하는 시간입니다.</div>
-        </details>
-        <details class="faq-item">
-          <summary>79만 원과 99만 원은 무엇이 다른가요?</summary>
-          <div class="answer">플레이스·콘텐츠·리뷰·SEO·릴스 월 1회는 같습니다. 차이는 <b>채널 수</b>입니다. Pro는 인스타그램과 쓰레드 중 한 채널, All-in-One은 두 채널 모두 운영합니다.</div>
-        </details>
-        <details class="faq-item">
-          <summary>상품 금액에 광고비도 포함인가요?</summary>
-          <div class="answer">아닙니다. 광고비는 별도이며, <b>마진을 붙이지 않고</b> 사장님 계정에서 직접 결제하시면 됩니다.</div>
-        </details>
-        <details class="faq-item">
-          <summary>계약 기간은 어떻게 되나요?</summary>
-          <div class="answer">월 관리는 <b>모든 상품이 3개월 단위</b>이고, 초기 세팅은 1회 결제입니다. 3개월 뒤 이어갈지는 그때 정하시면 됩니다.</div>
-        </details>
-        <details class="faq-item">
-          <summary>인스타 릴스는 누가 찍나요?</summary>
-          <div class="answer">Pro(79만 원)와 All-in-One(99만 원) 모두 <b>월 1회</b> 촬영합니다. 결제 후 담당자가 직접 매장을 방문해 체크리스트를 작성하고, 당일에 릴스까지 촬영합니다. 편집과 업로드까지 진행합니다.</div>
-        </details>
-        <details class="faq-item">
-          <summary>중간에 그만두면 환불되나요?</summary>
-          <div class="answer">환불과 중도 해지 기준은 <b>계약서에 명시</b>하고 계약 전에 설명드립니다. 구두 약속 대신 문서로 남깁니다.</div>
-        </details>
-        <details class="faq-item">
-          <summary>성과를 보장하나요?</summary>
-          <div class="answer"><b>보장하지 않습니다.</b> 순위나 매출을 보장한다고 말하는 업체는 한 번 더 의심해 보시는 게 좋습니다. 대신 순위에 영향을 주는 지표를 매달 숫자로 보여드립니다.</div>
-        </details>
-        <details class="faq-item">
-          <summary>상담까지 비용이 있나요?</summary>
-          <div class="answer">사전 질문지, 분석 자료, 방문 상담까지 <b>비용이 없습니다.</b> 계약하지 않아도 상담에서 나온 문제 지점은 정리해 드립니다.</div>
-        </details>
-        <details class="faq-item">
-          <summary>매장 방문이 가능한 지역은 어디까지인가요?</summary>
-          <div class="answer">서울과 수도권을 기준으로 합니다. 그 외 지역은 일정과 방문 비용을 미리 협의해서 정합니다.</div>
-        </details>
-      </div>
-
-      <div class="faq-foot reveal">
-        <p><b>가격표는 위에 그대로 있습니다.</b> 남은 건 이 매장에 어느 칸이 맞는지 정하는 일입니다.</p>
-        <a href="#consult">무료 매장 분석 신청 →</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">
@@ -1406,7 +1631,7 @@
           <img class="brand-mark" src="../assets/valuex-logo-light.png" width="38" height="30" alt="Value-X 로고" decoding="async">
           <span class="brand-name">Value-X</span>
         </div>
-        <p>요식업 매장의 플레이스·광고·콘텐츠 운영. 매장 데이터와 체크리스트 기준으로 상담부터 월초 보고까지 운영합니다.</p>
+        <p>광고가 아닌 마케팅을 설계합니다. 분석·브랜딩·채널 노출까지 매장에 맞춰 정찰제로 운영합니다.</p>
       </div>
       <div class="footer-info">
         <div><b>상호</b><span>Value-X</span></div>
