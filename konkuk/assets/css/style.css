@@ -721,6 +721,12 @@ strong { font-weight: 700; }
 .chan b { display: block; font-family: var(--font-en); font-size: 16px; font-weight: 600; letter-spacing: .01em; color: #fff; }
 .chan span { display: block; font-size: 12.5px; color: #8FA7BC; letter-spacing: -.01em; }
 
+.docs { margin-top: 28px; padding: 20px 22px; border: 1px solid rgba(159, 182, 204, .26); border-radius: 2px; background: rgba(255, 255, 255, .03); }
+.docs__t { font-size: 12.5px; font-weight: 600; color: #C6D6E4; letter-spacing: -.01em; margin-bottom: 12px; }
+.docs ul { display: grid; gap: 8px; }
+.docs li { position: relative; padding-left: 16px; font-size: 13px; color: #9FB4C8; line-height: 1.5; }
+.docs li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-500); }
+
 .form-card {
   background: #fff; border-radius: 3px; padding: clamp(24px, 3vw, 38px);
   box-shadow: var(--shadow-lg);
