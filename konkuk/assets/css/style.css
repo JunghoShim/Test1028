@@ -460,6 +460,10 @@ strong { font-weight: 700; }
 
 @media (max-width: 900px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .metrics { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .badge { height: 27px; padding: 0 9px; font-size: 11.5px; }
+  .hero__badges { gap: 6px; margin-bottom: 22px; }
+}
 @media (max-width: 640px) {
   .cred__label { display: none; }
   .filter { flex: 1 1 30%; padding: 0 10px; font-size: 13.5px; }
