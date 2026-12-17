@@ -1868,7 +1868,9 @@
   };
 
   capture();
-  applyLang(detect());
+  var boot = detect();
+  applyLang(boot);
+  if (boot === "en") syncUrl("en");
   root.setAttribute("data-i18n", "ready");
 
   all("[data-lang]").forEach(function (btn) {
