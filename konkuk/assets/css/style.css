@@ -698,6 +698,14 @@ strong { font-weight: 700; }
   .location { grid-template-columns: 1fr; }
   .map-card, .map-card iframe { min-height: 300px; }
 }
+@media (max-width: 600px) {
+  .map-card { display: flex; flex-direction: column; }
+  .map-card iframe { height: 260px; min-height: 260px; }
+  .map-card__pin {
+    position: static; max-width: none; border: 0; border-top: 1px solid var(--line);
+    box-shadow: none; padding: 13px 15px;
+  }
+}
 
 /* =====================================================================
    문의
