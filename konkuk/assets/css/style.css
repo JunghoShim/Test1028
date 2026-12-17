@@ -312,7 +312,7 @@ strong { font-weight: 700; }
   mask-image: radial-gradient(circle at 62% 40%, #000 0%, transparent 78%);
 }
 .hero__grid {
-  display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
   gap: clamp(36px, 5vw, 72px); align-items: center;
 }
 .hero__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }

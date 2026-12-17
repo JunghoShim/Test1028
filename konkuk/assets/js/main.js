@@ -8,7 +8,7 @@
   var header = document.getElementById("header");
   var hero = document.querySelector(".hero");
   function onScroll() {
-    var solid = window.scrollY > (hero ? hero.offsetHeight - 120 : 80);
+    var solid = window.scrollY > 40;
     header.classList.toggle("is-solid", solid);
   }
   onScroll();
