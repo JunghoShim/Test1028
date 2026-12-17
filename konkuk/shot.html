@@ -18,7 +18,8 @@
 <iframe id="f" scrolling="no" src="./index.html" title="건국종합건설 모바일 미리보기"></iframe>
 <script>
   var h = new URLSearchParams(location.search).get("h");
-  if (h) document.getElementById("f").src = "./index.html#" + h;
+  var b = Date.now();
+  document.getElementById("f").src = "./index.html?b=" + b + (h ? "#" + h : "");
 </script>
 </body>
 </html>
