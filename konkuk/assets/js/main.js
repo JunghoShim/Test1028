@@ -187,6 +187,11 @@
     else { el.removeAttribute("aria-invalid"); el.style.borderColor = ""; }
   }
 
+  ["name", "phone"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", function () { markInvalid(id, false); if (status) status.textContent = ""; });
+  });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var bad = false;
