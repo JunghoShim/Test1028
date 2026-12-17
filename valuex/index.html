@@ -894,6 +894,9 @@
     .brand-tag { display: none; }
   }
   /* ── 영문 전환 시 폭 보정 ── */
+  @media (min-width: 641px) {
+    html[data-lang="en"] .hero h1 { font-size: clamp(38px, 4.6vw, 56px); }
+  }
   html[data-lang="en"] .rate-cell b { font-size: clamp(18px, 1.9vw, 22px); letter-spacing: -0.04em; }
   html[data-lang="en"] .plan-price { flex-wrap: wrap; }
   html[data-lang="en"] .plan-price b { font-size: clamp(21px, 2vw, 24px); }
@@ -967,7 +970,7 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <div class="eyebrow" data-en="<span class=&quot;dot&quot;></span>Restaurants only · On-site visits in Seoul &amp; Greater Seoul"><span class="dot"></span>요식업 매장만 · 서울·수도권 방문</div>
-        <h1 data-en="Not an ad agency —<br>we <em>design</em> your store's marketing.">광고 대행이 아니라,<br>매장 마케팅을 <em>설계합니다.</em></h1>
+        <h1 data-en="Not an ad agency.<br>We <em>design</em> your<br>store's marketing.">광고 대행이 아니라,<br>매장 마케팅을 <em>설계합니다.</em></h1>
         <p class="hero-lead" data-en="Naver Place, Reels, and review campaigns are all just advertising tools. <b>We analyze the trade area and the target, brand the store to fit, then put it in front of the customers on the channels they actually use</b> — at fixed, published prices.">
           플레이스, 릴스, 체험단은 모두 광고 수단일 뿐입니다.
           <b>상권과 타깃을 분석하고, 매장에 맞게 브랜딩한 뒤, 손님이 있는 채널에 노출</b>시키는 것까지 — 정찰제 가격으로 함께합니다.
