@@ -371,7 +371,7 @@ strong { font-weight: 700; }
   outline: 1px solid rgba(255, 255, 255, .16);
   outline-offset: -1px;
 }
-.hero__figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hero__figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .hero__figure .plate {
   position: absolute; left: 0; bottom: 0; z-index: 2;
   margin: 0 0 0 0; padding: 14px 18px 15px;
