@@ -157,7 +157,7 @@ svg { display: block; flex: none; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) max(16px, calc((100% - var(--content-w)) / 2 + 16px)) 8px;
   min-height: calc(var(--appbar-h) + env(safe-area-inset-top, 0px));
   background: color-mix(in srgb, var(--bg) 84%, transparent);
   -webkit-backdrop-filter: saturate(160%) blur(14px);

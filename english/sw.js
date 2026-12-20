@@ -1,7 +1,7 @@
 /* 데일리 실전 영어 — Service Worker
    앱 셸(HTML/CSS/JS/아이콘)과 오디오 mp3를 캐시해서
    두 번째 방문부터는 오프라인에서도 열리고 재생할 수 있게 한다. */
-var CACHE = 'daily-english-v1';
+var CACHE = 'daily-english-v2';
 var ASSETS = [
   "./index.html",
   "./styles.css",
