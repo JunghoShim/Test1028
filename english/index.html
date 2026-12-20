@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>데일리 실전 영어 — 기초 · 일상 · 여행 · 비즈니스 4단계</title>
-  <meta name="description" content="기초 · 일상 · 여행 · 비즈니스 4단계로 매일 10분, 실전 영어를 익히는 무료 학습 웹앱. 쉐도잉·핵심 청크·롤플레이 Q&A와 기기별 학습 기록 저장.">
+  <meta name="description" content="기초 · 일상 · 여행 · 비즈니스 4개 파트, 1주차(Day 1~7) 28일 커리큘럼으로 매일 10분씩 실전 영어를 익히는 무료 학습 웹앱. 실전 쉐도잉·핵심 청크·롤플레이 Q&A와 원어민 오디오, 기기별 학습 기록 저장.">
   <meta name="theme-color" content="#f1f4fa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0e15" media="(prefers-color-scheme: dark)">
 
@@ -27,13 +27,13 @@
 <body>
   <div class="app">
     <header class="appbar">
-      <div class="brand">
+      <a class="brand" href="#/home" aria-label="파트 선택 홈으로">
         <img class="brand-icon" src="icons/icon-192.png" alt="" width="38" height="38">
         <div class="brand-text">
           <h1>데일리 실전 영어</h1>
           <p>기초 · 일상 · 여행 · 비즈니스 4단계</p>
         </div>
-      </div>
+      </a>
       <button id="themeBtn" class="icon-btn" type="button" aria-label="화면 테마 바꾸기" title="화면 테마: 자동(기기 설정)">
         <svg class="th-icon th-auto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
@@ -46,8 +46,6 @@
         </svg>
       </button>
     </header>
-
-    <nav id="tabs" class="tabs" role="tablist" aria-label="4개 학습 파트"></nav>
 
     <main id="main" class="main">
       <noscript><p class="noscript">이 학습 앱은 자바스크립트를 사용해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
