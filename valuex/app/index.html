@@ -42,6 +42,7 @@
       background: var(--bg); color: var(--ink);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       line-height: 1.5; overflow-x: hidden;
+      word-break: keep-all; overflow-wrap: break-word;
     }
     button, input, select { font-family: inherit; }
 
@@ -371,8 +372,11 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 780px) {
-      .l-hero { grid-template-columns: 1fr; padding: 24px 18px; }
-      .l-hero h1 { font-size: 23px; }
+      .l-hero { grid-template-columns: 1fr; padding: 24px 18px; gap: 18px; }
+      .l-hero h1 { font-size: 24px; line-height: 1.32; }
+      .l-hero p { font-size: 14px; margin-bottom: 16px; }
+      .hero-actions { flex-direction: column; }
+      .btn-white, .btn-outline-w { width: 100%; text-align: center; }
       .trust-strip, .preview-grid, .ba-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: 1fr 1fr; }
       .comp-card { grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -407,14 +411,14 @@
     <section class="panel active" id="tab-home">
       <div class="l-hero">
         <div>
-          <span class="hero-tag">식당 사장님 전용 · 월 4.9만 원 · 비밀번호 필요 없음</span>
-          <h1>업체 맡겨도 <em>돈만 나가고,</em><br/>혼자 하자니 결국<br/>방치되고 있죠?</h1>
-          <p>뭐가 되는지도 모르겠고, 그렇다고 내가 다 하자니 너무 바쁘니까요.<br/>월 4.9만 원으로 사기 방지 · 우리 동네 비교 · 바로 올릴 글 배달(월 1회)까지 챙겨 드려요.</p>
+          <span class="hero-tag">식당 사장님 전용 · 월 4.9만 원</span>
+          <h1>업체 맡겨도 <em>돈만 나가고,</em><br/>혼자 하자니 방치되죠?</h1>
+          <p>사기 방지부터 월 1회 글 배달까지, 한 번에.</p>
           <div class="hero-actions">
-            <button type="button" class="btn-white" onclick="scrollToDiag()">내 가게 무료 진단해보기 →</button>
-            <button type="button" class="btn-outline-w" onclick="goTab('analytics')">실제 리포트 예시 보기</button>
+            <button type="button" class="btn-white" onclick="scrollToDiag()">무료 진단 해보기 →</button>
+            <button type="button" class="btn-outline-w" onclick="goTab('analytics')">리포트 예시 보기</button>
           </div>
-          <div class="hero-micro">✓ 카드 등록 없음 · ✓ 비밀번호 입력 없음 · ✓ 위약금 없이 언제든 해지</div>
+          <div class="hero-micro">✓ 카드·비밀번호 없음 · 언제든 해지</div>
         </div>
         <div class="hero-preview" aria-label="이번 달 샘플 요약">
           <div class="hp-head">매월 받는 리포트 예시 미리보기</div>
