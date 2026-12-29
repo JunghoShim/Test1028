@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>벨류엑스(VALUE-X) | 월 4.9만 원 올인원 요식업 마케팅 진단 구독</title>
-  <meta name="description" content="월 4.9만 원 하나로 진단 · 사기방지 · 우리 동네 경쟁사 분석 · 완성본 배달(월 1회) · 저번 달 대비 이번 달 성과 비교까지. 계정 연동·차단 리스크 0%." />
+  <title>벨류엑스(VALUE-X) | 월 4.9만 원으로 막는 요식업 마케팅 사기·낭비</title>
+  <meta name="description" content="대행사 쓰기 전에 먼저 확인하세요. 월 4.9만 원 하나로 진단 · 사기방지 · 우리 동네 경쟁사 분석 · 완성본 월 1회 배달 · 저번 달 대비 이번 달 성과 비교까지." />
   <meta property="og:title" content="벨류엑스(VALUE-X) | 월 4.9만 원 올인원 요식업 마케팅 구독" />
-  <meta property="og:description" content="진단·사기방지·경쟁사 분석·완성본 배달(월 1회)·전월 대비 성과 비교까지 한 번에." />
+  <meta property="og:description" content="계정 연동·비밀번호 없이. 진단·사기방지·경쟁사·완성본(월 1회)·전월 비교까지 한 번에." />
   <meta property="og:image" content="assets/logo.png" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
@@ -17,70 +17,61 @@
       --blue-main: #1E6FB8;
       --blue-sky: #3BA4D8;
       --blue-tint: #F1F7FC;
-      --blue-tint2: #E6F0FA;
+      --blue-tint2: #E5EFF9;
       --blue-line: #CBE0F0;
       --bg: #F5F8FC;
       --surface: #FFFFFF;
-      --ink: #172333;
-      --muted: #5A6D82;
+      --ink: #142030;
+      --muted: #586B80;
       --danger: #C93B3B;
       --danger-bg: #FEF2F2;
       --danger-line: #FAD1D1;
       --ok: #0E7C5B;
       --ok-bg: #ECFDF5;
-      --shadow: 0 8px 28px rgba(18, 78, 140, 0.08);
-      --r: 16px;
+      --shadow: 0 12px 32px rgba(18, 78, 140, 0.10);
+      --r: 18px;
       --r-sm: 12px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
-      background: var(--bg);
-      color: var(--ink);
+      background: var(--bg); color: var(--ink);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      line-height: 1.5;
-      overflow-x: hidden;
+      line-height: 1.5; overflow-x: hidden;
     }
     button, input, select { font-family: inherit; }
 
+    /* Header */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,0.94);
+      background: rgba(255,255,255,0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--blue-line);
     }
     .topbar-inner {
-      max-width: 980px; margin: 0 auto;
-      padding: 12px 18px;
+      max-width: 980px; margin: 0 auto; padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--blue-dark); }
     .brand img { height: 28px; width: auto; display: block; }
     .brand-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
     .demo-badge {
-      font-size: 11px; font-weight: 700;
-      color: var(--blue-main); background: var(--blue-tint);
-      border: 1px solid var(--blue-line);
+      font-size: 11px; font-weight: 700; color: var(--blue-main);
+      background: var(--blue-tint); border: 1px solid var(--blue-line);
       padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     }
     .top-cta {
-      border: 0; cursor: pointer;
-      background: var(--blue-dark); color: #fff;
-      font-size: 13px; font-weight: 700;
-      padding: 9px 14px; border-radius: 10px;
-      white-space: nowrap; transition: background .15s;
+      border: 0; cursor: pointer; background: var(--blue-dark); color: #fff;
+      font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 10px;
+      white-space: nowrap;
     }
     .top-cta:hover { background: var(--blue-main); }
 
-    .dtabs {
-      max-width: 980px; margin: 0 auto;
-      padding: 0 18px;
-      display: flex; gap: 6px;
-    }
+    .dtabs { max-width: 980px; margin: 0 auto; padding: 0 18px; display: flex; gap: 6px; }
     .dtab {
       border: 0; background: transparent; cursor: pointer;
       padding: 12px 16px; font-size: 14px; font-weight: 700;
-      color: var(--muted); position: relative; transition: color .15s;
+      color: var(--muted); position: relative;
     }
     .dtab.active { color: var(--blue-dark); }
     .dtab.active::after {
@@ -88,53 +79,124 @@
       height: 3px; border-radius: 3px 3px 0 0; background: var(--blue-main);
     }
 
-    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 18px 96px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 18px 18px 98px; }
     .panel { display: none; animation: fadeIn .2s ease; }
     .panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    .hero {
-      background: linear-gradient(135deg, #124E8C 0%, #1E6FB8 68%, #2E8FCC 100%);
-      color: #fff; border-radius: 20px;
-      padding: 26px 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; align-items: center;
+    /* Landing Hero (High Conversion) */
+    .l-hero {
+      background: linear-gradient(140deg, #0D3C6E 0%, #165DA3 58%, #2986C4 100%);
+      color: #fff; border-radius: 22px; padding: 34px 28px;
+      box-shadow: var(--shadow); margin-bottom: 18px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: center;
     }
-    .hero-k {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      letter-spacing: 0.03em; background: rgba(255,255,255,0.16);
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    .hero-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 700;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22);
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
     }
-    .hero h1 {
-      margin: 0 0 8px; font-size: 24px; line-height: 1.32;
-      font-weight: 800; letter-spacing: -0.025em;
+    .l-hero h1 {
+      margin: 0 0 11px; font-size: 29px; line-height: 1.28;
+      font-weight: 800; letter-spacing: -0.03em;
     }
-    .hero p { margin: 0; font-size: 13.8px; color: rgba(255,255,255,0.9); line-height: 1.6; }
-    .hero-trust { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .trust-pill {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 12px; padding: 10px 13px;
-      font-size: 13px; font-weight: 700;
+    .l-hero h1 em { font-style: normal; color: #8CD6FA; }
+    .l-hero p {
+      margin: 0 0 18px; font-size: 14.5px; line-height: 1.62;
+      color: rgba(255,255,255,0.9);
     }
-    .trust-pill span { display: block; font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.82); margin-top: 2px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-white {
+      border: 0; cursor: pointer; background: #fff; color: var(--blue-dark);
+      font-size: 15px; font-weight: 800; padding: 14px 22px; border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .btn-outline-w {
+      border: 1.5px solid rgba(255,255,255,0.45); cursor: pointer;
+      background: rgba(255,255,255,0.08); color: #fff;
+      font-size: 14px; font-weight: 700; padding: 13px 18px; border-radius: 12px;
+    }
+    .hero-micro {
+      margin-top: 10px; font-size: 12px; color: rgba(255,255,255,0.8);
+    }
+    .hero-preview {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 16px; padding: 16px;
+      display: grid; gap: 9px;
+    }
+    .hp-head { font-size: 11px; font-weight: 700; color: #BCE5FB; letter-spacing: 0.03em; }
+    .hp-card {
+      background: #fff; color: var(--ink); border-radius: 12px; padding: 11px 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .hp-card .t { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .hp-card .v { font-size: 15px; font-weight: 800; color: var(--blue-dark); margin-top: 1px; }
+    .hp-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: var(--ok-bg); color: var(--ok); white-space: nowrap;
+    }
+    .hp-badge.warn { background: var(--danger-bg); color: var(--danger); }
 
-    .value-strip {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px;
+    /* Trust Strip */
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;
     }
-    .vpill {
+    .t-item {
       background: #fff; border: 1px solid var(--blue-line);
-      border-radius: 12px; padding: 10px 8px; text-align: center;
-      font-size: 12px; font-weight: 800; color: var(--blue-dark);
+      border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px;
     }
-    .vpill span { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .t-ico {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--blue-tint); color: var(--blue-main);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .t-item strong { display: block; font-size: 13px; color: var(--blue-dark); }
+    .t-item span { display: block; font-size: 11.5px; color: var(--muted); }
 
+    /* Section Headings */
+    .sec-head { margin: 22px 0 12px; }
+    .sec-k { font-size: 11.5px; font-weight: 800; color: var(--blue-main); letter-spacing: 0.04em; }
+    .sec-head h2 { margin: 3px 0 4px; font-size: 21px; font-weight: 800; color: var(--blue-dark); letter-spacing: -0.025em; }
+    .sec-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Preview Trio */
+    .preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .pv-card {
+      background: #fff; border: 1px solid var(--blue-line);
+      border-radius: 16px; padding: 16px; cursor: pointer;
+      transition: transform .15s, border-color .15s;
+    }
+    .pv-card:hover { transform: translateY(-2px); border-color: var(--blue-main); }
+    .pv-tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px;
+      background: var(--blue-tint); color: var(--blue-main); margin-bottom: 8px;
+    }
+    .pv-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--blue-dark); }
+    .pv-card p { margin: 0 0 10px; font-size: 12.8px; color: var(--muted); line-height: 1.5; }
+    .pv-mini {
+      background: var(--blue-tint); border-radius: 10px; padding: 9px 11px;
+      font-size: 12.5px; font-weight: 700; color: var(--blue-dark);
+    }
+
+    /* Before / After Contrast */
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .ba-box { border-radius: 16px; padding: 18px; border: 1px solid var(--blue-line); background: #fff; }
+    .ba-box.bad { background: var(--danger-bg); border-color: var(--danger-line); }
+    .ba-box.good { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+    .ba-box h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 800; }
+    .ba-box.bad h3 { color: #991B1B; }
+    .ba-box ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 13px; }
+    .ba-box.bad li::before { content: "✕ "; color: var(--danger); font-weight: 800; }
+    .ba-box.good li::before { content: "✓ "; color: #8CD6FA; font-weight: 800; }
+
+    /* Cards & Grid */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--blue-line);
-      border-radius: var(--r);
-      padding: 20px;
+      background: var(--surface); border: 1px solid var(--blue-line);
+      border-radius: var(--r); padding: 20px;
       box-shadow: 0 4px 16px rgba(18, 78, 140, 0.04);
       margin-bottom: 16px;
     }
@@ -173,7 +235,6 @@
       color: var(--blue-dark); font-size: 13px; font-weight: 700;
       padding: 9px 14px; border-radius: 10px; cursor: pointer;
     }
-    .btn-ghost:hover { background: var(--blue-tint2); }
 
     .result-box {
       display: none; margin-top: 16px;
@@ -193,59 +254,44 @@
     .score-circle strong { font-size: 24px; color: var(--blue-dark); line-height: 1; }
     .score-circle span { font-size: 10px; font-weight: 700; color: var(--muted); }
     .res-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .res-list li {
-      background: #fff; border: 1px solid var(--blue-line);
-      border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
-    }
+    .res-list li { background: #fff; border: 1px solid var(--blue-line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
 
-    .prog-wrap {
-      background: var(--blue-tint); border: 1px solid var(--blue-line);
-      border-radius: 12px; padding: 13px 15px; margin-bottom: 16px;
+    /* Bottom Hook CTA on Home */
+    .final-cta {
+      background: linear-gradient(135deg, #124E8C 0%, #1E6FB8 100%);
+      color: #fff; border-radius: 18px; padding: 24px;
+      text-align: center; box-shadow: var(--shadow);
     }
+    .final-cta h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+    .final-cta p { margin: 0 0 16px; font-size: 13.5px; color: rgba(255,255,255,0.88); }
+
+    /* Guides / Waste / Analytics / Pricing */
+    .prog-wrap { background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 12px; padding: 13px 15px; margin-bottom: 16px; }
     .prog-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--blue-dark); margin-bottom: 7px; }
     .prog-track { height: 9px; background: #DCEAF6; border-radius: 999px; overflow: hidden; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue-main), var(--blue-sky)); border-radius: 999px; transition: width .25s ease; }
 
-    .guide-item {
-      border: 1px solid var(--blue-line); border-radius: 14px;
-      padding: 16px; background: #fff; margin-bottom: 12px;
-    }
+    .guide-item { border: 1px solid var(--blue-line); border-radius: 14px; padding: 16px; background: #fff; margin-bottom: 12px; }
     .guide-item.done { background: var(--ok-bg); border-color: #9EE2CC; }
     .guide-top { display: flex; align-items: flex-start; gap: 11px; }
     .guide-check { width: 22px; height: 22px; accent-color: var(--blue-main); margin-top: 2px; cursor: pointer; flex-shrink: 0; }
     .guide-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); }
     .guide-meta { font-size: 12px; color: var(--blue-main); font-weight: 700; margin-top: 2px; }
-    .copy-box {
-      margin: 12px 0 10px 33px;
-      background: var(--blue-tint); border: 1px dashed var(--blue-line);
-      border-radius: 10px; padding: 11px 13px;
-      font-size: 13px; color: var(--ink); white-space: pre-line;
-    }
-    .guide-actions { margin-left: 33px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .copy-box { margin: 12px 0 10px 33px; background: var(--blue-tint); border: 1px dashed var(--blue-line); border-radius: 10px; padding: 11px 13px; font-size: 13px; white-space: pre-line; }
+    .guide-actions { margin-left: 33px; display: flex; gap: 8px; }
 
-    .waste-card {
-      background: var(--danger-bg); border: 1px solid var(--danger-line);
-      border-radius: 14px; padding: 14px;
-    }
-    .waste-tag {
-      display: inline-block; font-size: 11px; font-weight: 800;
-      color: var(--danger); background: #fff; border: 1px solid var(--danger-line);
-      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
-    }
+    .waste-card { background: var(--danger-bg); border: 1px solid var(--danger-line); border-radius: 14px; padding: 14px; }
+    .waste-tag { display: inline-block; font-size: 11px; font-weight: 800; color: var(--danger); background: #fff; border: 1px solid var(--danger-line); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
     .waste-card h4 { margin: 0 0 4px; font-size: 14px; color: #7F1D1D; }
     .waste-card p { margin: 0; font-size: 12.5px; color: #7F1D1D; line-height: 1.5; }
 
-    .kpi {
-      background: var(--blue-tint); border: 1px solid var(--blue-line);
-      border-radius: 14px; padding: 14px;
-    }
+    .kpi { background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 14px; padding: 14px; }
     .kpi-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .kpi-val { font-size: 21px; font-weight: 800; color: var(--blue-dark); margin: 4px 0 2px; letter-spacing: -0.02em; }
+    .kpi-val { font-size: 21px; font-weight: 800; color: var(--blue-dark); margin: 4px 0 2px; }
     .kpi-diff { font-size: 12px; font-weight: 700; color: var(--ok); }
     .kpi-diff.blue { color: var(--blue-main); }
 
     .bar-row { margin-bottom: 14px; }
-    .bar-row:last-child { margin-bottom: 0; }
     .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 8px; }
     .bar-note { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
     .bar-pair { display: grid; gap: 5px; }
@@ -257,70 +303,41 @@
 
     .comp-list { display: grid; gap: 10px; }
     .comp-card {
-      border: 1px solid var(--blue-line); border-radius: 13px;
-      padding: 13px 15px; background: #fff;
-      display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr; gap: 10px; align-items: center;
-      font-size: 13px;
+      border: 1px solid var(--blue-line); border-radius: 13px; padding: 13px 15px; background: #fff;
+      display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr; gap: 10px; align-items: center; font-size: 13px;
     }
     .comp-card.mine { background: var(--blue-tint); border: 1.8px solid var(--blue-main); }
     .comp-name { font-weight: 800; color: var(--blue-dark); }
-    .comp-sub { font-size: 11.5px; color: var(--muted); font-weight: 500; display: block; margin-top: 1px; }
-    .comp-pill {
-      display: inline-block; font-size: 11.5px; font-weight: 700;
-      padding: 3px 8px; border-radius: 999px; background: var(--blue-tint2); color: var(--blue-dark);
-    }
+    .comp-sub { font-size: 11.5px; color: var(--muted); display: block; margin-top: 1px; }
+    .comp-pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--blue-tint2); color: var(--blue-dark); }
 
     .upsell {
-      background: var(--blue-dark); color: #fff;
-      border-radius: 16px; padding: 20px;
+      background: var(--blue-dark); color: #fff; border-radius: 16px; padding: 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
     .upsell h3 { margin: 0 0 4px; font-size: 17px; }
     .upsell p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.84); }
-    .upsell button {
-      border: 0; background: #fff; color: var(--blue-dark);
-      font-size: 14px; font-weight: 800; padding: 12px 18px; border-radius: 11px; cursor: pointer;
-    }
+    .upsell button { border: 0; background: #fff; color: var(--blue-dark); font-size: 14px; font-weight: 800; padding: 12px 18px; border-radius: 11px; cursor: pointer; }
 
-    .plan {
-      border: 1px solid var(--blue-line); border-radius: 16px;
-      padding: 22px; background: #fff; display: flex; flex-direction: column;
-    }
-    .plan.featured {
-      border: 2px solid var(--blue-dark);
-      background: linear-gradient(180deg, #F4F9FE 0%, #FFFFFF 50%);
-    }
-    .plan-badge {
-      display: inline-block; align-self: flex-start;
-      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: var(--blue-tint); color: var(--blue-main); margin-bottom: 8px;
-    }
+    .plan { border: 1px solid var(--blue-line); border-radius: 16px; padding: 22px; background: #fff; display: flex; flex-direction: column; }
+    .plan.featured { border: 2px solid var(--blue-dark); background: linear-gradient(180deg, #F4F9FE 0%, #FFFFFF 50%); }
+    .plan-badge { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--blue-tint); color: var(--blue-main); margin-bottom: 8px; }
     .plan.featured .plan-badge { background: var(--blue-dark); color: #fff; }
     .plan h3 { margin: 0; font-size: 18px; color: var(--blue-dark); }
-    .plan-price { font-size: 28px; font-weight: 800; color: var(--ink); margin: 8px 0 4px; letter-spacing: -0.02em; }
+    .plan-price { font-size: 28px; font-weight: 800; color: var(--ink); margin: 8px 0 4px; }
     .plan-price small { font-size: 13.5px; font-weight: 600; color: var(--muted); }
     .plan-note { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .plan ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; font-size: 13.5px; flex: 1; }
     .plan ul li::before { content: "✓ "; color: var(--blue-main); font-weight: 800; }
 
-    details.faq {
-      border: 1px solid var(--blue-line); border-radius: 12px;
-      padding: 13px 15px; background: #fff; margin-bottom: 9px;
-    }
-    details.faq summary {
-      font-size: 14px; font-weight: 700; color: var(--blue-dark);
-      cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px;
-    }
+    details.faq { border: 1px solid var(--blue-line); border-radius: 12px; padding: 13px 15px; background: #fff; margin-bottom: 9px; }
+    details.faq summary { font-size: 14px; font-weight: 700; color: var(--blue-dark); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after { content: "+"; font-size: 17px; color: var(--blue-main); }
     details.faq[open] summary::after { content: "−"; }
     details.faq p { margin: 9px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
-    .sample-note {
-      font-size: 11.5px; color: var(--muted);
-      background: var(--blue-tint); border: 1px solid var(--blue-line);
-      border-radius: 10px; padding: 8px 12px; margin-bottom: 14px;
-    }
+    .sample-note { font-size: 11.5px; color: var(--muted); background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; }
 
     .btabs {
       display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -332,40 +349,27 @@
     .btab {
       border: 0; background: transparent; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
-      padding: 6px 4px; border-radius: 10px;
-      font-size: 11px; font-weight: 700; color: var(--muted);
+      padding: 6px 4px; border-radius: 10px; font-size: 11px; font-weight: 700; color: var(--muted);
     }
     .btab .ico { font-size: 17px; line-height: 1; }
     .btab.active { color: var(--blue-dark); background: var(--blue-tint); }
 
-    .modal-bg {
-      display: none; position: fixed; inset: 0; z-index: 80;
-      background: rgba(7, 18, 31, 0.5); padding: 18px;
-      align-items: center; justify-content: center;
-    }
+    .modal-bg { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(7,18,31,0.5); padding: 18px; align-items: center; justify-content: center; }
     .modal-bg.show { display: flex; }
-    .modal {
-      width: 100%; max-width: 420px; background: #fff;
-      border-radius: 18px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.22);
-    }
+    .modal { width: 100%; max-width: 420px; background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.22); }
     .modal h3 { margin: 0 0 6px; font-size: 18px; color: var(--blue-dark); }
     .modal p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
     .toast {
       position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%) translateY(14px);
-      background: var(--blue-dark); color: #fff;
-      padding: 10px 16px; border-radius: 999px;
-      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none;
-      transition: all .2s ease; z-index: 90; white-space: nowrap;
+      background: var(--blue-dark); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 90; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; padding: 22px 18px; }
-      .hero h1 { font-size: 21px; }
-      .hero-trust { grid-template-columns: 1fr 1fr; }
-      .value-strip { grid-template-columns: repeat(2, 1fr); }
-      .value-strip .vpill:last-child { grid-column: span 2; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .l-hero { grid-template-columns: 1fr; padding: 24px 18px; }
+      .l-hero h1 { font-size: 23px; }
+      .trust-strip, .preview-grid, .ba-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: 1fr 1fr; }
       .comp-card { grid-template-columns: 1fr 1fr; gap: 6px; }
       .dtabs { display: none; }
@@ -379,49 +383,120 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#home" onclick="goTab('diagnose'); return false;">
+      <a class="brand" href="#home" onclick="goTab('home'); return false;">
         <img src="assets/logo.png" alt="벨류엑스 로고" />
         <span class="brand-name">벨류엑스</span>
         <span class="demo-badge">예시 시연 앱</span>
       </a>
-      <button class="top-cta" onclick="openConsult('직접 실행 전환 (Track 2)')">직접 실행 상담</button>
+      <button class="top-cta" onclick="openConsult('올인원 구독 (월 4.9만 원)')">시작 문의</button>
     </div>
     <nav class="dtabs" aria-label="주요 메뉴">
-      <button class="dtab active" data-tab="diagnose" onclick="goTab('diagnose')">1. 5분 진단</button>
-      <button class="dtab" data-tab="package" onclick="goTab('package')">2. 이달의 패키지</button>
-      <button class="dtab" data-tab="analytics" onclick="goTab('analytics')">3. 경쟁사·전월 비교</button>
-      <button class="dtab" data-tab="pricing" onclick="goTab('pricing')">4. 요금제 (월 4.9만)</button>
+      <button class="dtab active" data-tab="home" onclick="goTab('home')">홈 · 무료 진단</button>
+      <button class="dtab" data-tab="package" onclick="goTab('package')">이달의 패키지</button>
+      <button class="dtab" data-tab="analytics" onclick="goTab('analytics')">경쟁사 · 전월 비교</button>
+      <button class="dtab" data-tab="pricing" onclick="goTab('pricing')">요금제 (월 4.9만)</button>
     </nav>
   </header>
 
   <main class="wrap">
-    <!-- TAB 1: DIAGNOSE -->
-    <section class="panel active" id="tab-diagnose">
-      <div class="hero">
+    <!-- TAB 1: HIGH-CONVERSION HOME LANDING -->
+    <section class="panel active" id="tab-home">
+      <div class="l-hero">
         <div>
-          <span class="hero-k">월 4.9만 원 단일 올인원 · 계정 연동 0%</span>
-          <h1>조언 3줄이 아니라,<br/>바로 올릴 완성본과 비교분석까지</h1>
-          <p>월 4.9만 원 하나로 ① 매장 진단 ② 사기방지·견적 판독 ③ 우리 동네 경쟁사 분석 ④ 완성본 월 1회 배달 ⑤ 저번 달 대비 이번 달 성과 비교까지 전부 받아보세요.</p>
+          <span class="hero-tag">식당 사장님 전용 · 비밀번호 필요 없음</span>
+          <h1>대행사에 큰돈 쓰기 전에,<br/><em>월 4.9만 원</em>으로<br/>돈 새는 곳부터 막으세요.</h1>
+          <p>사기 방지 팁, 우리 동네 가게 비교, 바로 올릴 글 배달(월 1회), 저번 달 대비 이번 달 변화까지.<br/>밑져야 본전, 먼저 결과물부터 구경해 보세요.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-white" onclick="scrollToDiag()">내 가게 무료 진단해보기 →</button>
+            <button type="button" class="btn-outline-w" onclick="goTab('analytics')">실제 리포트 예시 보기</button>
+          </div>
+          <div class="hero-micro">✓ 카드 등록 없음 · ✓ 비밀번호 입력 없음 · ✓ 위약금 없이 언제든 해지</div>
         </div>
-        <div class="hero-trust">
-          <div class="trust-pill">월 4.9만 원 단일가<span>복잡한 요금 등급 없음</span></div>
-          <div class="trust-pill">월 1회 정기 배달<span>봇 차단·약관 리스크 0%</span></div>
+        <div class="hero-preview" aria-label="이번 달 샘플 요약">
+          <div class="hp-head">매월 받는 리포트 예시 미리보기</div>
+          <div class="hp-card">
+            <div><div class="t">낭비 광고비 차단</div><div class="v">월 34만 원 절감</div></div>
+            <span class="hp-badge warn">주의 키워드 OFF</span>
+          </div>
+          <div class="hp-card">
+            <div><div class="t">저번 달 대비 유입</div><div class="v">2,058 → 2,840회</div></div>
+            <span class="hp-badge">+38% 상승</span>
+          </div>
+          <div class="hp-card">
+            <div><div class="t">경쟁사 신규 변동</div><div class="v">도보 3분 매장 할인</div></div>
+            <span class="hp-badge">대응 원고 포함</span>
+          </div>
         </div>
       </div>
 
-      <div class="value-strip">
-        <div class="vpill">① 매장 진단<span>낭비 위험도 체크</span></div>
-        <div class="vpill">② 사기방지 팁<span>호구 견적 판독</span></div>
-        <div class="vpill">③ 경쟁사 분석<span>반경 1km 비교</span></div>
-        <div class="vpill">④ 완성본 배달<span>월 1회 복붙 원고</span></div>
-        <div class="vpill">⑤ 전월 대비 비교<span>이번 달 변화 추적</span></div>
+      <div class="trust-strip">
+        <div class="t-item">
+          <div class="t-ico">🔒</div>
+          <div><strong>비밀번호 안 줘도 돼요</strong><span>계정 막힐 걱정 없어요</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-ico">📦</div>
+          <div><strong>말만 말고 완성 글 배달</strong><span>월 1회 복사해서 올리면 끝</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-ico">💸</div>
+          <div><strong>요금제 딱 하나예요</strong><span>복잡한 선택 없이 월 4.9만 원</span></div>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="sec-head">
+        <div class="sec-k">미리 보기</div>
+        <h2>월 4.9만 원에 이거 다 받아요</h2>
+        <p>카드를 눌러 실제로 어떤 자료가 오는지 바로 구경해 보세요.</p>
+      </div>
+      <div class="preview-grid">
+        <div class="pv-card" onclick="goTab('package')">
+          <span class="pv-tag">매달 1번 배달</span>
+          <h3>바로 올리는 글</h3>
+          <p>네이버 소식·인스타 글·해시태그까지 복사해서 바로 올리면 끝이에요.</p>
+          <div class="pv-mini">예시 글 3개 보기 →</div>
+        </div>
+        <div class="pv-card" onclick="goTab('package')">
+          <span class="pv-tag">계약 전 확인</span>
+          <h3>사기 막는 체크</h3>
+          <p>영업 전화 왔을 때 비싸게 속지 않도록 꼭 볼 3가지를 알려드려요.</p>
+          <div class="pv-mini">체크 3가지 보기 →</div>
+        </div>
+        <div class="pv-card" onclick="goTab('analytics')">
+          <span class="pv-tag">숫자로 비교</span>
+          <h3>주변 가게 · 지난달 비교</h3>
+          <p>우리 동네 가게들과 저번 달 대비 이번 달 변화를 쉽게 보여드려요.</p>
+          <div class="pv-mini">비교 화면 보기 →</div>
+        </div>
+      </div>
+
+      <div class="ba-grid">
+        <div class="ba-box bad">
+          <h3>일반 대행사 · 혼자 운영할 때</h3>
+          <ul>
+            <li>월 50~150만 원, 장기 위약금 계약 부담</li>
+            <li>광고비랑 대행비가 섞여 어디로 새는지 모름</li>
+            <li>주변 경쟁사가 뭘 시작했는지 놓침</li>
+            <li>결국 바빠서 홍보를 몇 달째 방치함</li>
+          </ul>
+        </div>
+        <div class="ba-box good">
+          <h3>벨류엑스 월 4.9만 원 올인원</h3>
+          <ul>
+            <li>커피 한 달 값보다 가벼운 <strong>단일가 4.9만 원</strong></li>
+            <li>대행사 영업 연락 와도 호구 견적 바로 차단</li>
+            <li>월 1회 완성본 + 경쟁사 변화 + 전월 비교 수령</li>
+            <li>진짜 시간 없을 때만 직접 실행으로 선택 전환</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive 5-min Diagnosis Section -->
+      <div class="card" id="diagSection">
         <div class="card-head">
           <div>
-            <h2 class="card-title">5분 매장 마케팅 진단 (예시 체험)</h2>
-            <p class="card-sub">입력하신 조건에 맞춰 즉시 예시 진단 점수와 우선 실행 과제를 계산합니다.</p>
+            <h2 class="card-title">먼저 무료로 5분 진단부터 해 보세요 (예시 체험)</h2>
+            <p class="card-sub">가입·결제 없이 입력 즉시 우리 가게 예상 진단 점수와 우선 과제를 보여 드립니다.</p>
           </div>
         </div>
 
@@ -465,7 +540,7 @@
           </div>
 
           <div class="field">
-            <label>가장 답답한 고민 (중복 선택)</label>
+            <label>가장 답답한 고민 (중복 선택 · 선택 사항)</label>
             <div class="chips" id="painChips">
               <button type="button" class="chip" data-val="플레이스 노출 저조">플레이스 노출 저조</button>
               <button type="button" class="chip" data-val="광고비 대비 손님 부족">광고비 대비 손님 부족</button>
@@ -474,13 +549,13 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-primary">진단 결과 바로 보기 →</button>
+          <button type="submit" class="btn-primary">우리 가게 무료 진단 결과 보기 →</button>
         </form>
 
         <div class="result-box" id="resultBox">
           <div class="score-row">
             <div class="score-circle">
-              <strong id="resScore">58</strong>
+              <strong id="resScore">70</strong>
               <span>/ 100점</span>
             </div>
             <div>
@@ -495,9 +570,15 @@
           </div>
         </div>
       </div>
+
+      <div class="final-cta">
+        <h3>밑져야 본전, 한 달만 써 보고 숫자로 판단하세요.</h3>
+        <p>월 4.9만 원 · 위약금 없음 · 계정 비밀번호 불필요 · 마음에 안 들면 바로 해지</p>
+        <button type="button" class="btn-white" onclick="openConsult('올인원 단일 구독 (월 4.9만 원)')">월 4.9만 원 올인원 시작 문의 →</button>
+      </div>
     </section>
 
-    <!-- TAB 2: MONTHLY PACKAGE (DELIVERABLES + FRAUD SHIELD) -->
+    <!-- TAB 2: MONTHLY PACKAGE -->
     <section class="panel" id="tab-package">
       <div class="sample-note">예시 시연용 <b>월 1회 정기 배달 패키지</b>입니다. 실제 구독 시에는 매장 설문·상권·경쟁사 분석을 반영해 매월 새로 발송됩니다.</div>
 
@@ -547,11 +628,10 @@
       </div>
     </section>
 
-    <!-- TAB 3: COMPETITOR + MONTH-OVER-MONTH COMPARISON -->
+    <!-- TAB 3: COMPETITOR + MoM COMPARISON -->
     <section class="panel" id="tab-analytics">
       <div class="sample-note">아래 수치는 이해를 돕기 위한 <b>예시 샘플 매장 데이터</b>이며, 실제 리포트는 매장·반경 1km 경쟁사 데이터 기준으로 매월 작성됩니다.</div>
 
-      <!-- MoM Comparison -->
       <div class="card">
         <div class="card-head">
           <div>
@@ -561,26 +641,10 @@
         </div>
 
         <div class="grid-4" style="margin-bottom:18px;">
-          <div class="kpi">
-            <div class="kpi-lbl">플레이스 유입</div>
-            <div class="kpi-val">2,840회</div>
-            <div class="kpi-diff">▲ 38% (전월 2,058)</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">예약 · 문의</div>
-            <div class="kpi-val">47건</div>
-            <div class="kpi-diff">▲ 42% (전월 33)</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">절감 광고비</div>
-            <div class="kpi-val">34만 원</div>
-            <div class="kpi-diff blue">전월 대비 낭비 차단</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">월 구독료</div>
-            <div class="kpi-val">4.9만 원</div>
-            <div class="kpi-diff blue">올인원 단일가</div>
-          </div>
+          <div class="kpi"><div class="kpi-lbl">플레이스 유입</div><div class="kpi-val">2,840회</div><div class="kpi-diff">▲ 38% (전월 2,058)</div></div>
+          <div class="kpi"><div class="kpi-lbl">예약 · 문의</div><div class="kpi-val">47건</div><div class="kpi-diff">▲ 42% (전월 33)</div></div>
+          <div class="kpi"><div class="kpi-lbl">절감 광고비</div><div class="kpi-val">34만 원</div><div class="kpi-diff blue">전월 대비 낭비 차단</div></div>
+          <div class="kpi"><div class="kpi-lbl">월 구독료</div><div class="kpi-val">4.9만 원</div><div class="kpi-diff blue">올인원 단일가</div></div>
         </div>
 
         <div class="bar-legend">
@@ -590,69 +654,55 @@
 
         <div class="bar-row">
           <div class="bar-head"><span>플레이스 유입</span><span>2,058 → 2,840회 (+38%)</span></div>
-          <div class="bar-pair">
-            <div class="bar-track"><div class="bar-prev" style="width:62%;"></div></div>
-            <div class="bar-track"><div class="bar-curr" style="width:86%;"></div></div>
-          </div>
+          <div class="bar-pair"><div class="bar-track"><div class="bar-prev" style="width:62%;"></div></div><div class="bar-track"><div class="bar-curr" style="width:86%;"></div></div></div>
           <div class="bar-note">요약: 대표 키워드 교체 후 역세권 검색 유입이 가장 크게 상승했어요.</div>
         </div>
         <div class="bar-row">
           <div class="bar-head"><span>지도 저장수</span><span>124 → 188건 (+52%)</span></div>
-          <div class="bar-pair">
-            <div class="bar-track"><div class="bar-prev" style="width:52%;"></div></div>
-            <div class="bar-track"><div class="bar-curr" style="width:79%;"></div></div>
-          </div>
+          <div class="bar-pair"><div class="bar-track"><div class="bar-prev" style="width:52%;"></div></div><div class="bar-track"><div class="bar-curr" style="width:79%;"></div></div></div>
           <div class="bar-note">요약: 새소식·대표 메뉴 문구 정리 후 재확인 고객이 늘었어요.</div>
         </div>
         <div class="bar-row">
           <div class="bar-head"><span>예약 · 전화 문의</span><span>33 → 47건 (+42%)</span></div>
-          <div class="bar-pair">
-            <div class="bar-track"><div class="bar-prev" style="width:48%;"></div></div>
-            <div class="bar-track"><div class="bar-curr" style="width:69%;"></div></div>
-          </div>
+          <div class="bar-pair"><div class="bar-track"><div class="bar-prev" style="width:48%;"></div></div><div class="bar-track"><div class="bar-curr" style="width:69%;"></div></div></div>
         </div>
         <div class="bar-row">
-          <div class="bar-head"><span>광고 클릭률 (CTR)</span><span>1.8% → 2.9% (+1.1%p)</span></div>
-          <div class="bar-pair">
-            <div class="bar-track"><div class="bar-prev" style="width:45%;"></div></div>
-            <div class="bar-track"><div class="bar-curr" style="width:72%;"></div></div>
-          </div>
+          <div class="bar-head"><span>광고 눌러본 비율</span><span>1.8% → 2.9% (+1.1%p)</span></div>
+          <div class="bar-pair"><div class="bar-track"><div class="bar-prev" style="width:45%;"></div></div><div class="bar-track"><div class="bar-curr" style="width:72%;"></div></div></div>
         </div>
       </div>
 
-      <!-- Competitor Radar -->
       <div class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">우리 동네 경쟁사 비교 분석 (반경 1km 예시)</h2>
-            <p class="card-sub">주변 주요 매장 3곳과 비교해 우리가 바로 치고 올라갈 빈틈을 찾습니다.</p>
+            <h2 class="card-title">우리 동네 가게 비교 (예시)</h2>
+            <p class="card-sub">주변 가게 3곳과 비교해 우리가 먼저 챙길 곳을 찾아드려요.</p>
           </div>
         </div>
-
         <div class="comp-list">
           <div class="comp-card mine">
-            <div><span class="comp-name">우리 매장 (한결식당)</span><span class="comp-sub">분석 기준 매장</span></div>
-            <div><span class="comp-pill">새소식 월 2회</span></div>
+            <div><span class="comp-name">우리 가게 (한결식당)</span><span class="comp-sub">내 매장</span></div>
+            <div><span class="comp-pill">소식 월 2회</span></div>
             <div>리뷰 <strong>+28건</strong></div>
-            <div>빈틈: 평일 저녁 예약 유도 문구 보강</div>
+            <div>추천: 평일 저녁 예약 안내 추가</div>
           </div>
           <div class="comp-card">
-            <div><span class="comp-name">경쟁 매장 A</span><span class="comp-sub">도보 3분 · 동일 업종</span></div>
-            <div>새소식 월 4회</div>
+            <div><span class="comp-name">주변 가게 A</span><span class="comp-sub">도보 3분 · 같은 업종</span></div>
+            <div>소식 월 4회</div>
             <div>리뷰 <strong>+41건</strong></div>
-            <div>변동: 주중 단체 할인 이벤트 시작</div>
+            <div>변동: 주중 단체 할인 시작</div>
           </div>
           <div class="comp-card">
-            <div><span class="comp-name">경쟁 매장 B</span><span class="comp-sub">도보 6분 · 유사 객단가</span></div>
-            <div>새소식 월 1회</div>
+            <div><span class="comp-name">주변 가게 B</span><span class="comp-sub">도보 6분 · 비슷한 가격대</span></div>
+            <div>소식 월 1회</div>
             <div>리뷰 <strong>+19건</strong></div>
-            <div>강점: 대표 메뉴 사진 통일감 높음</div>
+            <div>강점: 대표 메뉴 사진이 깔끔함</div>
           </div>
           <div class="comp-card">
-            <div><span class="comp-name">경쟁 매장 C</span><span class="comp-sub">도보 8분 · 역세권</span></div>
-            <div>새소식 중단</div>
+            <div><span class="comp-name">주변 가게 C</span><span class="comp-sub">도보 8분 · 역 근처</span></div>
+            <div>소식 중단</div>
             <div>리뷰 <strong>+12건</strong></div>
-            <div>기회: 최근 홍보 공백 · 선점 가능</div>
+            <div>기회: 최근 홍보가 비어 있음</div>
           </div>
         </div>
       </div>
@@ -666,7 +716,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: PRICING (SINGLE 4.9 ALL-IN-ONE + UPSELL) -->
+    <!-- TAB 4: PRICING -->
     <section class="panel" id="tab-pricing">
       <div class="card">
         <div class="card-head">
@@ -678,40 +728,38 @@
 
         <div class="grid-2">
           <div class="plan featured">
-            <span class="plan-badge">TRACK 1 · 단일 올인원 구독</span>
+            <span class="plan-badge">매달 받아보기 · 추천</span>
             <h3>벨류엑스 올인원</h3>
-            <div class="plan-price">월 4.9만 <small>원 (월 1회 정기 배달)</small></div>
-            <div class="plan-note">복잡한 등급 없이 5가지 핵심 혜택을 전부 포함</div>
+            <div class="plan-price">월 4.9만 <small>원 (월 1회 배달)</small></div>
+            <div class="plan-note">요금제 딱 하나! 아래 5가지가 전부 들어있어요</div>
             <ul>
-              <li>매장 마케팅 진단 & 광고비 낭비 체크</li>
-              <li>사기 방지 팁 & 대행사 호구 견적 판독 가이드</li>
-              <li>우리 동네 경쟁사 비교 분석 (반경 1km)</li>
-              <li>바로 올리는 완성본 배달 (월 1회 정기 발송)</li>
-              <li>저번 달 대비 이번 달 성과 비교 리포트</li>
+              <li>우리 가게 진단 & 돈 새는 곳 체크</li>
+              <li>사기 방지 팁 & 비싼 견적 확인법</li>
+              <li>우리 동네 주변 가게 비교</li>
+              <li>복사해서 바로 올리는 글 배달 (월 1회)</li>
+              <li>저번 달 vs 이번 달 변화 비교</li>
             </ul>
-            <button class="btn-primary" onclick="openConsult('올인원 단일 구독 (월 4.9만 원)')">월 4.9만 원 시작 문의</button>
+            <button class="btn-primary" onclick="openConsult('매달 받아보기 (월 4.9만 원)')">월 4.9만 원 시작 문의</button>
           </div>
 
           <div class="plan">
-            <span class="plan-badge">TRACK 2 · 선택형 업셀</span>
-            <h3>직접 실행 전환</h3>
+            <span class="plan-badge">직접 맡기기 · 선택</span>
+            <h3>직접 실행 맡기기</h3>
             <div class="plan-price">별도 견적</div>
-            <div class="plan-note">영업이 바빠 직접 실행까지 맡기고 싶은 매장</div>
+            <div class="plan-note">영업이 바빠 직접 올리기 힘든 사장님만 선택</div>
             <ul>
-              <li>기존 벨류엑스 직접 관리 단가 적용</li>
-              <li>플레이스 · 검색광고 · SNS 직접 세팅·운영</li>
-              <li>올인원 구독 매장 우선 상담 배정</li>
-              <li>강제 전환 없이 필요할 때만 선택 이용</li>
+              <li>기존 벨류엑스 단가로 진행</li>
+              <li>플레이스 · 광고 · SNS 직접 세팅·관리</li>
+              <li>구독 중인 가게 우선 상담</li>
+              <li>원할 때만 선택해서 이용</li>
             </ul>
-            <button class="btn-ghost" onclick="openConsult('직접 실행 전환 (Track 2)')">직접 실행 상담 문의</button>
+            <button class="btn-ghost" onclick="openConsult('직접 실행 맡기기')">직접 맡기기 상담</button>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-head">
-          <div><h2 class="card-title">자주 묻는 질문</h2></div>
-        </div>
+        <div class="card-head"><div><h2 class="card-title">자주 묻는 질문</h2></div></div>
         <details class="faq" open>
           <summary>챗GPT에 물어보는 것과 무엇이 다른가요?</summary>
           <p>일반 AI는 누구나 볼 수 있는 일반론을 답합니다. 벨류엑스는 실제 외식 상권·경쟁사 데이터와 성과 검증 기준을 결합해 ‘우리 매장에 당장 올릴 완성본 · 대행사 견적 방어 기준 · 저번 달 대비 이번 달 실제 변화’까지 월 1회 패키지로 정리해 드립니다.</p>
@@ -729,7 +777,7 @@
   </main>
 
   <nav class="btabs" aria-label="하단 메뉴">
-    <button class="btab active" data-tab="diagnose" onclick="goTab('diagnose')"><span class="ico">📋</span><span>진단</span></button>
+    <button class="btab active" data-tab="home" onclick="goTab('home')"><span class="ico">🏠</span><span>홈</span></button>
     <button class="btab" data-tab="package" onclick="goTab('package')"><span class="ico">📦</span><span>패키지</span></button>
     <button class="btab" data-tab="analytics" onclick="goTab('analytics')"><span class="ico">📊</span><span>비교분석</span></button>
     <button class="btab" data-tab="pricing" onclick="goTab('pricing')"><span class="ico">💳</span><span>요금제</span></button>
@@ -784,10 +832,12 @@
     function goTab(name) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.getElementById("tab-" + name).classList.add("active");
-      document.querySelectorAll(".dtab, .btab").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === name);
-      });
+      document.querySelectorAll(".dtab, .btab").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToDiag() {
+      document.getElementById("diagSection").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     document.querySelectorAll("#painChips .chip").forEach(chip => {
@@ -802,18 +852,17 @@
       const spend = Number(document.getElementById("adSpend").value);
       const pains = [...document.querySelectorAll("#painChips .chip.active")].map(c => c.dataset.val);
 
-      let score = 74 - pains.length * 6;
+      let score = 76 - pains.length * 6;
       if (spend >= 150) score -= 8;
       else if (spend === 70) score -= 4;
-      score = Math.max(38, Math.min(82, score));
+      score = Math.max(38, Math.min(84, score));
 
       const estSave = spend >= 150 ? "월 35~60만 원" : spend === 70 ? "월 15~30만 원" : spend === 30 ? "월 5~12만 원" : "초기 시행착오 비용 절감";
       const risk = pains.length >= 3 || spend >= 150 ? "높음" : pains.length >= 1 ? "보통" : "낮음";
 
       document.getElementById("resScore").textContent = score;
       document.getElementById("resHeading").textContent = `${name} (${biz} · ${area}) 진단 결과`;
-      document.getElementById("resSummary").innerHTML =
-        `광고비 낭비 위험도 <b>${risk}</b> · 예상 절감 여력 <b>${estSave}</b> (설문 기반 예시 추정)`;
+      document.getElementById("resSummary").innerHTML = `광고비 낭비 위험도 <b>${risk}</b> · 예상 절감 여력 <b>${estSave}</b> (설문 기반 예시 추정)`;
 
       const items = [
         `<b>1순위</b> · ${area} ${biz} 반경 1km 경쟁사 대비 새소식·대표 키워드 빈틈 보강`,
@@ -844,9 +893,7 @@
             </div>
           </div>
           <div class="copy-box">${g.text}</div>
-          <div class="guide-actions">
-            <button type="button" class="btn-ghost" onclick="copyText(${idx})">원고 복사</button>
-          </div>
+          <div class="guide-actions"><button type="button" class="btn-ghost" onclick="copyText(${idx})">원고 복사</button></div>
         </div>
       `).join("");
 
@@ -856,11 +903,7 @@
       document.getElementById("progFill").style.width = pct + "%";
     }
 
-    function toggleGuide(idx) {
-      guidesData[idx].done = !guidesData[idx].done;
-      renderGuides();
-    }
-
+    function toggleGuide(idx) { guidesData[idx].done = !guidesData[idx].done; renderGuides(); }
     function copyText(idx) {
       const txt = guidesData[idx].text;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -876,7 +919,6 @@
         : "선택하신 플랜으로 예시 신청을 체험해 보세요. (실제 전송되지 않는 시연 화면입니다)";
       document.getElementById("consultModal").classList.add("show");
     }
-
     function closeConsult() { document.getElementById("consultModal").classList.remove("show"); }
     function submitConsult() { closeConsult(); showToast("예시 상담 신청이 접수됐어요!"); }
 
