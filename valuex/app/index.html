@@ -3,37 +3,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>벨류엑스 | 식당 사장님을 위한 조용한 장사 파트너</title>
-  <meta name="description" content="매출 기록과 오픈 전 체크리스트, 사장님 정보 나눔, 월 4.9만 원 마케팅 진단과 홍보 원고까지." />
-  <meta property="og:title" content="업체 맡겨도 돈만 나가고, 혼자 하자니 방치되죠? | 벨류엑스" />
-  <meta property="og:description" content="매출 장부·오픈 체크·커뮤니티는 무료. 진단·홍보 원고·주변 가게 비교는 월 4.9만 원." />
-  <meta property="og:image" content="https://valuex-kr.vercel.app/app/assets/og-banner.png?v=4" />
+  <title>밸류엑스 | 요식업 광고비 사기·낭비 5분 진단</title>
+  <meta name="description" content="지금 쓰는 광고비, 새고 있는지 5분 만에 확인하세요. 사기·낭비 판독 기준부터 월간 점검, 홍보 원고까지." />
+  <meta property="og:title" content="지금 쓰는 광고비, 새고 있는지 5분 만에 확인하세요 | 밸류엑스" />
+  <meta property="og:description" content="무료 5분 사기·낭비 진단과 판독 기준 공개. 월 4.9만 원 정기 점검·홍보 원고." />
+  <meta property="og:image" content="https://valuex-kr.vercel.app/app/assets/og-banner.png?v=5" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://valuex-kr.vercel.app/app/assets/og-banner.png?v=4" />
+  <meta name="twitter:image" content="https://valuex-kr.vercel.app/app/assets/og-banner.png?v=5" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
+      --navy: #0F2B4C;
       --blue-dark: #124E8C;
       --blue-main: #1E6FB8;
       --blue-sky: #3BA4D8;
       --blue-tint: #F2F7FC;
       --blue-tint2: #E6F0FA;
       --blue-line: #CFE0EF;
-      --bg: #F6F8FB;
+      --bg: #F5F7FA;
       --surface: #FFFFFF;
-      --ink: #162230;
-      --muted: #5A6B7F;
-      --danger: #B93838;
-      --danger-bg: #FDF3F3;
-      --danger-line: #F5CECE;
-      --ok: #0E7656;
-      --ok-bg: #EFFAF6;
-      --ok-line: #B8E7D6;
-      --shadow: 0 10px 28px rgba(18, 78, 140, 0.08);
+      --ink: #142030;
+      --muted: #55667B;
+      --danger: #B42318;
+      --danger-bg: #FEF3F2;
+      --danger-line: #FECDCA;
+      --warn: #B54708;
+      --warn-bg: #FFFAEB;
+      --warn-line: #FEDF89;
+      --ok: #067647;
+      --ok-bg: #ECFDF3;
+      --ok-line: #ABEFC6;
+      --shadow: 0 10px 28px rgba(15, 43, 76, 0.07);
       --r: 18px;
       --r-sm: 12px;
     }
@@ -58,17 +62,17 @@
       max-width: 960px; margin: 0 auto; padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--blue-dark); }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--navy); cursor: pointer; }
     .brand img { height: 28px; width: auto; display: block; }
     .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
-    .menu-btn {
-      border: 1.5px solid var(--blue-line); background: #fff; color: var(--blue-dark);
-      font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 10px;
-      cursor: pointer; display: flex; align-items: center; gap: 6px;
+    .top-cta {
+      border: 0; background: var(--blue-dark); color: #fff;
+      font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 10px;
+      cursor: pointer; white-space: nowrap;
     }
-    .menu-btn:hover { background: var(--blue-tint); }
+    .top-cta:hover { background: var(--navy); }
 
-    .dtabs { max-width: 960px; margin: 0 auto; padding: 0 18px; display: flex; gap: 8px; }
+    .dtabs { max-width: 960px; margin: 0 auto; padding: 0 18px; display: flex; gap: 6px; }
     .dtab {
       border: 0; background: transparent; cursor: pointer;
       padding: 12px 18px; font-size: 15px; font-weight: 700;
@@ -80,916 +84,914 @@
       height: 3px; border-radius: 3px 3px 0 0; background: var(--blue-main);
     }
 
-    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 18px 98px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 18px 104px; }
     .panel { display: none; animation: fadeIn .18s ease; }
     .panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    /* Sub-page back bar */
-    .back-bar {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
-    }
-    .back-btn {
-      border: 1px solid var(--blue-line); background: #fff; color: var(--blue-dark);
-      font-size: 14px; font-weight: 700; padding: 8px 13px; border-radius: 10px; cursor: pointer;
-    }
-    .back-title { font-size: 18px; font-weight: 800; color: var(--blue-dark); margin: 0; }
-
     /* Hero */
     .hero {
-      background: linear-gradient(145deg, #0D3C6E 0%, #165DA3 62%, #2880BE 100%);
-      color: #fff; border-radius: 22px; padding: 32px 26px;
+      background: linear-gradient(145deg, #0B2545 0%, #134A83 62%, #1F74B5 100%);
+      color: #fff; border-radius: 22px; padding: 38px 30px 30px;
       box-shadow: var(--shadow); margin-bottom: 18px;
     }
-    .hero-tag {
-      display: inline-block; font-size: 12.5px; font-weight: 700;
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    .hero-eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+      margin-bottom: 14px; letter-spacing: 0.01em;
     }
     .hero h1 {
-      margin: 0 0 12px; font-size: 28px; line-height: 1.32;
-      font-weight: 800; letter-spacing: -0.025em;
+      font-size: 32px; line-height: 1.28; font-weight: 800;
+      margin: 0 0 10px; letter-spacing: -0.025em;
     }
-    .hero h1 em { font-style: normal; color: #9BD9FA; }
-    .hero p {
-      margin: 0 0 22px; font-size: 15px; line-height: 1.6;
-      color: rgba(255,255,255,0.9);
+    .hero p.sub {
+      font-size: 16px; color: rgba(255,255,255,0.88);
+      margin: 0 0 22px; max-width: 600px;
     }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-white {
-      border: 0; cursor: pointer; background: #fff; color: var(--blue-dark);
-      font-size: 15px; font-weight: 800; padding: 14px 22px; border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-    }
-    .btn-outline-w {
-      border: 1.5px solid rgba(255,255,255,0.48); cursor: pointer;
-      background: rgba(255,255,255,0.08); color: #fff;
-      font-size: 15px; font-weight: 700; padding: 13px 20px; border-radius: 12px;
-    }
-
-    /* Simple Home Quick Cards */
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-    .q-card {
-      background: #fff; border: 1px solid var(--blue-line); border-radius: 18px;
-      padding: 20px; cursor: pointer; transition: border-color .15s, transform .15s;
-    }
-    .q-card:hover { border-color: var(--blue-main); transform: translateY(-2px); }
-    .q-ico {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: var(--blue-tint); display: flex; align-items: center; justify-content: center;
-      font-size: 20px; margin-bottom: 12px;
-    }
-    .q-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; color: var(--blue-dark); }
-    .q-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
-    .q-link { margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--blue-main); }
-
-    /* Calm Promise Box */
-    .promise-box {
-      background: var(--blue-tint); border: 1px solid var(--blue-line);
-      border-radius: 16px; padding: 18px 20px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-    }
-    .pr-item strong { display: block; font-size: 15px; color: var(--blue-dark); margin-bottom: 3px; }
-    .pr-item span { font-size: 13.5px; color: var(--muted); }
-
-    /* Common Card */
-    .card {
-      background: #fff; border: 1px solid var(--blue-line);
-      border-radius: var(--r); padding: 20px;
-      box-shadow: 0 4px 14px rgba(18, 78, 140, 0.04);
-      margin-bottom: 16px;
-    }
-    .card-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: var(--blue-dark); letter-spacing: -0.02em; }
-    .card-sub { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .input, .select, .textarea {
-      width: 100%; border: 1.5px solid var(--blue-line);
-      border-radius: var(--r-sm); padding: 12px 14px;
-      font-size: 15px; background: #fff; color: var(--ink); outline: none;
-    }
-    .textarea { min-height: 110px; resize: vertical; }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--blue-main); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      border: 1.5px solid var(--blue-line); background: #fff; color: var(--ink);
-      border-radius: 999px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    .chip.active { background: var(--blue-tint2); border-color: var(--blue-main); color: var(--blue-dark); font-weight: 700; }
-
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
     .btn-primary {
-      width: 100%; border: 0; cursor: pointer;
-      background: var(--blue-main); color: #fff;
-      font-size: 15.5px; font-weight: 800; padding: 14px 18px; border-radius: 12px;
+      border: 0; background: #fff; color: var(--navy);
+      font-size: 15px; font-weight: 800; padding: 14px 24px;
+      border-radius: 12px; cursor: pointer;
     }
-    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-primary:hover { background: var(--blue-tint2); }
     .btn-ghost {
-      border: 1.5px solid var(--blue-line); background: var(--blue-tint);
-      color: var(--blue-dark); font-size: 14px; font-weight: 700;
-      padding: 10px 14px; border-radius: 10px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.08);
+      color: #fff; font-size: 15px; font-weight: 700; padding: 14px 20px;
+      border-radius: 12px; cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.16); }
+    .btn-solid {
+      border: 0; background: var(--blue-dark); color: #fff;
+      font-size: 15px; font-weight: 800; padding: 13px 22px;
+      border-radius: 12px; cursor: pointer;
+    }
+    .btn-solid:hover { background: var(--navy); }
+    .btn-outline {
+      border: 1.5px solid var(--blue-line); background: #fff; color: var(--blue-dark);
+      font-size: 14px; font-weight: 700; padding: 11px 18px;
+      border-radius: 12px; cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--blue-tint); }
+
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .trust-item { font-size: 13px; color: rgba(255,255,255,0.92); display: flex; gap: 7px; align-items: center; font-weight: 600; }
+
+    /* Cards & Grids */
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 22px 0 12px; }
+    .sec-head h2 { font-size: 19px; font-weight: 800; color: var(--navy); margin: 0; letter-spacing: -0.02em; }
+    .sec-head p { font-size: 13px; color: var(--muted); margin: 0; }
+    .link-btn {
+      border: 0; background: transparent; color: var(--blue-main);
+      font-size: 13px; font-weight: 700; cursor: pointer; padding: 4px 0; white-space: nowrap;
     }
 
-    /* Calendar */
-    .cal-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .sum-box { background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 14px; padding: 14px; }
-    .sum-lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-    .sum-val { font-size: 20px; font-weight: 800; color: var(--blue-dark); margin-top: 3px; }
-    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .cal-head h3 { margin: 0; font-size: 18px; color: var(--blue-dark); }
-    .cal-nav { border: 1px solid var(--blue-line); background: #fff; border-radius: 10px; width: 36px; height: 36px; font-size: 16px; font-weight: 800; color: var(--blue-dark); cursor: pointer; }
-    .cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .cal-dow div { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); padding-bottom: 6px; }
-    .cal-cell {
-      min-height: 58px; border: 1px solid #E3EDF6; border-radius: 10px;
-      padding: 6px 4px; text-align: center; background: #fff; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px;
+    .card {
+      background: var(--surface); border: 1px solid var(--blue-line);
+      border-radius: var(--r); padding: 22px; box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-    .cal-cell.empty { border-color: transparent; background: transparent; cursor: default; }
-    .cal-cell.today { border-color: var(--blue-sky); background: #F5FAFF; }
-    .cal-cell.sel { border: 2px solid var(--blue-dark); background: var(--blue-tint2); }
-    .cal-day { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-    .cal-amt { font-size: 10.5px; font-weight: 700; color: var(--blue-main); }
-    .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+    .card h3 { font-size: 17px; font-weight: 800; color: var(--navy); margin: 0 0 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin: 0; }
 
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .step-card {
+      background: #fff; border: 1px solid var(--blue-line); border-radius: var(--r);
+      padding: 20px; box-shadow: 0 6px 18px rgba(15,43,76,0.04);
+    }
+    .step-num {
+      display: inline-block; font-size: 12px; font-weight: 800; color: var(--blue-main);
+      background: var(--blue-tint2); padding: 4px 9px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin: 0 0 6px; }
+    .step-card p { font-size: 14px; color: var(--muted); margin: 0; }
+
+    /* Rule preview badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-line); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
+    .b-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+    .b-sample { background: #FFF4E5; color: #B54708; border: 1px solid #F7D19A; }
+    .b-blue { background: var(--blue-tint2); color: var(--blue-dark); border: 1px solid var(--blue-line); }
+
+    .notice-bar {
+      background: var(--warn-bg); border: 1px solid var(--warn-line); color: #7A2E0E;
+      border-radius: var(--r-sm); padding: 12px 15px; font-size: 13px; font-weight: 600;
+      margin-bottom: 14px; line-height: 1.5;
+    }
+    .info-bar {
+      background: var(--blue-tint); border: 1px solid var(--blue-line); color: var(--blue-dark);
+      border-radius: var(--r-sm); padding: 12px 15px; font-size: 13px; font-weight: 600;
+      margin-bottom: 14px; line-height: 1.5;
+    }
+
+    /* Rule rows / Table */
+    .rule-list { display: flex; flex-direction: column; gap: 10px; }
+    .rule-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      background: #F9FBFD; border: 1px solid #E2ECF5; border-radius: var(--r-sm);
+      padding: 13px 15px;
+    }
+    .rule-id { font-size: 12px; font-weight: 800; color: var(--blue-main); margin-right: 6px; }
+    .rule-title { font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 3px; }
+    .rule-desc { font-size: 13px; color: var(--muted); margin: 0; }
+    .rule-meta { text-align: right; flex-shrink: 0; }
+    .rule-wt { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+    /* Split ops card */
+    .ops-box {
+      border-radius: var(--r-sm); padding: 16px; border: 1px solid var(--blue-line);
+      background: #F9FBFD;
+    }
+    .ops-box h4 { font-size: 14px; font-weight: 800; color: var(--navy); margin: 0 0 8px; }
+    .ops-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #2B3B4E; }
+    .ops-box li { margin-bottom: 5px; }
+
+    /* Forms */
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .field input[type="text"],
+    .field input[type="tel"],
+    .field input[type="email"],
+    .field input[type="url"],
+    .field select {
+      width: 100%; padding: 12px 13px; font-size: 15px;
+      border: 1.5px solid var(--blue-line); border-radius: 11px;
+      background: #fff; color: var(--ink); outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--blue-main); }
+    .field .hint { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+
+    .check-group { display: flex; flex-direction: column; gap: 9px; }
     .check-item {
-      display: flex; align-items: center; gap: 12px;
-      padding: 13px 14px; border: 1px solid var(--blue-line);
-      border-radius: 12px; margin-bottom: 8px; background: #fff; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 11px;
+      border: 1.5px solid #DDE7F1; border-radius: 12px; padding: 13px 14px;
+      background: #fff; cursor: pointer; transition: border-color .15s, background .15s;
     }
-    .check-item.done { background: var(--ok-bg); border-color: var(--ok-line); }
-    .check-item input { width: 22px; height: 22px; accent-color: var(--blue-main); flex-shrink: 0; }
-    .check-item span { font-size: 15px; font-weight: 600; color: var(--ink); }
-    .check-item.done span { color: var(--ok); text-decoration: line-through; }
-
-    /* Community */
-    .comm-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .post-card {
-      border: 1px solid var(--blue-line); border-radius: 14px; padding: 16px;
-      background: #fff; margin-bottom: 10px;
+    .check-item:has(input:checked) { border-color: var(--blue-main); background: var(--blue-tint); }
+    .check-item input[type="checkbox"] {
+      width: 19px; height: 19px; margin-top: 2px; accent-color: var(--blue-dark); flex-shrink: 0;
     }
-    .post-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-    .post-tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--blue-tint); color: var(--blue-main); }
-    .post-tag.warn { background: var(--danger-bg); color: var(--danger); }
-    .post-author { font-size: 12.5px; color: var(--muted); }
-    .post-card h4 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--blue-dark); }
-    .post-card p { margin: 0 0 10px; font-size: 14.5px; color: var(--ink); line-height: 1.55; }
-    .post-foot { display: flex; gap: 14px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .like-btn { border: 0; background: transparent; padding: 0; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; }
-    .like-btn.liked { color: var(--blue-main); }
+    .check-item .ci-title { font-size: 14.5px; font-weight: 700; color: var(--ink); display: block; }
+    .check-item .ci-sub { font-size: 12.5px; color: var(--muted); display: block; margin-top: 2px; }
 
-    /* Diagnosis / Package / Analytics */
-    .result-box { display: none; margin-top: 16px; border: 1.5px solid var(--blue-main); background: var(--blue-tint); border-radius: 16px; padding: 18px; }
-    .result-box.show { display: block; }
-    .score-row { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
-    .score-circle { width: 76px; height: 76px; border-radius: 50%; background: #fff; border: 6px solid var(--blue-main); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
-    .score-circle strong { font-size: 24px; color: var(--blue-dark); line-height: 1; }
-    .score-circle span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
-    .res-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .res-list li { background: #fff; border: 1px solid var(--blue-line); border-radius: 10px; padding: 11px 13px; font-size: 14px; }
+    .consent-box {
+      background: var(--blue-tint); border: 1.5px solid var(--blue-line);
+      border-radius: 12px; padding: 13px 14px; margin-top: 12px;
+    }
 
-    .guide-item { border: 1px solid var(--blue-line); border-radius: 14px; padding: 16px; background: #fff; margin-bottom: 12px; }
-    .copy-box { margin: 10px 0; background: var(--blue-tint); border: 1px dashed var(--blue-line); border-radius: 10px; padding: 12px; font-size: 14px; white-space: pre-line; }
-
-    .waste-card { background: var(--danger-bg); border: 1px solid var(--danger-line); border-radius: 14px; padding: 15px; }
-    .waste-card h4 { margin: 0 0 5px; font-size: 15px; color: #7F1D1D; }
-    .waste-card p { margin: 0; font-size: 13.5px; color: #7F1D1D; }
-
-    .kpi { background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 14px; padding: 14px; }
-    .kpi-lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-    .kpi-val { font-size: 21px; font-weight: 800; color: var(--blue-dark); margin: 3px 0; }
-    .kpi-diff { font-size: 12.5px; font-weight: 700; color: var(--ok); }
-    .bar-row { margin-bottom: 14px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 5px; gap: 8px; }
-    .bar-pair { display: grid; gap: 5px; }
-    .bar-track { height: 11px; background: #EAF1F8; border-radius: 999px; overflow: hidden; }
-    .bar-prev { height: 100%; background: #B8CFE5; border-radius: 999px; }
-    .bar-curr { height: 100%; background: linear-gradient(90deg, var(--blue-dark), var(--blue-sky)); border-radius: 999px; }
+    /* Result Box */
+    .result-hero {
+      border-radius: 18px; padding: 22px; margin-bottom: 16px;
+      border: 1px solid var(--blue-line); background: #fff;
+    }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .score-num { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--navy); }
+    .score-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .kpi {
+      background: #F6F9FC; border: 1px solid #E2ECF5; border-radius: 12px; padding: 13px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .kpi-val { font-size: 18px; font-weight: 800; color: var(--navy); }
 
     /* Pricing */
-    .plan { border: 1px solid var(--blue-line); border-radius: 18px; padding: 24px; background: #fff; display: flex; flex-direction: column; }
-    .plan.featured { border: 2px solid var(--blue-dark); background: linear-gradient(180deg, #F4F9FE 0%, #FFFFFF 55%); }
-    .plan-badge { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--blue-tint); color: var(--blue-main); margin-bottom: 10px; }
-    .plan.featured .plan-badge { background: var(--blue-dark); color: #fff; }
-    .plan h3 { margin: 0; font-size: 19px; color: var(--blue-dark); }
-    .plan-price { font-size: 28px; font-weight: 800; color: var(--ink); margin: 8px 0 4px; }
-    .plan-price small { font-size: 14px; font-weight: 600; color: var(--muted); }
-    .plan-note { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
-    .plan ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 9px; font-size: 14.5px; flex: 1; }
-    .plan ul li::before { content: "✓ "; color: var(--blue-main); font-weight: 800; }
+    .price-card {
+      background: #fff; border: 1.5px solid var(--blue-line); border-radius: var(--r);
+      padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(15,43,76,0.04);
+    }
+    .price-card.featured {
+      border: 2px solid var(--blue-main);
+      box-shadow: 0 12px 30px rgba(30,111,184,0.12);
+    }
+    .price-name { font-size: 17px; font-weight: 800; color: var(--navy); margin: 8px 0 4px; }
+    .price-val { font-size: 28px; font-weight: 800; color: var(--blue-dark); margin: 4px 0 8px; letter-spacing: -0.02em; }
+    .price-val span { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .price-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+    .price-list { margin: 0 0 18px; padding-left: 18px; font-size: 13.5px; color: #243447; }
+    .price-list li { margin-bottom: 6px; }
 
-    .sample-note { font-size: 12.5px; color: var(--muted); background: var(--blue-tint); border: 1px solid var(--blue-line); border-radius: 10px; padding: 9px 13px; margin-bottom: 14px; }
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid #E5EEF6; padding: 14px 0; }
+    .faq-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .faq-q { font-size: 14.5px; font-weight: 800; color: var(--navy); margin: 0 0 5px; }
+    .faq-a { font-size: 13.5px; color: var(--muted); margin: 0; }
 
-    /* Bottom nav */
-    .btabs {
-      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+    /* Bottom nav (mobile) */
+    .bnav {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: rgba(255,255,255,0.98); backdrop-filter: blur(12px);
       border-top: 1px solid var(--blue-line);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(4, 1fr); gap: 4px;
     }
+    .bnav-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 520px; margin: 0 auto; }
     .btab {
       border: 0; background: transparent; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      padding: 7px 4px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 7px 4px; border-radius: 10px; color: var(--muted);
+      font-size: 12px; font-weight: 700;
     }
-    .btab .ico { font-size: 18px; line-height: 1; }
+    .btab svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .btab.active { color: var(--blue-dark); background: var(--blue-tint); }
 
-    /* Drawer Menu */
-    .drawer-bg { display: none; position: fixed; inset: 0; z-index: 70; background: rgba(12,24,40,0.42); }
-    .drawer-bg.show { display: block; }
-    .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw);
-      background: #fff; z-index: 75; padding: 22px 18px;
-      box-shadow: -10px 0 30px rgba(12,24,40,0.16);
-      transform: translateX(100%); transition: transform .22s ease;
-      display: flex; flex-direction: column;
-    }
-    .drawer.show { transform: translateX(0); }
-    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--blue-line); margin-bottom: 14px; }
-    .drawer-head strong { font-size: 17px; color: var(--blue-dark); }
-    .drawer-close { border: 0; background: var(--blue-tint); width: 34px; height: 34px; border-radius: 10px; font-size: 18px; color: var(--blue-dark); cursor: pointer; }
-    .drawer-item {
-      width: 100%; border: 0; background: transparent; text-align: left;
-      padding: 14px 12px; border-radius: 12px; cursor: pointer; margin-bottom: 4px;
-    }
-    .drawer-item:hover { background: var(--blue-tint); }
-    .drawer-item strong { display: block; font-size: 15.5px; color: var(--ink); }
-    .drawer-item span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
-    .drawer-sec { font-size: 12px; font-weight: 700; color: var(--blue-main); padding: 10px 12px 4px; }
-
-    /* Modal & Toast */
-    .modal-bg { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(7,18,31,0.48); padding: 18px; align-items: center; justify-content: center; }
-    .modal-bg.show { display: flex; }
-    .modal { width: 100%; max-width: 440px; background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
-    .modal h3 { margin: 0 0 6px; font-size: 18px; color: var(--blue-dark); }
-    .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
     .toast {
-      position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(14px);
-      background: var(--blue-dark); color: #fff; padding: 11px 18px; border-radius: 999px;
-      font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 90; white-space: nowrap;
+      position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%);
+      background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 700;
+      padding: 11px 18px; border-radius: 999px; z-index: 60;
+      opacity: 0; pointer-events: none; transition: opacity .2s ease;
+      white-space: nowrap;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; }
 
-    @media (max-width: 780px) {
-      .hero { padding: 26px 20px; }
-      .hero h1 { font-size: 24px; }
-      .hero-actions { flex-direction: column; }
-      .btn-white, .btn-outline-w { width: 100%; text-align: center; }
-      .quick-grid, .promise-box, .grid-2, .grid-3, .cal-sum { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: 1fr 1fr; }
+    .footer-note {
+      text-align: center; font-size: 12px; color: var(--muted);
+      margin-top: 26px; padding-top: 16px; border-top: 1px solid #E2ECF5;
+    }
+
+    @media (max-width: 760px) {
       .dtabs { display: none; }
-      .btabs { display: grid; }
-      .wrap { padding: 14px 14px 96px; }
-      .cal-cell { min-height: 50px; }
+      .bnav { display: block; }
+      .hero { padding: 28px 20px 22px; }
+      .hero h1 { font-size: 25px; }
+      .hero-btns { flex-direction: column; }
+      .hero-btns button { width: 100%; }
+      .trust-strip, .grid-3, .grid-2, .kpi-grid { grid-template-columns: 1fr; }
+      .rule-row { flex-direction: column; }
+      .rule-meta { text-align: left; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#home" onclick="goTab('home'); return false;">
-        <img src="assets/logo.png" alt="벨류엑스 로고" />
-        <span class="brand-name">벨류엑스</span>
-      </a>
-      <button class="menu-btn" onclick="openDrawer()" aria-label="전체 메뉴 열기">≡ 메뉴</button>
+      <div class="brand" onclick="goTab('home')">
+        <img src="assets/logo.png" alt="밸류엑스 로고" />
+        <span class="brand-name">밸류엑스</span>
+      </div>
+      <button class="top-cta" onclick="goTab('diag')">무료 5분 진단</button>
     </div>
     <nav class="dtabs" aria-label="주요 메뉴">
       <button class="dtab active" data-tab="home" onclick="goTab('home')">홈</button>
-      <button class="dtab" data-tab="calendar" onclick="goTab('calendar')">캘린더</button>
-      <button class="dtab" data-tab="community" onclick="goTab('community')">커뮤니티</button>
-      <button class="dtab" data-tab="pricing" onclick="goTab('pricing')">요금제</button>
+      <button class="dtab" data-tab="diag" onclick="goTab('diag')">무료 진단</button>
+      <button class="dtab" data-tab="report" onclick="goTab('report')">판독 기준·예시</button>
+      <button class="dtab" data-tab="pricing" onclick="goTab('pricing')">요금</button>
     </nav>
   </header>
 
   <main class="wrap">
-    <!-- 1. HOME -->
-    <section class="panel active" id="tab-home">
+    <!-- TAB 1: HOME -->
+    <section id="tab-home" class="panel active">
       <div class="hero">
-        <span class="hero-tag">식당 사장님 전용 · 벨류엑스</span>
-        <h1>업체 맡겨도 <em>돈만 나가고,</em><br/>혼자 하자니 방치되죠?</h1>
-        <p>매일의 장부·할 일부터 월 1회 홍보 원고까지,<br/>사장님 속도에 맞춰 조용히 돕겠습니다.</p>
-        <div class="hero-actions">
-          <button type="button" class="btn-white" onclick="goTab('calendar')">오늘 캘린더 열기</button>
-          <button type="button" class="btn-outline-w" onclick="goTab('diag')">무료 진단 받아보기</button>
+        <span class="hero-eyebrow">요식업 전용 · 사기·낭비 진단 구독</span>
+        <h1>지금 쓰는 광고비,<br />새고 있는지 5분 만에 확인하세요.</h1>
+        <p class="sub">업체 견적서의 독소 조항부터 혼자 운영하며 생기는 누수까지, 판독 기준으로 바로 짚어 드립니다.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="goTab('diag')">무료 5분 진단 시작</button>
+          <button class="btn-ghost" onclick="goTab('report')">판독 기준 · 예시 보기</button>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">✓ 비밀번호 요청 없음</div>
+          <div class="trust-item">✓ 영업 전화·강매 없음</div>
+          <div class="trust-item">✓ 판독 기준 7가지 투명 공개</div>
         </div>
       </div>
 
-      <div class="quick-grid">
-        <div class="q-card" onclick="goTab('calendar')">
-          <div class="q-ico">📅</div>
-          <h3>캘린더 · 장부</h3>
-          <p>오늘 매출과 지출을 적고, 가게 사정에 맞는 오픈 전 할 일을 하나씩 점검하세요.</p>
-          <div class="q-link">바로가기 →</div>
-        </div>
-        <div class="q-card" onclick="goTab('community')">
-          <div class="q-ico">💬</div>
-          <h3>사장님 커뮤니티</h3>
-          <p>비슷한 고민을 하는 사장님들과 사기 사례, 지원사업, 운영 팁을 편하게 나눕니다.</p>
-          <div class="q-link">글 보러 가기 →</div>
-        </div>
-        <div class="q-card" onclick="openDrawer()">
-          <div class="q-ico">📦</div>
-          <h3>진단 · 홍보 원고 메뉴</h3>
-          <p>무료 진단, 월 1회 홍보 원고, 주변 가게·지난달 비교는 메뉴에서 열어보실 수 있습니다.</p>
-          <div class="q-link">전체 메뉴 열기 →</div>
-        </div>
-      </div>
-
-      <div class="promise-box">
-        <div class="pr-item">
-          <strong>비밀번호를 묻지 않습니다</strong>
-          <span>계정 차단이나 유출 걱정 없이 안전하게 이용하실 수 있습니다.</span>
-        </div>
-        <div class="pr-item">
-          <strong>기본 기능은 계속 무료입니다</strong>
-          <span>캘린더, 간단 장부, 커뮤니티는 결제 없이 편하게 쓰세요.</span>
-        </div>
-        <div class="pr-item">
-          <strong>부담스러운 영업 연락 없습니다</strong>
-          <span>도움이 필요하신 만큼만, 원하실 때 직접 선택하시면 됩니다.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. CALENDAR (Ledger + Custom Checklist) -->
-    <section class="panel" id="tab-calendar">
-      <div class="sample-note">입력하신 매출·체크 내역은 현재 기기 브라우저에 안전하게 저장됩니다. (예시 체험 화면)</div>
-
-      <div class="cal-sum">
-        <div class="sum-box"><div class="sum-lbl">이번 달 기록 매출</div><div class="sum-val" id="sumSales">0원</div></div>
-        <div class="sum-box"><div class="sum-lbl">이번 달 지출</div><div class="sum-val" id="sumExp">0원</div></div>
-        <div class="sum-box"><div class="sum-lbl">남은 금액</div><div class="sum-val" id="sumNet">0원</div></div>
-      </div>
-
-      <div class="card">
-        <div class="cal-head">
-          <button type="button" class="cal-nav" onclick="shiftMonth(-1)" aria-label="이전 달">‹</button>
-          <h3 id="calMonthTitle">2026년 12월</h3>
-          <button type="button" class="cal-nav" onclick="shiftMonth(1)" aria-label="다음 달">›</button>
-        </div>
-        <div class="cal-dow">
-          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="card-title" id="selDateTitle">선택한 날짜 기록</h3>
-          <p class="card-sub">매출과 지출을 간단히 남겨 두시면 이번 달 합계가 자동 계산됩니다.</p>
-          <div class="field">
-            <label for="inSales">매출 (원)</label>
-            <input class="input" id="inSales" type="number" inputmode="numeric" placeholder="예: 850000" />
-          </div>
-          <div class="field">
-            <label for="inExp">지출 (원)</label>
-            <input class="input" id="inExp" type="number" inputmode="numeric" placeholder="예: 180000" />
-          </div>
-          <div class="field">
-            <label for="inMemo">짧은 메모</label>
-            <input class="input" id="inMemo" type="text" placeholder="예: 단체 예약 2팀, 비 와서 한산함" />
-          </div>
-          <button type="button" class="btn-primary" onclick="saveDayRecord()">이 날짜 저장하기</button>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">오픈 전 할 일 체크리스트</h3>
-          <p class="card-sub">가게 형태에 맞춰 필요한 항목만 표시됩니다.</p>
-          <div class="field">
-            <label for="storeTypeSel">가게 유형 선택</label>
-            <select class="select" id="storeTypeSel" onchange="changeStoreType()">
-              <option value="bar">요리주점 · 술집</option>
-              <option value="restaurant">일반 식당</option>
-              <option value="cafe">카페 · 디저트</option>
-            </select>
-          </div>
-          <div id="checkList"></div>
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <input class="input" id="newCheckText" type="text" placeholder="직접 할 일 추가 (예: 냅킨 채우기)" />
-            <button type="button" class="btn-ghost" style="white-space:nowrap;" onclick="addCustomCheck()">추가</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. COMMUNITY -->
-    <section class="panel" id="tab-community">
-      <div class="comm-top">
-        <div class="chips" id="commChips">
-          <button type="button" class="chip active" data-cat="전체" onclick="filterPosts('전체', this)">전체</button>
-          <button type="button" class="chip" data-cat="장사 노하우" onclick="filterPosts('장사 노하우', this)">장사 노하우</button>
-          <button type="button" class="chip" data-cat="사기·주의 공유" onclick="filterPosts('사기·주의 공유', this)">사기·주의 공유</button>
-          <button type="button" class="chip" data-cat="지원사업 정보" onclick="filterPosts('지원사업 정보', this)">지원사업 정보</button>
-          <button type="button" class="chip" data-cat="질문 있어요" onclick="filterPosts('질문 있어요', this)">질문 있어요</button>
-        </div>
-        <button type="button" class="btn-ghost" onclick="openPostModal()">+ 글 작성</button>
-      </div>
-      <div id="postList"></div>
-    </section>
-
-    <!-- 4. PRICING -->
-    <section class="panel" id="tab-pricing">
-      <div class="card">
-        <h2 class="card-title">필요하신 만큼만, 투명하게 이용하세요</h2>
-        <p class="card-sub">캘린더·장부·커뮤니티는 계속 무료입니다. 홍보 정리가 필요할 때만 구독하시면 됩니다.</p>
-
-        <div class="grid-3">
-          <div class="plan">
-            <span class="plan-badge">평생 무료</span>
-            <h3>기본 이용</h3>
-            <div class="plan-price">0원 <small>/ 월</small></div>
-            <div class="plan-note">장부 기록과 사장님 소통을 편하게</div>
-            <ul>
-              <li>캘린더 매출 · 지출 간단 장부</li>
-              <li>가게 유형별 오픈 전 체크리스트</li>
-              <li>사장님 커뮤니티 정보 나눔</li>
-              <li>기본 사기 주의 기준 열람</li>
-            </ul>
-            <button type="button" class="btn-ghost" onclick="goTab('calendar')">무료로 계속 쓰기</button>
-          </div>
-
-          <div class="plan featured">
-            <span class="plan-badge">홍보 정리 포함 · 단일 요금제</span>
-            <h3>벨류엑스 올인원</h3>
-            <div class="plan-price">월 4.9만 <small>원 (월 1회 발송)</small></div>
-            <div class="plan-note">위약금 없음 · 언제든 편하게 해지 가능</div>
-            <ul>
-              <li>기본 무료 기능 전체 포함</li>
-              <li>우리 가게 진단 & 낭비 항목 점검</li>
-              <li>영업 전화 · 견적서 사기 방지 체크</li>
-              <li>월 1회 맞춤 홍보 원고 제공</li>
-              <li>주변 가게 · 지난달 대비 변화 비교</li>
-            </ul>
-            <button type="button" class="btn-primary" onclick="openConsult('벨류엑스 올인원 (월 4.9만 원)')">올인원 안내 받기</button>
-          </div>
-
-          <div class="plan">
-            <span class="plan-badge">선택 이용 · 전담 관리</span>
-            <h3>직접 맡기기</h3>
-            <div class="plan-price">별도 견적</div>
-            <div class="plan-note">영업이 바빠 직접 관리가 어려운 매장</div>
-            <ul>
-              <li>기존 벨류엑스 직접 관리 단가 적용</li>
-              <li>플레이스 · 검색광고 · SNS 직접 세팅</li>
-              <li>올인원 구독 매장 우선 상담 진행</li>
-              <li>강제 전환 없이 필요하실 때만 선택</li>
-            </ul>
-            <button type="button" class="btn-ghost" onclick="openConsult('직접 맡기기 (별도 견적)')">직접 맡기기 문의</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENU SUB-PAGE: DIAGNOSIS -->
-    <section class="panel" id="tab-diag">
-      <div class="back-bar">
-        <button type="button" class="back-btn" onclick="goTab('home')">← 홈</button>
-        <h2 class="back-title">무료 5분 진단 (예시 체험)</h2>
-      </div>
-      <div class="card">
-        <p class="card-sub">가입이나 비밀번호 입력 없이, 현재 상황에 맞는 우선 과제만 짧게 확인해 보세요.</p>
-        <form onsubmit="runDiagnosis(event)">
-          <div class="grid-2">
-            <div class="field">
-              <label for="storeName">매장명 (예시)</label>
-              <input class="input" id="storeName" type="text" placeholder="예: 한결식당" value="한결식당" />
-            </div>
-            <div class="field">
-              <label for="bizType">업종</label>
-              <select class="select" id="bizType">
-                <option value="한식">한식 · 국밥 · 고기</option>
-                <option value="요리주점">요리주점 · 술집</option>
-                <option value="양식">양식 · 파스타 · 브런치</option>
-                <option value="일식">일식 · 이자카야</option>
-                <option value="카페">카페 · 디저트</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="adSpend">현재 월 홍보·광고비</label>
-            <select class="select" id="adSpend">
-              <option value="0">지출 없음 (혼자 운영)</option>
-              <option value="30">월 30만 원 이하</option>
-              <option value="70" selected>월 30~100만 원</option>
-              <option value="150">월 100만 원 이상</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>가장 신경 쓰이는 부분 (선택)</label>
-            <div class="chips" id="painChips">
-              <button type="button" class="chip" data-val="홍보 방치">바빠서 홍보를 못 챙김</button>
-              <button type="button" class="chip" data-val="효과 불투명">돈 쓰는 만큼 효과가 안 보임</button>
-              <button type="button" class="chip" data-val="대행사 불신">영업 전화·견적이 믿기 어려움</button>
-              <button type="button" class="chip" data-val="검색 노출">지도 검색에 잘 안 나옴</button>
-            </div>
-          </div>
-          <button type="submit" class="btn-primary">진단 결과 확인하기</button>
-        </form>
-        <div class="result-box" id="resultBox">
-          <div class="score-row">
-            <div class="score-circle"><strong id="resScore">70</strong><span>/ 100점</span></div>
-            <div>
-              <h3 id="resHeading" style="margin:0 0 4px;font-size:17px;color:var(--blue-dark);">진단 결과</h3>
-              <p id="resSummary" style="margin:0;font-size:14px;"></p>
-            </div>
-          </div>
-          <ul class="res-list" id="resList"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENU SUB-PAGE: PACKAGE -->
-    <section class="panel" id="tab-package">
-      <div class="back-bar">
-        <button type="button" class="back-btn" onclick="goTab('home')">← 홈</button>
-        <h2 class="back-title">이달의 홍보 원고 예시</h2>
-      </div>
-      <div class="sample-note">매월 1회 매장 상황에 맞춰 정리해 드리는 완성 글 예시입니다. 복사 버튼만 눌러 바로 사용하세요.</div>
-      <div id="guideList"></div>
-    </section>
-
-    <!-- MENU SUB-PAGE: ANALYTICS -->
-    <section class="panel" id="tab-analytics">
-      <div class="back-bar">
-        <button type="button" class="back-btn" onclick="goTab('home')">← 홈</button>
-        <h2 class="back-title">주변 가게 · 지난달 비교 (예시)</h2>
-      </div>
-      <div class="card">
-        <h3 class="card-title">지난달 대비 이번 달 변화</h3>
-        <p class="card-sub">어려운 지표 대신 꼭 보셔야 할 4가지 숫자만 담았습니다.</p>
-        <div class="grid-4" style="margin-bottom:16px;">
-          <div class="kpi"><div class="kpi-lbl">지도 방문 수</div><div class="kpi-val">2,840회</div><div class="kpi-diff">▲ 38% 상승</div></div>
-          <div class="kpi"><div class="kpi-lbl">예약 · 문의</div><div class="kpi-val">47건</div><div class="kpi-diff">▲ 42% 상승</div></div>
-          <div class="kpi"><div class="kpi-lbl">저장 수</div><div class="kpi-val">188건</div><div class="kpi-diff">▲ 52% 상승</div></div>
-          <div class="kpi"><div class="kpi-lbl">절약한 광고비</div><div class="kpi-val">34만 원</div><div class="kpi-diff">낭비 항목 정리</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-head"><span>지도 방문 수</span><span>2,058 → 2,840회</span></div>
-          <div class="bar-pair"><div class="bar-track"><div class="bar-prev" style="width:62%;"></div></div><div class="bar-track"><div class="bar-curr" style="width:86%;"></div></div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-head"><span>예약 · 전화 문의</span><span>33 → 47건</span></div>
-          <div class="bar-pair"><div class="bar-track"><div class="bar-prev" style="width:48%;"></div></div><div class="bar-track"><div class="bar-curr" style="width:69%;"></div></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENU SUB-PAGE: FRAUD CHECK -->
-    <section class="panel" id="tab-fraud">
-      <div class="back-bar">
-        <button type="button" class="back-btn" onclick="goTab('home')">← 홈</button>
-        <h2 class="back-title">계약 전 사기 방지 체크</h2>
+      <div class="sec-head">
+        <h2>이렇게 진단합니다</h2>
       </div>
       <div class="grid-3">
-        <div class="waste-card">
-          <h4>1. 상위 노출 보장 · 자동 연장</h4>
-          <p>순위를 보장한다는 장기 계약과 위약금 조건은 먼저 의심하시고 한 번 더 확인하세요.</p>
+        <div class="step-card">
+          <span class="step-num">STEP 1</span>
+          <h3>매장 · 광고 항목 입력</h3>
+          <p>비밀번호 없이 업종, 광고비 구간, 현재 제안받은 조건만 5분 안에 선택합니다.</p>
         </div>
-        <div class="waste-card">
-          <h4>2. 대량 체험단 묶음 판매</h4>
-          <p>실제 손님으로 이어지지 않는 일회성 대량 후기 묶음은 비용 대비 효과가 낮습니다.</p>
+        <div class="step-card">
+          <span class="step-num">STEP 2</span>
+          <h3>규칙 엔진 자동 판독</h3>
+          <p>실제 요식업 마케팅 피해 수법을 정리한 7가지 규칙(R-01~07)으로 위험도를 산출합니다.</p>
         </div>
-        <div class="waste-card">
-          <h4>3. 광고비·대행비 합산 견적</h4>
-          <p>실제 광고에 쓰이는 돈과 수수료를 나누어 적지 않은 견적은 세부 내역을 요청하세요.</p>
+        <div class="step-card">
+          <span class="step-num">STEP 3</span>
+          <h3>근거 리포트 · 개선안</h3>
+          <p>왜 위험한지 항목별 기준을 공개하고, 바로 멈출 항목과 고칠 순서만 정리해 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>핵심 판독 기준 미리보기</h2>
+        <button class="link-btn" onclick="goTab('report')">7가지 전체 보기 →</button>
+      </div>
+      <div class="card">
+        <div class="rule-list">
+          <div class="rule-row">
+            <div>
+              <p class="rule-title"><span class="rule-id">R-01</span>상위노출 보장 약속</p>
+              <p class="rule-desc">플랫폼 순위는 외부 업체가 고정 보장할 수 없으며, 단기 조작은 노출 제한 위험이 큽니다.</p>
+            </div>
+            <div class="rule-meta"><span class="badge b-danger">고위험</span></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <p class="rule-title"><span class="rule-id">R-02</span>대량 체험단 · 리뷰 급증 패턴</p>
+              <p class="rule-desc">단기간 인위적 리뷰 몰림은 실제 방문 전환을 떨어뜨리고 신뢰도 하락을 유발합니다.</p>
+            </div>
+            <div class="rule-meta"><span class="badge b-danger">위험</span></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <p class="rule-title"><span class="rule-id">R-03</span>단가 없는 월 합산 견적</p>
+              <p class="rule-desc">항목별 원가와 집행 수량을 가린 패키지는 광고비 과청구 여부를 확인할 수 없습니다.</p>
+            </div>
+            <div class="rule-meta"><span class="badge b-warn">주의</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>월 4.9만 원이 가능한 이유</h2>
+        <button class="link-btn" onclick="goTab('pricing')">요금 구성 →</button>
+      </div>
+      <div class="card">
+        <p style="margin-bottom: 14px;">홍보 원고와 월간 리포트는 <strong>자동 생성 범위</strong>와 <strong>전문가 검수 범위</strong>를 분리해 인건비가 고객 수에 비례해 늘어나지 않도록 설계했습니다.</p>
+        <div class="grid-2">
+          <div class="ops-box">
+            <h4>시스템 자동 생성 (즉시 처리)</h4>
+            <ul>
+              <li>진단 규칙(R-01~07) 점수·위험 항목 자동 산출</li>
+              <li>매장 업종·메뉴 기반 홍보 원고 초안 구조화</li>
+              <li>키워드·해시태그 조합 및 발행 체크리스트 생성</li>
+            </ul>
+          </div>
+          <div class="ops-box">
+            <h4>전문가 최종 검수 (건당 약 10~15분)</h4>
+            <ul>
+              <li>과장 광고·표시규정 위반 문구 필터링</li>
+              <li>매장 톤앤매너와 실제 판매 메뉴 정합성 확인</li>
+              <li>예외적인 견적서·계약 독소 조항 2차 확인</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="background: var(--blue-tint); border-color: var(--blue-line); text-align: center; padding: 26px 20px;">
+        <h3 style="margin-bottom: 6px;">지금 받는 견적이나 운영 방식, 괜찮은지 점검해 보세요.</h3>
+        <p style="margin-bottom: 16px;">비밀번호 없이 5분이면 항목별 위험 여부와 우선 조치를 확인할 수 있습니다.</p>
+        <button class="btn-solid" onclick="goTab('diag')">무료 5분 진단 시작</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: DIAGNOSIS -->
+    <section id="tab-diag" class="panel">
+      <div class="info-bar">
+        데모 안내: 현재 시연 버전에서는 입력값이 브라우저에 임시 저장됩니다. 정식 서비스에서는 동의하신 진단 데이터만 서버의 익명 패턴 DB에 누적되어 동일 업종·상권 비교 기준으로 활용됩니다.
+      </div>
+
+      <div class="card">
+        <h3>1. 매장 정보 및 결과 수령 (선택)</h3>
+        <p style="margin-bottom: 14px;">리포트를 받아보실 연락처를 남기시면, 실증 데이터 비교가 준비될 때 결과를 전달드립니다. 영업 전화는 드리지 않습니다.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="d-type">업종</label>
+            <select id="d-type">
+              <option value="요리주점·술집">요리주점 · 술집</option>
+              <option value="일반 식당">일반 식당</option>
+              <option value="카페·디저트">카페 · 디저트</option>
+              <option value="배달·포장 위주">배달 · 포장 위주</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="d-budget">월 광고·마케팅 지출</label>
+            <select id="d-budget">
+              <option value="0">현재 지출 없음 (직접 운영)</option>
+              <option value="200000">월 1 ~ 30만 원 (중간값 20만 원)</option>
+              <option value="500000" selected>월 31 ~ 70만 원 (중간값 50만 원)</option>
+              <option value="1100000">월 71 ~ 150만 원 (중간값 110만 원)</option>
+              <option value="2000000">월 150만 원 초과 (추정 200만 원)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="d-store">상호명 · 지역 (선택)</label>
+            <input id="d-store" type="text" placeholder="예: 서울 관악구 OO식당" />
+          </div>
+          <div class="field">
+            <label for="d-contact">리포트 받을 연락처 또는 이메일 (선택)</label>
+            <input id="d-contact" type="text" placeholder="예: 010-0000-0000 또는 이메일" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 4px;">
+          <label for="d-place">네이버 플레이스 링크 (선택)</label>
+          <input id="d-place" type="url" placeholder="https://map.naver.com/..." />
+        </div>
+        <div class="consent-box">
+          <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; margin:0;">
+            <input id="d-consent" type="checkbox" style="width:18px; height:18px; margin-top:2px; accent-color:var(--blue-dark); flex-shrink:0;" />
+            <span style="font-size:13px; color:#1E344D; line-height:1.5;">
+              <strong>[선택]</strong> 입력한 매장 정보와 진단 결과의 리포트 발송 및 익명 통계·사기 패턴 DB 구축 활용에 동의합니다. (동의하지 않아도 즉시 진단 결과를 볼 수 있습니다.)
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. 현재 이용 중이거나 제안받은 조건 체크</h3>
+        <p style="margin-bottom: 14px;">해당되는 항목만 직접 체크해 주세요. 기본값은 모두 해제되어 있습니다.</p>
+        <div class="check-group" id="diag-checks">
+          <label class="check-item">
+            <input type="checkbox" value="R-01" />
+            <span>
+              <span class="ci-title">[R-01] 상위노출 보장 약속이 있다</span>
+              <span class="ci-sub">"첫 페이지·상위 고정 보장" 문구를 계약서나 상담에서 들었습니다.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="R-02" />
+            <span>
+              <span class="ci-title">[R-02] 대량 체험단 · 리뷰 작업이 포함된다</span>
+              <span class="ci-sub">짧은 기간에 영수증·블로그 리뷰를 수십 건 이상 채워 준다고 합니다.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="R-03" />
+            <span>
+              <span class="ci-title">[R-03] 항목별 단가 없는 월 합산 견적이다</span>
+              <span class="ci-sub">실제 광고 집행비와 대행 수수료가 구분되지 않고 총액만 적혀 있습니다.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="R-04" />
+            <span>
+              <span class="ci-title">[R-04] 6개월 이상 장기 약정 · 높은 위약금이 있다</span>
+              <span class="ci-sub">효과가 없어도 중도 해지 시 큰 비용이 발생합니다.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="R-05" />
+            <span>
+              <span class="ci-title">[R-05] 계정 비밀번호나 관리자 소유권 양도를 요구한다</span>
+              <span class="ci-sub">사장님 본인 계정의 직접 통제 권한을 넘겨 달라고 합니다.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="R-06" />
+            <span>
+              <span class="ci-title">[R-06] 클릭 · 전화 · 저장 수치 없이 노출 수만 보고한다</span>
+              <span class="ci-sub">실제 손님 유입으로 이어졌는지 알 수 없는 리포트만 받습니다.</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" value="R-07" />
+            <span>
+              <span class="ci-title">[R-07] 새소식 · 리뷰 답글 · 사진이 한 달 이상 방치되어 있다</span>
+              <span class="ci-sub">직접 관리하려 했지만 바빠서 업데이트가 멈춘 상태입니다.</span>
+            </span>
+          </label>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+          <button class="btn-solid" onclick="runDiagnosis()">진단 결과 확인하기</button>
+          <button class="btn-outline" onclick="resetDiagnosis()">선택 초기화</button>
+        </div>
+      </div>
+
+      <div id="diag-result" style="display:none;"></div>
+    </section>
+
+    <!-- TAB 3: RULES & SAMPLE REPORT -->
+    <section id="tab-report" class="panel">
+      <div class="notice-bar">
+        ※ 아래 리포트와 수치는 판독 로직을 설명하기 위한 <strong>예시 데이터</strong>입니다. 실제 고객사 성과나 확정 통계가 아니며, 실증 매장(PoC) 데이터가 확보되는 대로 실측 수치로 교체합니다.
+      </div>
+
+      <div class="card">
+        <h3>사기 · 낭비 판독 기준 7가지 (규칙 엔진)</h3>
+        <p style="margin-bottom: 14px;">밸류엑스는 감이 아니라 아래 7가지 명시적 기준으로 계약·운영 상태를 채점합니다. (100점 만점 기준 감점 방식)</p>
+        <div class="rule-list" id="rules-catalog"></div>
+      </div>
+
+      <div class="sec-head">
+        <h2>진단 리포트 화면 예시</h2>
+        <span class="badge b-sample">예시 데이터</span>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+          <div>
+            <span class="badge b-sample" style="margin-bottom:6px;">예시 매장 · 실제 사례 아님</span>
+            <h3 style="margin-bottom:3px;">서울 마포구 20평 요리주점 (예시)</h3>
+            <p>예시 조건: 월 합산 패키지 60만 원 · 12개월 약정 · 상위노출 보장 문구 포함</p>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge b-danger">예시 · 위험</span>
+            <div style="font-size:32px; font-weight:800; color:var(--danger); line-height:1.1; margin-top:4px;">30점</div>
+            <div style="font-size:12px; color:var(--muted);">100점 만점 (예시)</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:16px;">
+          <div class="kpi">
+            <div class="kpi-label">감지된 위험 · 주의 규칙 (예시)</div>
+            <div class="kpi-val">4건</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">월 누수 추정 범위 (예시)</div>
+            <div class="kpi-val" style="color:var(--danger);">18 ~ 36만 원</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">우선 권고</div>
+            <div class="kpi-val" style="font-size:15px;">계약 서명 보류</div>
+          </div>
+        </div>
+
+        <div class="rule-list">
+          <div class="rule-row">
+            <div>
+              <p class="rule-title"><span class="rule-id">R-01</span>상위노출 보장 약속</p>
+              <p class="rule-desc">플랫폼 정책상 보장 불가 항목 → 서면 제외 요청 및 대행 범위 재정의 필요</p>
+            </div>
+            <div class="rule-meta"><span class="badge b-danger">감점 -25</span></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <p class="rule-title"><span class="rule-id">R-03</span>항목별 단가 미기재 합산 견적</p>
+              <p class="rule-desc">광고 집행비와 수수료 분리 명세서 요구 → 불투명 비용 점검</p>
+            </div>
+            <div class="rule-meta"><span class="badge b-warn">감점 -15</span></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <p class="rule-title"><span class="rule-id">R-04</span>12개월 장기 약정 · 과도 위약금</p>
+              <p class="rule-desc">초기 1~3개월 단기 테스트 후 연장 조건으로 수정 권고</p>
+            </div>
+            <div class="rule-meta"><span class="badge b-warn">감점 -15</span></div>
+          </div>
+          <div class="rule-row">
+            <div>
+              <p class="rule-title"><span class="rule-id">R-06</span>전환 지표 누락 보고</p>
+              <p class="rule-desc">단순 노출 수 대신 클릭·저장·전화·길찾기 지표 기준 월간 보고서 요청</p>
+            </div>
+            <div class="rule-meta"><span class="badge b-warn">감점 -15</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+          <span style="font-size:12.5px; color:var(--muted);">※ 누수 추정 범위는 입력 월 예산 × 위험 가중 비율로 산출한 참고용 시뮬레이션입니다.</span>
+          <button class="btn-solid" onclick="goTab('diag')">우리 가게 조건으로 직접 진단</button>
         </div>
       </div>
     </section>
+
+    <!-- TAB 4: PRICING -->
+    <section id="tab-pricing" class="panel">
+      <div class="sec-head" style="margin-top:4px;">
+        <h2>투명한 단일 요금 구조</h2>
+        <p>장기 약정과 숨은 수수료 없이 필요한 단계만 선택합니다.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="price-card">
+          <div>
+            <span class="badge b-blue">시작 단계</span>
+            <div class="price-name">무료 5분 진단</div>
+            <div class="price-val">0원</div>
+            <p class="price-desc">지금 받는 제안과 운영 상태의 누수 여부부터 확인하세요.</p>
+            <ul class="price-list">
+              <li>규칙 기반(R-01~07) 즉시 채점</li>
+              <li>항목별 위험 근거 · 조치 우선순위</li>
+              <li>연락처 동의 시 요약본 수령</li>
+              <li>영업 전화 · 강매 없음</li>
+            </ul>
+          </div>
+          <button class="btn-outline" style="width:100%;" onclick="goTab('diag')">무료 진단 시작</button>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <span class="badge b-ok">핵심 구독</span>
+            <div class="price-name">밸류엑스 올인원</div>
+            <div class="price-val">49,000원 <span>/ 월</span></div>
+            <p class="price-desc">직접 운영하시는 사장님을 위한 정기 점검 · 홍보 원고 구독입니다.</p>
+            <ul class="price-list">
+              <li>월 1회 마케팅 · 견적 사기 방지 점검</li>
+              <li>동일 업종 · 주변 매장 비교 리포트</li>
+              <li>월 1회 홍보 원고 (자동 초안 + 전문가 검수)</li>
+              <li>전월 대비 핵심 지표 변화 요약</li>
+              <li>위약금 없는 월 단위 해지</li>
+            </ul>
+          </div>
+          <button class="btn-solid" style="width:100%;" onclick="showToast('정식 오픈 전 시연 버전입니다. 먼저 무료 진단을 이용해 주세요.')">구독 문의 남기기</button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="badge b-warn">선택 업셀</span>
+            <div class="price-name">직접 맡기기</div>
+            <div class="price-val">별도 견적</div>
+            <p class="price-desc">진단 후 직접 실행할 시간이 부족한 매장만 선택적으로 맡기세요.</p>
+            <ul class="price-list">
+              <li>네이버 플레이스 세팅 · 최적화 대행</li>
+              <li>검색광고 · 예산 배분 관리</li>
+              <li>콘텐츠 제작 · 업로드 실행</li>
+              <li>항목별 원가 · 수수료 분리 공개</li>
+            </ul>
+          </div>
+          <button class="btn-outline" style="width:100%;" onclick="showToast('진단 결과 확인 후 필요한 항목만 투명하게 견적드립니다.')">실행 범위 안내</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3>자주 묻는 질문</h3>
+        <div class="faq-item">
+          <p class="faq-q">Q. 계정 비밀번호를 꼭 알려줘야 하나요?</p>
+          <p class="faq-a">아니요. 무료 진단과 월 4.9만 원 정기 점검은 비밀번호 없이 진행됩니다. 사장님 계정의 직접 통제권은 항상 본인에게 있어야 합니다.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Q. 월 4.9만 원에 홍보 원고까지 어떻게 제공하나요?</p>
+          <p class="faq-a">매장 업종·메뉴 입력값을 기반으로 초안 구조와 해시태그를 자동 생성하고, 전문가가 규정 위반·톤앤매너만 건당 약 10~15분 검수합니다. 처음부터 사람이 손으로 쓰는 일반 대행과 비용 구조가 다릅니다.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Q. 진단을 받으면 영업 전화가 계속 오나요?</p>
+          <p class="faq-a">오지 않습니다. 연락처와 통계 활용 동의는 모두 기본 해제된 선택 항목이며, 먼저 요청하시지 않는 한 상담·영업 연락을 드리지 않습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      밸류엑스 · 요식업 광고비 사기·낭비 진단 구독 (시연 버전)<br />
+      예시 데이터는 실제 고객사 성과가 아니며, 실증 매장(PoC) 검증 완료 후 실측 수치로 교체됩니다.
+    </footer>
   </main>
 
-  <nav class="btabs" aria-label="하단 메뉴">
-    <button class="btab active" data-tab="home" onclick="goTab('home')"><span class="ico">🏠</span><span>홈</span></button>
-    <button class="btab" data-tab="calendar" onclick="goTab('calendar')"><span class="ico">📅</span><span>캘린더</span></button>
-    <button type="button" class="btab" data-tab="community" onclick="goTab('community')"><span class="ico">💬</span><span>커뮤니티</span></button>
-    <button class="btab" data-tab="pricing" onclick="goTab('pricing')"><span class="ico">💳</span><span>요금제</span></button>
+  <nav class="bnav" aria-label="하단 메뉴">
+    <div class="bnav-inner">
+      <button class="btab active" data-tab="home" onclick="goTab('home')">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="btab" data-tab="diag" onclick="goTab('diag')">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>무료 진단</span>
+      </button>
+      <button class="btab" data-tab="report" onclick="goTab('report')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>
+        <span>판독 기준</span>
+      </button>
+      <button class="btab" data-tab="pricing" onclick="goTab('pricing')">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span>요금</span>
+      </button>
+    </div>
   </nav>
 
-  <!-- Right Menu Drawer -->
-  <div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
-  <aside class="drawer" id="drawer" aria-label="전체 메뉴">
-    <div class="drawer-head">
-      <strong>전체 메뉴</strong>
-      <button type="button" class="drawer-close" onclick="closeDrawer()" aria-label="닫기">×</button>
-    </div>
-    <div class="drawer-sec">세부 도구</div>
-    <button type="button" class="drawer-item" onclick="goTab('diag'); closeDrawer();">
-      <strong>무료 5분 진단</strong><span>현재 홍보 상태와 우선 과제 확인</span>
-    </button>
-    <button type="button" class="drawer-item" onclick="goTab('package'); closeDrawer();">
-      <strong>이달의 홍보 원고 예시</strong><span>복사해 바로 올리는 플레이스·SNS 글</span>
-    </button>
-    <button type="button" class="drawer-item" onclick="goTab('analytics'); closeDrawer();">
-      <strong>주변 가게 · 지난달 비교</strong><span>쉬운 숫자로 보는 이번 달 변화</span>
-    </button>
-    <button type="button" class="drawer-item" onclick="goTab('fraud'); closeDrawer();">
-      <strong>계약 전 사기 방지 체크</strong><span>영업 전화·견적서 확인 기준 3가지</span>
-    </button>
-    <div class="drawer-sec" style="margin-top:10px;">문의</div>
-    <button type="button" class="drawer-item" onclick="closeDrawer(); openConsult('벨류엑스 문의');">
-      <strong>안내 · 상담 남기기</strong><span>궁금한 점 편하게 남겨주세요</span>
-    </button>
-  </aside>
-
-  <!-- Post Modal -->
-  <div class="modal-bg" id="postModal" onclick="if(event.target===this) closePostModal()">
-    <div class="modal">
-      <h3>커뮤니티 글 작성</h3>
-      <p>작성하신 글은 현재 화면에 바로 추가됩니다. (예시 체험)</p>
-      <div class="field">
-        <label for="pCat">분류</label>
-        <select class="select" id="pCat">
-          <option value="장사 노하우">장사 노하우</option>
-          <option value="사기·주의 공유">사기·주의 공유</option>
-          <option value="지원사업 정보">지원사업 정보</option>
-          <option value="질문 있어요">질문 있어요</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="pTitle">제목</label>
-        <input class="input" id="pTitle" type="text" placeholder="핵심 제목을 짧게 적어주세요" />
-      </div>
-      <div class="field">
-        <label for="pBody">내용</label>
-        <textarea class="textarea" id="pBody" placeholder="다른 사장님들께 도움이 될 내용이나 질문을 적어주세요"></textarea>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn-ghost" style="flex:1;" onclick="closePostModal()">취소</button>
-        <button type="button" class="btn-primary" style="flex:2;" onclick="submitPost()">올리기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Consult Modal -->
-  <div class="modal-bg" id="consultModal" onclick="if(event.target===this) closeConsult()">
-    <div class="modal">
-      <h3>안내 · 상담 신청 (예시)</h3>
-      <p id="consultPlanText">남겨주신 내용으로 안내를 도와드립니다. (실제 전송되지 않는 시연 화면입니다)</p>
-      <div class="field">
-        <label for="cName">매장명 / 성함</label>
-        <input class="input" id="cName" type="text" placeholder="예: 한결식당 / 홍길동" />
-      </div>
-      <div class="field">
-        <label for="cPhone">연락처</label>
-        <input class="input" id="cPhone" type="tel" placeholder="010-0000-0000" />
-      </div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn-ghost" style="flex:1;" onclick="closeConsult()">닫기</button>
-        <button type="button" class="btn-primary" style="flex:2;" onclick="submitConsult()">남기기</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">저장됐습니다</div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    const mainTabs = ["home", "calendar", "community", "pricing"];
-
-    function goTab(name) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.getElementById("tab-" + name).classList.add("active");
-      document.querySelectorAll(".dtab, .btab").forEach(b => {
-        b.classList.toggle("active", mainTabs.includes(name) && b.dataset.tab === name);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openDrawer() {
-      document.getElementById("drawerBg").classList.add("show");
-      document.getElementById("drawer").classList.add("show");
-    }
-    function closeDrawer() {
-      document.getElementById("drawerBg").classList.remove("show");
-      document.getElementById("drawer").classList.remove("show");
-    }
-
-    /* Diagnosis */
-    document.querySelectorAll("#painChips .chip").forEach(c => {
-      c.addEventListener("click", () => c.classList.toggle("active"));
-    });
-    function runDiagnosis(e) {
-      e.preventDefault();
-      const name = (document.getElementById("storeName").value || "우리 가게").trim();
-      const biz = document.getElementById("bizType").value;
-      const spend = Number(document.getElementById("adSpend").value);
-      const pains = [...document.querySelectorAll("#painChips .chip.active")].map(c => c.dataset.val);
-      let score = Math.max(40, Math.min(84, 78 - pains.length * 6 - (spend >= 150 ? 8 : spend === 70 ? 4 : 0)));
-      document.getElementById("resScore").textContent = score;
-      document.getElementById("resHeading").textContent = `${name} (${biz}) 진단 요약`;
-      document.getElementById("resSummary").textContent = "현재 상황을 기준으로 먼저 정리하면 좋은 3가지입니다. (예시 결과)";
-      document.getElementById("resList").innerHTML = [
-        "1. 오픈 전 10분 루틴(소식·리뷰 답글)을 캘린더 체크리스트로 고정하기",
-        spend >= 70 ? "2. 월 광고비 중 효과가 불분명한 항목과 대행 수수료부터 분리 확인하기" : "2. 유료 광고 전, 월 1회 완성 글로 지도 정보와 새소식부터 채우기",
-        "3. 지난달 대비 방문·예약 숫자를 한 달 단위로 차분히 비교하기"
-      ].map(t => `<li>${t}</li>`).join("");
-      document.getElementById("resultBox").classList.add("show");
-    }
-
-    /* Monthly Package */
-    const guidesData = [
-      { tag: "네이버 플레이스 새소식", title: "이번 달 모임·예약 안내 글", text: "이번 달에도 신선한 재료로 정성껏 준비했습니다.\n평일 저녁이나 모임 자리는 네이버 예약으로 편하게 미리 잡아두세요." },
-      { tag: "인스타그램 게시물", title: "대표 메뉴 소개 + 해시태그 5개", text: "오늘 저녁 편하게 한 끼 하실 곳 찾으시나요?\n따뜻한 음식과 정돈된 자리로 기다리고 있겠습니다.\n\n#[역명]맛집 #[역명]모임 #[업종]추천 #동네식당 #저녁추천" },
-      { tag: "점검 안내", title: "검색 키워드 정리", text: "홍보성 표현 대신 [역명]맛집 / [역명][업종] / [역명]모임 / [역명]회식 위주로 정리해 두세요." }
-    ];
-    document.getElementById("guideList").innerHTML = guidesData.map((g, i) => `
-      <div class="guide-item">
-        <div style="font-size:12.5px;font-weight:700;color:var(--blue-main);margin-bottom:3px;">${g.tag}</div>
-        <h3 style="margin:0;font-size:16px;color:var(--blue-dark);">${i + 1}. ${g.title}</h3>
-        <div class="copy-box">${g.text}</div>
-        <button type="button" class="btn-ghost" onclick="copyText(${i})">글 복사하기</button>
-      </div>
-    `).join("");
-    function copyText(i) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(guidesData[i].text).then(() => showToast("복사되었습니다"));
-      } else { showToast("길게 눌러 복사해주세요"); }
-    }
-
-    /* Calendar + Ledger + Checklist */
-    const defaultChecks = {
-      bar: ["오픈 전 인스타 게시물 올리기", "인스타 스토리 올리기", "플레이스 리뷰 답글 달기", "예약 · 단체 문의 확인하기"],
-      restaurant: ["플레이스 오늘 영업시간 확인", "플레이스 리뷰 답글 달기", "대표 메뉴 사진 점검하기", "저녁 예약 건수 확인하기"],
-      cafe: ["오늘 디저트·음료 소식 올리기", "인스타 스토리 올리기", "플레이스 리뷰 답글 달기", "마감 재고 간단 메모하기"]
-    };
-    const today = new Date();
-    let viewY = today.getFullYear(), viewM = today.getMonth();
-    const fmtKey = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-    let selKey = fmtKey(today.getFullYear(), today.getMonth(), today.getDate());
-    let records = JSON.parse(localStorage.getItem("vx_cal_records") || "{}");
-    let checkStates = JSON.parse(localStorage.getItem("vx_check_states") || "{}");
-    let customChecks = JSON.parse(localStorage.getItem("vx_custom_checks") || "{}");
-
-    function money(n) { return (Number(n) || 0).toLocaleString("ko-KR") + "원"; }
-    function shortMoney(n) {
-      n = Number(n) || 0;
-      if (n >= 10000) return Math.round(n / 10000) + "만";
-      return n ? n.toLocaleString("ko-KR") : "";
-    }
-
-    function shiftMonth(diff) {
-      viewM += diff;
-      if (viewM < 0) { viewM = 11; viewY--; }
-      if (viewM > 11) { viewM = 0; viewY++; }
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      document.getElementById("calMonthTitle").textContent = `${viewY}년 ${viewM + 1}월`;
-      const first = new Date(viewY, viewM, 1).getDay();
-      const last = new Date(viewY, viewM + 1, 0).getDate();
-      const todayKey = fmtKey(today.getFullYear(), today.getMonth(), today.getDate());
-      let html = "";
-      for (let i = 0; i < first; i++) html += `<div class="cal-cell empty"></div>`;
-      let sumS = 0, sumE = 0;
-      for (let d = 1; d <= last; d++) {
-        const k = fmtKey(viewY, viewM, d);
-        const rec = records[k];
-        if (rec) { sumS += Number(rec.sales || 0); sumE += Number(rec.exp || 0); }
-        const hasChk = Object.values(checkStates[k] || {}).some(Boolean);
-        html += `<button type="button" class="cal-cell ${k === todayKey ? "today" : ""} ${k === selKey ? "sel" : ""}" onclick="selectDate('${k}')">
-          <span class="cal-day">${d}</span>
-          ${rec && rec.sales ? `<span class="cal-amt">${shortMoney(rec.sales)}</span>` : ""}
-          ${hasChk ? `<span class="cal-dot"></span>` : ""}
-        </button>`;
+    const RULES = [
+      {
+        id: 'R-01',
+        title: '상위노출 보장 약속',
+        level: '고위험',
+        cls: 'b-danger',
+        weight: 25,
+        leakRatio: 0.30,
+        desc: '플랫폼 검색 순위는 외부 업체가 고정 보장할 수 없습니다. 비정상 작업은 노출 제한이나 페널티 위험이 있습니다.',
+        action: '서면에서 보장 문구 제외를 요청하고, 실제 실행 항목과 단가만 남기세요.'
+      },
+      {
+        id: 'R-02',
+        title: '대량 체험단 · 리뷰 단기 급증',
+        level: '위험',
+        cls: 'b-danger',
+        weight: 20,
+        leakRatio: 0.25,
+        desc: '짧은 기간에 인위적으로 리뷰가 몰리면 신뢰도가 떨어지고 실제 방문 전환 대비 비용 효율이 낮습니다.',
+        action: '수량 위주 패키지를 멈추고 실제 방문 손님의 자연 리뷰 동선으로 전환하세요.'
+      },
+      {
+        id: 'R-03',
+        title: '항목별 단가 없는 월 합산 견적',
+        level: '주의',
+        cls: 'b-warn',
+        weight: 15,
+        leakRatio: 0.20,
+        desc: '광고 매체비와 대행 수수료가 분리되지 않으면 과청구 여부와 실제 집행 금액을 확인할 수 없습니다.',
+        action: '매체 실비, 제작비, 대행 수수료를 3줄로 분리한 상세 견적서를 요청하세요.'
+      },
+      {
+        id: 'R-04',
+        title: '6개월 이상 장기 약정 · 높은 위약금',
+        level: '주의',
+        cls: 'b-warn',
+        weight: 15,
+        leakRatio: 0.10,
+        desc: '성과 검증 전 장기 계약을 묶으면 효과가 없어도 광고비 지출을 멈추기 어렵습니다.',
+        action: '1~3개월 단기 테스트 및 해지 시 잔여 기간 정산 기준을 계약 전에 확인하세요.'
+      },
+      {
+        id: 'R-05',
+        title: '계정 비밀번호 · 관리자 소유권 요구',
+        level: '고위험',
+        cls: 'b-danger',
+        weight: 25,
+        leakRatio: 0.15,
+        desc: '계정 통제권을 넘기면 해지 시 분쟁이나 자산 회수 어려움이 생길 수 있습니다.',
+        action: '비밀번호 대신 필요한 경우 최소한의 제한된 관리자 권한만 본인 통제 아래 부여하세요.'
+      },
+      {
+        id: 'R-06',
+        title: '전환 지표 없는 노출 수 위주 보고',
+        level: '주의',
+        cls: 'b-warn',
+        weight: 15,
+        leakRatio: 0.15,
+        desc: '단순 노출 수는 실제 매출과 직결되지 않아 광고 효율이 나빠도 놓치기 쉽습니다.',
+        action: '클릭, 저장, 전화, 길찾기 등 행동 지표를 월간 보고서에 필수로 요구하세요.'
+      },
+      {
+        id: 'R-07',
+        title: '새소식 · 리뷰 답글 · 사진 장기 방치',
+        level: '낭비',
+        cls: 'b-warn',
+        weight: 10,
+        leakRatio: 0.05,
+        desc: '유료 광고로 손님을 데려와도 매장 정보가 멈춰 있으면 실제 방문 전환율이 떨어집니다.',
+        action: '월 1회 새소식·메뉴 사진·미답변 리뷰만 정리해도 기존 유입 손실을 줄일 수 있습니다.'
       }
-      document.getElementById("calGrid").innerHTML = html;
-      document.getElementById("sumSales").textContent = money(sumS);
-      document.getElementById("sumExp").textContent = money(sumE);
-      document.getElementById("sumNet").textContent = money(sumS - sumE);
-      loadSelectedDay();
-    }
-
-    function selectDate(k) { selKey = k; renderCalendar(); }
-    function loadSelectedDay() {
-      document.getElementById("selDateTitle").textContent = `${selKey} 기록`;
-      const rec = records[selKey] || {};
-      document.getElementById("inSales").value = rec.sales || "";
-      document.getElementById("inExp").value = rec.exp || "";
-      document.getElementById("inMemo").value = rec.memo || "";
-      renderChecklist();
-    }
-    function saveDayRecord() {
-      records[selKey] = {
-        sales: document.getElementById("inSales").value.trim(),
-        exp: document.getElementById("inExp").value.trim(),
-        memo: document.getElementById("inMemo").value.trim()
-      };
-      localStorage.setItem("vx_cal_records", JSON.stringify(records));
-      renderCalendar();
-      showToast("저장되었습니다");
-    }
-
-    function changeStoreType() { renderChecklist(); }
-    function getItemsForType(type) {
-      return [...(defaultChecks[type] || defaultChecks.bar), ...(customChecks[type] || [])];
-    }
-    function renderChecklist() {
-      const type = document.getElementById("storeTypeSel").value;
-      const items = getItemsForType(type);
-      const dayMap = checkStates[selKey] || {};
-      document.getElementById("checkList").innerHTML = items.map((label, idx) => {
-        const key = `${type}_${idx}`;
-        const checked = !!dayMap[key];
-        return `<label class="check-item ${checked ? "done" : ""}">
-          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${key}')" />
-          <span>${label}</span>
-        </label>`;
-      }).join("");
-    }
-    function toggleCheck(key) {
-      if (!checkStates[selKey]) checkStates[selKey] = {};
-      checkStates[selKey][key] = !checkStates[selKey][key];
-      localStorage.setItem("vx_check_states", JSON.stringify(checkStates));
-      renderCalendar();
-    }
-    function addCustomCheck() {
-      const val = document.getElementById("newCheckText").value.trim();
-      if (!val) return;
-      const type = document.getElementById("storeTypeSel").value;
-      if (!customChecks[type]) customChecks[type] = [];
-      customChecks[type].push(val);
-      localStorage.setItem("vx_custom_checks", JSON.stringify(customChecks));
-      document.getElementById("newCheckText").value = "";
-      renderChecklist();
-      showToast("할 일이 추가되었습니다");
-    }
-
-    /* Community */
-    let currentCat = "전체";
-    let posts = [
-      { id: 1, cat: "사기·주의 공유", author: "국밥집 사장님 · 서울", time: "2시간 전", title: "상위 노출 보장 전화 왔을 때 꼭 먼저 물어보세요", body: "1년 약정 해지 위약금 조건과 실제 광고비·대행 수수료 분리 여부를 물으니 바로 끊더라고요. 다른 분들도 조심하세요.", likes: 18, liked: false },
-      { id: 2, cat: "장사 노하우", author: "요리주점 사장님 · 경기", time: "5시간 전", title: "오픈 전 10분만 챙겨도 단골 반응이 다릅니다", body: "거창한 광고 대신 인스타 스토리 하나, 플레이스 리뷰 답글 서너 개만 매일 챙겼는데 예약 문의가 꾸준히 이어졌습니다.", likes: 24, liked: false },
-      { id: 3, cat: "지원사업 정보", author: "카페 운영 · 인천", time: "어제", title: "연초 소상공인 경영지원 공고 미리 챙겨두세요", body: "지자체 융자나 교육 바우처는 선착순으로 빨리 마감됩니다. 사업자등록증 사본만 미리 준비해 두셔도 편해요.", likes: 15, liked: false },
-      { id: 4, cat: "질문 있어요", author: "한식당 운영 · 대전", time: "어제", title: "평일 저녁 손님 늘리는 데 새소식이 도움 될까요?", body: "유료 광고는 부담스럽고, 플레이스 새소식과 사진 정리부터 시작하려 합니다. 해보신 분들 조언 부탁드립니다.", likes: 9, liked: false }
     ];
-    function filterPosts(cat, btn) {
-      currentCat = cat;
-      document.querySelectorAll("#commChips .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderPosts();
-    }
-    function renderPosts() {
-      const list = currentCat === "전체" ? posts : posts.filter(p => p.cat === currentCat);
-      document.getElementById("postList").innerHTML = list.map(p => `
-        <article class="post-card">
-          <div class="post-meta">
-            <span class="post-tag ${p.cat === "사기·주의 공유" ? "warn" : ""}">${p.cat}</span>
-            <span class="post-author">${p.author} · ${p.time}</span>
+
+    function renderRulesCatalog() {
+      const box = document.getElementById('rules-catalog');
+      box.innerHTML = RULES.map(r => `
+        <div class="rule-row">
+          <div>
+            <p class="rule-title"><span class="rule-id">${r.id}</span>${r.title}</p>
+            <p class="rule-desc">${r.desc}</p>
           </div>
-          <h4>${p.title}</h4>
-          <p>${p.body}</p>
-          <div class="post-foot">
-            <button type="button" class="like-btn ${p.liked ? "liked" : ""}" onclick="toggleLike(${p.id})">👍 도움돼요 ${p.likes}</button>
+          <div class="rule-meta">
+            <span class="badge ${r.cls}">${r.level}</span>
+            <span class="rule-wt">감점 -${r.weight}점</span>
           </div>
-        </article>
-      `).join("");
-    }
-    function toggleLike(id) {
-      const p = posts.find(x => x.id === id);
-      if (!p) return;
-      p.liked = !p.liked;
-      p.likes += p.liked ? 1 : -1;
-      renderPosts();
-    }
-    function openPostModal() { document.getElementById("postModal").classList.add("show"); }
-    function closePostModal() { document.getElementById("postModal").classList.remove("show"); }
-    function submitPost() {
-      const title = document.getElementById("pTitle").value.trim();
-      const body = document.getElementById("pBody").value.trim();
-      if (!title || !body) { showToast("제목과 내용을 입력해주세요"); return; }
-      posts.unshift({ id: Date.now(), cat: document.getElementById("pCat").value, author: "나 · 식당 사장님", time: "방금", title, body, likes: 0, liked: false });
-      document.getElementById("pTitle").value = "";
-      document.getElementById("pBody").value = "";
-      closePostModal();
-      currentCat = "전체";
-      document.querySelectorAll("#commChips .chip").forEach(c => c.classList.toggle("active", c.dataset.cat === "전체"));
-      renderPosts();
-      showToast("글이 등록되었습니다");
+        </div>
+      `).join('');
     }
 
-    /* Consult Modal */
-    function openConsult(plan) {
-      document.getElementById("consultPlanText").textContent = `${plan} · 편하게 남겨주시면 안내를 도와드립니다. (예시 화면)`;
-      document.getElementById("consultModal").classList.add("show");
+    function goTab(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.dtab, .btab').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('tab-' + id);
+      if (panel) panel.classList.add('active');
+      document.querySelectorAll(`[data-tab="${id}"]`).forEach(b => b.classList.add('active'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function closeConsult() { document.getElementById("consultModal").classList.remove("show"); }
-    function submitConsult() { closeConsult(); showToast("안내 요청이 접수되었습니다"); }
 
-    let toastTimer;
     function showToast(msg) {
-      const t = document.getElementById("toast");
+      const t = document.getElementById('toast');
       t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    renderCalendar();
-    renderPosts();
+    function runDiagnosis() {
+      const type = document.getElementById('d-type').value;
+      const budget = Number(document.getElementById('d-budget').value || 0);
+      const store = document.getElementById('d-store').value.trim();
+      const contact = document.getElementById('d-contact').value.trim();
+      const consent = document.getElementById('d-consent').checked;
+
+      const checkedIds = Array.from(document.querySelectorAll('#diag-checks input:checked')).map(el => el.value);
+      const matched = RULES.filter(r => checkedIds.includes(r.id));
+
+      const totalPenalty = matched.reduce((s, r) => s + r.weight, 0);
+      const score = Math.max(0, 100 - totalPenalty);
+
+      const leakRatio = Math.min(0.65, matched.reduce((s, r) => s + r.leakRatio, 0));
+      const leakLow = budget > 0 ? Math.round((budget * leakRatio * 0.7) / 10000) : 0;
+      const leakHigh = budget > 0 ? Math.round((budget * leakRatio) / 10000) : 0;
+
+      let statusText = '양호', statusCls = 'b-ok', summary = '현재 체크하신 조건에서 뚜렷한 위험 징후는 없습니다.';
+      if (score < 40) {
+        statusText = '고위험'; statusCls = 'b-danger';
+        summary = '계약 체결·추가지출 전 즉시 점검이 필요한 상태입니다. 아래 규칙별 조치를 우선 확인하세요.';
+      } else if (score < 65) {
+        statusText = '위험'; statusCls = 'b-danger';
+        summary = '사기·과청구 또는 전환 누수로 이어질 수 있는 항목이 다수 감지되었습니다.';
+      } else if (score < 90) {
+        statusText = '주의'; statusCls = 'b-warn';
+        summary = '일부 불투명한 조건이나 방치된 기본 항목이 있습니다. 비용 늘리기 전에 먼저 정리하세요.';
+      }
+
+      const payload = {
+        ts: new Date().toISOString(),
+        type, budget, store, contact: consent ? contact : '',
+        consent, checkedIds, score
+      };
+      try { localStorage.setItem('valuex_last_diag', JSON.stringify(payload)); } catch (e) {}
+
+      const resultEl = document.getElementById('diag-result');
+      const leakText = budget === 0
+        ? '지출 없음'
+        : (matched.length === 0 ? '0만 원' : `${leakLow} ~ ${leakHigh}만 원`);
+
+      const leadMsg = contact && consent
+        ? '리포트 수령 정보 및 익명 통계 DB 동의가 임시 저장되었습니다 (데모 환경). 정식 서버 연동 시 발송됩니다.'
+        : (contact && !consent
+          ? '동의 체크가 해제되어 있어 연락처는 저장하지 않았습니다. 결과는 아래 화면에서 바로 확인하실 수 있습니다.'
+          : '연락처 입력 없이 즉시 진단 결과를 생성했습니다.');
+
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = `
+        <div class="result-hero">
+          <div class="result-top">
+            <div>
+              <span class="badge ${statusCls}" style="margin-bottom:8px;">판독 결과 · ${statusText}</span>
+              <h3 style="margin:0 0 4px; font-size:20px; color:var(--navy);">${store ? store + ' ' : ''}${type} 진단 요약</h3>
+              <p style="margin:0; font-size:13.5px; color:var(--muted);">${summary}</p>
+            </div>
+            <div style="text-align:right;">
+              <div class="score-num">${score}<span style="font-size:18px; color:var(--muted);">점</span></div>
+              <div class="score-sub">100점 만점 (감점 -${Math.min(100, totalPenalty)}점)</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">감지된 규칙 수</div>
+              <div class="kpi-val">${matched.length}건 / 7건</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">월 누수 추정치 (기준 산식)</div>
+              <div class="kpi-val">${leakText}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">리드 · DB 저장 상태</div>
+              <div class="kpi-val" style="font-size:14px;">${consent && contact ? '임시 동의 저장' : '미저장 (즉시 열람)'}</div>
+            </div>
+          </div>
+
+          <p style="font-size:12.5px; color:var(--muted); margin:12px 0 0;">
+            ※ 산식: 입력 월 예산(${(budget / 10000).toLocaleString()}만 원) × 감지 규칙 누수 비율 합계(${Math.round(leakRatio * 100)}%, 최대 65% 상한). 참고용 추정치입니다.<br />
+            ※ ${leadMsg}
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>항목별 판독 근거 및 권장 조치</h3>
+          ${matched.length === 0
+            ? '<p>체크된 위험·낭비 항목이 없습니다. 현재 운영 방식이나 제안서를 월 1회만 가볍게 점검하시면 충분합니다.</p>'
+            : `<div class="rule-list" style="margin-top:12px;">
+                ${matched.map(r => `
+                  <div class="rule-row">
+                    <div>
+                      <p class="rule-title"><span class="rule-id">${r.id}</span>${r.title}</p>
+                      <p class="rule-desc"><strong>판독 기준:</strong> ${r.desc}</p>
+                      <p class="rule-desc" style="color:var(--blue-dark); margin-top:4px;"><strong>권장 조치:</strong> ${r.action}</p>
+                    </div>
+                    <div class="rule-meta">
+                      <span class="badge ${r.cls}">${r.level}</span>
+                      <span class="rule-wt">감점 -${r.weight}점</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>`
+          }
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn-solid" onclick="copyResult(${score}, ${matched.length}, '${leakText}')">요약 복사하기</button>
+            <button class="btn-outline" onclick="goTab('pricing')">정기 점검 요금 보기</button>
+          </div>
+        </div>
+      `;
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyResult(score, count, leakText) {
+      const txt = `[밸류엑스 5분 진단 요약]\n점수: ${score}/100점\n감지된 위험·주의 규칙: ${count}건\n월 누수 추정치(참고용): ${leakText}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => showToast('진단 요약을 복사했습니다.')).catch(() => showToast('복사에 실패했습니다.'));
+      } else {
+        showToast('진단 요약을 확인해 주세요.');
+      }
+    }
+
+    function resetDiagnosis() {
+      document.querySelectorAll('#diag-checks input[type="checkbox"]').forEach(el => el.checked = false);
+      document.getElementById('d-consent').checked = false;
+      document.getElementById('diag-result').style.display = 'none';
+      showToast('선택 항목을 초기화했습니다.');
+    }
+
+    renderRulesCatalog();
   </script>
 </body>
 </html>
