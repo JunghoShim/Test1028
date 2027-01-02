@@ -1483,11 +1483,11 @@
         </div>
 
         <div class="form-card reveal">
-          <form id="form-questionnaire" action="https://formsubmit.co/valuexbiz@naver.com" method="POST">
-            <input type="hidden" name="_subject" value="[밸류엑스 신규 문의] 사전 질문지 접수">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <form id="form-questionnaire" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="100ffee1-3bc8-4200-918e-caadcfa768f4">
+            <input type="hidden" name="subject" value="[밸류엑스 신규 문의] 사전 질문지">
+            <input type="hidden" name="from_name" value="밸류엑스 홈페이지">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 
             <fieldset class="form-section">
               <legend data-en="<span>1</span>Store details"><span>1</span>매장 정보</legend>
@@ -1625,11 +1625,11 @@
         </div>
 
         <div class="consult-card reveal">
-          <form id="form-consult" action="https://formsubmit.co/valuexbiz@naver.com" method="POST">
-            <input type="hidden" name="_subject" value="[밸류엑스 신규 문의] 상담 신청">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <form id="form-consult" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="100ffee1-3bc8-4200-918e-caadcfa768f4">
+            <input type="hidden" name="subject" value="[밸류엑스 신규 문의] 상담 신청">
+            <input type="hidden" name="from_name" value="밸류엑스 홈페이지">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
             <input type="hidden" name="관심 상품" id="c-plan" value="">
 
             <h3 data-en="Request a consultation">상담 신청</h3>
@@ -1884,7 +1884,7 @@
 
 <script>
 /* Value-X 홈페이지 (미리보기 버전)
-   두 폼의 내용이 valuexbiz@naver.com 으로 발송됩니다. */
+   두 폼의 내용이 Web3Forms를 거쳐 valuexbiz@naver.com 으로 발송됩니다. */
 (function () {
   "use strict";
 
@@ -1892,7 +1892,8 @@
 
   var CONTACT_EMAIL = "valuexbiz@naver.com";
   var CONTACT_HOURS = "평일 10:00~18:00";
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var ACCESS_KEY = "100ffee1-3bc8-4200-918e-caadcfa768f4";
 
   /* ── 모바일 메뉴 ── */
   var menuBtn = document.getElementById("menuBtn");
@@ -1979,7 +1980,7 @@
   }
 
   /* ── 폼 수집 ── */
-  var SKIP = { botcheck: 1 };
+  var SKIP = { botcheck: 1, access_key: 1, subject: 1, from_name: 1, replyto: 1 };
 
   function collect(form) {
     var out = {};
@@ -2049,8 +2050,8 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      var hp = form.querySelector('input[name="_honey"]');
-      if (hp && hp.value) return;
+      var hp = form.querySelector('input[name="botcheck"]');
+      if (hp && hp.checked) return;
 
       var data = collect(form);
       var subject = subjectFor(kind, data);
@@ -2060,11 +2061,12 @@
       if (btn) { btn.disabled = true; btn.textContent = VX_T("sending"); }
 
       var payload = {
-        _subject: subject,
-        _template: "table",
-        _captcha: "false",
-        "보낸곳": "Value-X 홈페이지"
+        access_key: ACCESS_KEY,
+        subject: subject,
+        from_name: "밸류엑스 홈페이지",
+        botcheck: false
       };
+      if (data.email) payload.replyto = data.email;
       Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
 
       var fallback = function () {
@@ -2075,19 +2077,13 @@
         if (btn) { btn.disabled = false; btn.textContent = oldText; }
       };
 
-      var urlencoded = function (obj) {
-        return Object.keys(obj).map(function (k) {
-          return encodeURIComponent(k) + "=" + encodeURIComponent(obj[k]);
-        }).join("&");
-      };
-
-      var attempt = function (body, type) {
+      var attempt = function () {
         var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
         return fetch(FORM_ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": type, "Accept": "application/json" },
-          body: body,
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload),
           signal: ctrl ? ctrl.signal : undefined
         }).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (json) {
@@ -2102,32 +2098,18 @@
 
       var result = function (r) {
         var s = r.json ? r.json.success : null;
-        var msg = r.json && r.json.message ? String(r.json.message) : "";
         if (r.ok && (s === true || s === "true")) {
           showStatus(form, true, VX_T("okTitle"), [VX_T("okLine")]);
           setPlan("");
           form.reset();
           return true;
         }
-        if (/activat/i.test(msg)) {
-          showStatus(form, true, VX_T("mailTitle"), [VX_T("mailLine")]);
-          return true;
-        }
         return false;
       };
 
-      attempt(JSON.stringify(payload), "application/json")
-        .then(function (r) {
-          if (result(r)) return null;
-          return attempt(urlencoded(payload), "application/x-www-form-urlencoded")
-            .then(function (r2) { if (!result(r2)) fallback(); })
-            .catch(fallback);
-        })
-        .catch(function () {
-          return attempt(urlencoded(payload), "application/x-www-form-urlencoded")
-            .then(function (r2) { if (!result(r2)) fallback(); })
-            .catch(fallback);
-        });
+      attempt()
+        .then(function (r) { if (!result(r)) fallback(); })
+        .catch(fallback);
     });
   }
 
